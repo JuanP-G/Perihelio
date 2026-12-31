@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.AlarmListView"
+             x:DataType="vm:AlarmListViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="Alarmas" Margin="20,0" />
+      <Button Grid.Column="2" Classes="quiet" Command="{Binding CancelSnoozeCommand}" Content="Quitar pospuesta"
+              IsVisible="{Binding IsSnoozed}" Margin="0,0,12,0" />
+      <Button Grid.Column="3" Classes="main" Command="{Binding NewCommand}" Content="Nueva" />
+    </Grid>
+    <TextBlock Grid.Row="1" Classes="note" IsVisible="{Binding IsEmpty}" Text="Toca «Nueva» para poner la primera."
+               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,60" />
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+      <ItemsControl ItemsSource="{Binding Rows}" Margin="36,0,36,12">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:AlarmRowViewModel">
+            <Border Classes="card" Margin="0,0,0,12">
+              <Grid ColumnDefinitions="*,Auto">
+                <Button Classes="row" Command="{Binding EditCommand}" MinHeight="96" HorizontalContentAlignment="Left">
+                  <StackPanel Orientation="Horizontal" Spacing="24" Classes.off="{Binding !Enabled}">
+                    <TextBlock Classes="digits" Text="{Binding Time}" FontSize="52" LetterSpacing="-1" />
+                    <TextBlock Classes="note" Text="{Binding Days}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <ToggleButton Grid.Column="1" Theme="{StaticResource Switch}" VerticalAlignment="Center"
+                              IsChecked="{Binding Enabled}" AutomationProperties.Name="Encendida" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

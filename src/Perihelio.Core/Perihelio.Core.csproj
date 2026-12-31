@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Radio/emisoras.txt" LogicalName="emisoras.txt" />
+    <EmbeddedResource Include="Updates/claves.txt" LogicalName="claves.txt" />
+    <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
+  </ItemGroup>
+</Project>

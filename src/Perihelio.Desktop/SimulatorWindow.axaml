@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Perihelio.Desktop.SimulatorWindow"
+        Title="Perihelio: simulador"
+        Width="1180" Height="720" MinWidth="700" MinHeight="400"
+        Background="#26292C" FontFamily="fonts:Inter#Inter">
+  <!-- Los colores de la interfaz del reloj no llegan hasta aquí: el panel tiene los suyos. -->
+  <Window.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#F0F1F2" />
+    <SolidColorBrush x:Key="Soft" Color="#7E868C" />
+    <SolidColorBrush x:Key="Surface" Color="#26292C" />
+    <SolidColorBrush x:Key="Card" Color="#383D42" />
+    <SolidColorBrush x:Key="Accent" Color="#F0F1F2" />
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="StackPanel.panel Button">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="StackPanel.panel TextBlock.head">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,14,0,2" />
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="*,300" Margin="24,24,4,24">
+    <Border Background="#D9D9D6" CornerRadius="92" Padding="14" VerticalAlignment="Center" Margin="0,0,24,0">
+      <Border CornerRadius="78" Background="#08090B" Padding="64,58">
+       <Border CornerRadius="38" ClipToBounds="True">
+        <Panel>
+          <ContentControl Name="ScreenHost" />
+          <!-- La pantalla apagada mientras se reinicia, del mismo tamaño que encendida. -->
+          <Viewbox Name="Off" IsVisible="False">
+            <Border Width="800" Height="480" Background="Black" />
+          </Viewbox>
+          <!-- Hace de retroiluminación: cuanto menos brillo pide la interfaz, más oscuro se ve. -->
+          <Border Name="Dimmer" Background="Black" IsHitTestVisible="False" />
+        </Panel>
+       </Border>
+      </Border>
+    </Border>
+
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Name="Controls" Classes="panel" Spacing="8" Margin="0,0,20,0">
+        <TextBlock Classes="head" Text="Actualizaciones" Margin="0,0,0,2" />
+        <ComboBox Name="UpdateChoice" HorizontalAlignment="Stretch" />
+        <Button Name="ShowUpdates" Classes="quiet" Content="Abrir su pantalla" />
+        <Button Name="ToNight" Classes="quiet" Content="Ir a las 3 de la madrugada" />
+
+        <TextBlock Classes="head" Text="Tiempo" />
+        <ComboBox Name="WeatherChoice" HorizontalAlignment="Stretch" />
+        <CheckBox Name="Night" Content="De noche" />
+
+        <TextBlock Classes="head" Text="Luz de la habitación" />
+        <Slider Name="Light" Minimum="0" Maximum="3" />
+        <TextBlock Name="LightText" Foreground="{StaticResource Soft}" />
+        <CheckBox Name="Sensor" Content="El sensor funciona" IsChecked="True" />
+
+        <TextBlock Classes="head" Text="Botones del reloj" />
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+          <Button Name="VolumeDown" Classes="quiet" Content="Vol −" />
+          <Button Name="VolumeUp" Grid.Column="1" Classes="quiet" Content="Vol +" />
+          <Button Name="Mute" Grid.Column="2" Classes="quiet" Content="Silencio" Padding="4,0" />
+        </Grid>
+
+        <TextBlock Classes="head" Text="Hora" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Button Name="AddMinutes" Classes="quiet" Content="+10 min" />
+          <Button Name="AddHour" Grid.Column="1" Classes="quiet" Content="+1 h" />
+        </Grid>
+        <Button Name="ToAlarm" Classes="quiet" Content="Ir justo antes de la alarma" />
+        <Button Name="RealTime" Classes="quiet" Content="Volver a la hora real" />
+        <CheckBox Name="Synced" Content="Hora comprobada por internet" IsChecked="True" />
+
+        <TextBlock Name="Output" Margin="0,14,0,0" Foreground="{StaticResource Soft}" TextWrapping="Wrap" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

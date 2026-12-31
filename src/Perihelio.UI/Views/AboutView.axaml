@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.AboutView"
+             x:DataType="vm:AboutViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="Acerca de" Margin="20,0" />
+    </Grid>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+      <StackPanel Spacing="28" Margin="36,8,36,32">
+        <StackPanel>
+          <TextBlock Classes="head" Text="Este reloj" />
+          <Border Classes="card">
+            <StackPanel>
+              <Grid ColumnDefinitions="*,Auto" MinHeight="72" Margin="24,0">
+                <TextBlock Classes="text" Text="Versión" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Classes="note" Text="{Binding Version}" VerticalAlignment="Center" />
+              </Grid>
+              <Border Classes="divider" />
+              <Grid ColumnDefinitions="*,Auto" MinHeight="72" Margin="24,0">
+                <TextBlock Classes="text" Text="Sensor de luz" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Classes="note" Text="{Binding Light}" VerticalAlignment="Center" />
+              </Grid>
+              <Border Classes="divider" />
+              <Grid ColumnDefinitions="*,Auto" MinHeight="72" Margin="24,0">
+                <TextBlock Classes="text" Text="Hora" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Classes="note" Text="{Binding Clock}" VerticalAlignment="Center" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="head" Text="Qué sale a internet" />
+          <Border Classes="card">
+            <StackPanel>
+              <StackPanel Margin="24,16" Spacing="4">
+                <TextBlock Classes="text" Text="El tiempo" />
+                <TextBlock Classes="note" TextWrapping="Wrap" Text="Pide a Open-Meteo.com el de la ciudad elegida, por las coordenadas de su centro. Los datos son suyos, con licencia CC BY 4.0." />
+              </StackPanel>
+              <Border Classes="divider" />
+              <StackPanel Margin="24,16" Spacing="4">
+                <TextBlock Classes="text" Text="La radio" />
+                <TextBlock Classes="note" TextWrapping="Wrap" Text="Se conecta con la emisora que pongas, y solo mientras suena." />
+              </StackPanel>
+              <Border Classes="divider" />
+              <StackPanel Margin="24,16" Spacing="4">
+                <TextBlock Classes="text" Text="La hora y las versiones nuevas" />
+                <TextBlock Classes="note" TextWrapping="Wrap" Text="Comprueba la hora y mira en GitHub si hay una versión nueva." />
+              </StackPanel>
+              <Border Classes="divider" />
+              <StackPanel Margin="24,16" Spacing="4">
+                <TextBlock Classes="text" Text="Nada más" />
+                <TextBlock Classes="note" TextWrapping="Wrap" Text="Sin cuentas, sin asistente y sin escuchar por el micrófono." />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

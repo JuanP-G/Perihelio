@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.StationSearchView"
+             x:DataType="vm:StationSearchViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*,240" Margin="36,20,36,16">
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <Panel Grid.Column="1">
+        <TextBlock Classes="title" Text="{Binding Text}" />
+        <TextBlock Classes="title" Text="Escribe el nombre" Foreground="{DynamicResource Muted}" IsVisible="{Binding !Text.Length}" />
+      </Panel>
+      <TextBlock Grid.Column="2" Classes="note" Text="{Binding Hint}" VerticalAlignment="Center" />
+    </Grid>
+
+    <ItemsControl Grid.Row="1" ItemsSource="{Binding Found}" Margin="-17,0" VerticalAlignment="Center">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <UniformGrid Columns="2" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate DataType="vm:StationRow">
+          <Button Classes="row" Command="{Binding Play}" MinHeight="58" CornerRadius="24" Padding="17,0">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Classes="text" Text="{Binding Station.Name}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="note" Text="{Binding Note}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <c:TouchKeyboard Grid.Row="2" Command="{Binding PressCommand}" />
+  </Grid>
+</UserControl>

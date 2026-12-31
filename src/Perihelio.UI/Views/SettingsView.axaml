@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="Ajustes" Margin="20,0" />
+    </Grid>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+      <StackPanel Spacing="28" Margin="36,8,36,32">
+        <StackPanel>
+          <TextBlock Classes="head" Text="Pantalla" />
+          <Border Classes="card">
+            <StackPanel>
+              <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="84">
+                <Path Data="{x:Static ui:Icons.Brightness}" Margin="24,0,20,0" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Classes="text" Text="Brillo automático" />
+                  <TextBlock Classes="note" Text="{Binding AutoBrightnessHint}" />
+                </StackPanel>
+                <ToggleButton Grid.Column="2" Theme="{StaticResource Switch}" IsChecked="{Binding AutoBrightness}" IsEnabled="{Binding HasSensor}" VerticalAlignment="Center"
+                              AutomationProperties.Name="Brillo automático" />
+              </Grid>
+              <Border Classes="divider" />
+              <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="84">
+                <Path Data="{x:Static ui:Icons.Moon}" Margin="24,0,20,0" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Classes="text" Text="Rojo de noche" />
+                  <TextBlock Classes="note" Text="{Binding RedAtNightHint}" />
+                </StackPanel>
+                <ToggleButton Grid.Column="2" Theme="{StaticResource Switch}" IsChecked="{Binding RedAtNight}" VerticalAlignment="Center"
+                              AutomationProperties.Name="Rojo de noche" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="head" Text="Brillo máximo de noche" />
+          <c:LevelSlider Value="{Binding NightMaximum}" Minimum="{Binding LowestNightMaximum}" Maximum="{Binding HighestNightMaximum}"
+                         Icon="{x:Static ui:Icons.Moon}" AutomationProperties.Name="Brillo máximo de noche" />
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="head" Text="Volumen de la alarma" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <c:LevelSlider Value="{Binding AlarmVolume}" Minimum="{Binding MinimumAlarmVolume}" Icon="{x:Static ui:Icons.AlarmClock}"
+                           AutomationProperties.Name="Volumen de la alarma" />
+            <Button Grid.Column="1" Classes="quiet" Command="{Binding TestCommand}" Content="{Binding TestText}" Width="140"
+                    Height="76" CornerRadius="24" Padding="0" />
+          </Grid>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="head" Text="Conexión" />
+          <Border Classes="card">
+            <StackPanel>
+              <Border Padding="24,0" MinHeight="84">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                  <Path Data="{x:Static ui:Icons.Wifi}" Margin="0,0,20,0" />
+                  <TextBlock Grid.Column="1" Classes="text" Text="Wifi" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="note" Text="{Binding Wifi}" VerticalAlignment="Center" />
+                </Grid>
+              </Border>
+              <Border Classes="divider" />
+              <Button Classes="row" Command="{Binding OpenCitiesCommand}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                  <Path Data="{x:Static ui:Icons.Pin}" Margin="0,0,20,0" />
+                  <TextBlock Grid.Column="1" Classes="text" Text="Ciudad" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="note" Text="{Binding City}" VerticalAlignment="Center" />
+                  <Path Grid.Column="3" Data="{x:Static ui:Icons.Next}" Margin="8,0,-8,0" />
+                </Grid>
+              </Button>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="head" Text="Reloj" />
+          <Border Classes="card">
+            <StackPanel>
+              <Button Classes="row" Command="{Binding OpenUpdatesCommand}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                  <Path Data="{x:Static ui:Icons.Update}" Margin="0,0,20,0" />
+                  <TextBlock Grid.Column="1" Classes="text" Text="Actualizaciones" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="note" Text="{Binding Update}" VerticalAlignment="Center" />
+                  <Path Grid.Column="3" Data="{x:Static ui:Icons.Next}" Margin="8,0,-8,0" />
+                </Grid>
+              </Button>
+              <Border Classes="divider" />
+              <Button Classes="row" Command="{Binding OpenAboutCommand}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                  <Path Data="{x:Static ui:Icons.Info}" Margin="0,0,20,0" />
+                  <TextBlock Grid.Column="1" Classes="text" Text="Acerca de" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="note" Text="{Binding Version}" VerticalAlignment="Center" />
+                  <Path Grid.Column="3" Data="{x:Static ui:Icons.Next}" Margin="8,0,-8,0" />
+                </Grid>
+              </Button>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

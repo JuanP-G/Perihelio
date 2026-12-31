@@ -1,0 +1,1006 @@
+# Las emisoras. Cada una en su línea: nombre | qué es | dirección de la emisión, siempre https.
+# «## Música / Rock» abre un apartado. El orden de aquí es el que se ve en el reloj.
+# Los nombres no se pueden repetir: es lo que se guarda en favoritas.
+#
+# Comprobadas una a una el 31 de diciembre de 2026 (que emiten sonido). La lista de partida es el directorio
+# público radio-browser.info. Las emisoras cambian de dirección de vez en cuando: si una deja de sonar, se
+# corrige aquí.
+
+## Música / Las más conocidas
+LOS40 | Éxitos | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3
+Cadena 100 | Pop variado | https://cadena100-streamers-mp3.flumotion.com/cope/cadena100.mp3
+Cadena Dial | Pop en español | https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL.mp3
+Europa FM | Pop actual | https://atres-live.europafm.com/live/europafm/bitrate_1.m3u8
+Kiss FM | Éxitos de siempre | https://bbkissfm.kissfmradio.cires21.com/bbkissfm.mp3
+Rock FM | Rock clásico | https://rockfm-cope-rrcast.flumotion.com/cope/rockfm-low.mp3
+LOS40 Classic | Éxitos de los 80 y 90 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3
+LOS40 Urban | Urbano y latino | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_URBAN.mp3
+LOS40 Dance | Electrónica | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_DANCE.mp3
+MegaStar FM | Éxitos jóvenes | https://flucast-bl05.flumotion.com/cope/megastar.mp3
+Hit FM | Novedades | https://bbhitfm.kissfmradio.cires21.com/bbhitfm.mp3
+Melodía FM | Baladas y clásicos | https://atres-live.melodia-fm.com/live/melodiafm/bitrate_1.m3u8
+Radiolé | Copla y flamenco | https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOLE.mp3
+Radio 3 | Alternativa y cultura | https://rtvelivestream.rtve.es/rtvesec/rne/rne_r3_main.m3u8
+Radio Clásica | Música clásica | https://rtvelivestream.rtve.es/rtvesec/rne/rne_r2_main.m3u8
+
+## Música / Éxitos
+Máxima FM | Éxitos | https://en-directo.frequence-radio.com/amp/redirect.php?radio=maxima-fm
+Megatop Radio | Éxitos | https://streaming.megatopradio.com/megatopradio/stream
+!MODA | Éxitos | https://server5.mediasector.es:8180/moda.mp3
+ONE FM | Éxitos | https://stream.onefm.es/listen/one_fm/onefm.mp3
+RadioTop20 | Éxitos | https://sonic.sistemahost.es/8014/stream
+Única FM | Éxitos | https://server1.easystreaming.pro:8443/unika
+World Hits | Éxitos | https://stream.zeno.fm/5t9q1ctgpnruv
+
+## Música / Años 60 a 2000
+1000 Hits 80s | Años 60 a 2000 | https://c2.auracast.net:8048/stream
+80 Éxitos | Años 60 a 2000 | https://80sexitos.stream.laut.fm/80sexitos
+80s 90s Hits | Años 60 a 2000 | https://live.streamthe.world/absolutehits
+La Ruta Destroy | Años 60 a 2000 | https://radio.ramperdjs.com/stream
+Loca FM 80s | Años 60 a 2000 | https://s02.fjperezdj.com:8075/live
+Loca FM 90s | Años 60 a 2000 | https://s2.we4stream.com/listen/loca_90s_/live
+Loca FM Remember | Años 60 a 2000 | https://s02.fjperezdj.com:8035/live
+Mix 80 Radio | Años 60 a 2000 | https://stream.tunerplay.com/radio/8040/radio.mp3
+!MODA 00s | Años 60 a 2000 | https://stream.tunerplay.com/listen/moda_00s/moda00s.mp3
+!MODA 10s | Años 60 a 2000 | https://stream.tunerplay.com/listen/moda_10s/moda10s.mp3
+!MODA 90s | Años 60 a 2000 | https://stream.tunerplay.com/listen/moda_90s/moda90s.mp3
+!MODA Rewind | Años 60 a 2000 | https://stream.tunerplay.com/listen/moda_rewind/modarewind.mp3
+Oldies FM | Años 60 a 2000 | https://h3004255.stratoserver.net:8000/oldiesfmmovil
+Radio Remember | Años 60 a 2000 | https://stream-164.zeno.fm/vth4gamdntzuv
+Remember Radio | Años 60 a 2000 | https://sm1.streamingmovil.com:2199/proxy/webrr?mp=/WEB
+Remember the Music | Años 60 a 2000 | https://eu1.lhdserver.es:9041/stream
+
+## Música / Rock y alternativa
+Forever The Beatles | Rock y alternativa | https://stream.zeno.fm/bucptksk6ebtv
+La Indie | Rock y alternativa | https://stream.emisorasmusicales.net/listen/la_indie/laindie.mp3
+MariskalRock Radio | Rock y alternativa | https://media.profesionalhosting.com:8047/stream
+OcioNews Indie | Rock y alternativa | https://radios.ocionews.com/listen/ocionews_indie/radio128.mp3
+Otra Ronda Rock | Rock y alternativa | https://stream.zeno.fm/sa66daa88a0uv
+Radio Extasy | Rock y alternativa | https://pl.extasy.es/
+Rock Radio | Rock y alternativa | https://a10.asurahosting.com:7570/radio.mp3
+Rock Satélite | Rock y alternativa | https://stream.tunerplay.com/radio/8050/rocksateliteradio.mp3
+ScannerFM | Rock y alternativa | https://scannerfm.com/directo.mp3
+
+## Música / Electrónica
+Blue Marlin Ibiza | Electrónica | https://ibizasonica.streaming-pro.com:8001/bluemarlin
+Club Tecnoradio | Electrónica | https://clubtecnoradio.ddns.net:8000/live
+Costa del Mar Dance | Electrónica | https://radio4.cdm-radio.com:18000/stream-mp3-Dance
+ElectroDanceWorld | Electrónica | https://stream.zeno.fm/s70bvdgqks8uv
+Ibiza Global Classics | Electrónica | https://control.streaming-pro.com:8000/ibizaglobalclassics.mp3
+Ibiza Global Radio | Electrónica | https://listenssl.ibizaglobalradio.com:8024/ibizaglobalradio.mp3
+Ibiza Live Radio | Electrónica | https://uksoutha.streaming.broadcast.radio/ibiza-live-radio
+Ibiza Sonica | Electrónica | https://ibizasonica.streaming-pro.com:8000/ibizasonica
+Ibiza Sonica Club | Electrónica | https://ibizasonica.streaming-pro.com:8011/sonicaclub
+Ibiza Sonica Connect | Electrónica | https://ibizasonica.streaming-pro.com:8002/sonicaconnect
+Ibiza Sonica Futura | Electrónica | https://n10.radiojar.com/vt992kyru72vv
+Ibiza Underground Radio | Electrónica | https://iur.radioca.st/stream?
+Loca FM | Electrónica | https://radio.thebest.fm:8443/locafm-mal-web
+Loca FM Big Room | Electrónica | https://s2.we4stream.com/listen/loca_big_room/live
+Loca FM Deep House | Electrónica | https://s2.we4stream.com/listen/loca_deep_house/live
+Loca FM Deep Techno | Electrónica | https://s02.fjperezdj.com:8066/live
+Loca FM Drum & Bass | Electrónica | https://s2.we4stream.com/listen/loca_drum__bass/live
+Loca FM Hard Techno | Electrónica | https://s2.we4stream.com/listen/loca_hard_techno/live
+Loca FM House | Electrónica | https://s02.fjperezdj.com:8026/live
+Loca FM Melodic House | Electrónica | https://s2.we4stream.com/listen/loca_melodic_house/live
+Loca FM Melodic Techno | Electrónica | https://s2.we4stream.com/listen/loca_melodic_techno/live
+Loca FM Sessions | Electrónica | https://s2.we4stream.com/listen/loca_sessions/live
+Loca FM Tech House | Electrónica | https://s02.fjperezdj.com:8046/live
+Loca FM Techno | Electrónica | https://s2.we4stream.com/listen/loca_techo/live
+Loca FM Trance | Electrónica | https://s02.fjperezdj.com:8055/live
+Mucho Baile | Electrónica | https://str1.mediatelekom.net/proxy/muchobaileradio/stream
+ONE DANCE | Electrónica | https://stream.onefm.es:8030/one-dance.mp3
+OpenLab Radio | Electrónica | https://ice04.fluidstream.net/openlab.mp3
+PlayTrance | Electrónica | https://live-ff.playtrance.com/playtrance-main.mp3
+Pure Ibiza Radio | Electrónica | https://pureibizaradio.clubbingradios.com:9518/PureIbizaRadio
+
+## Música / Latina y urbana
+Cadena Dial Baladas | Latina y urbana | https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL_03.mp3
+Cadena Dial Latino | Latina y urbana | https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL_02AAC_SC
+Corazón Tropical | Latina y urbana | https://babel.ddns.net/tropicalfm
+Flow Radio | Latina y urbana | https://st1.urbanrevolution.es:8445/flow
+Gladys Palmera | Latina y urbana | https://streamer.radio.co/sb28a7fb81/listen
+Gladys Palmera Colección | Latina y urbana | https://streams.radio.co/s496c4d2e8/listen
+Gladys Palmera Latin Fresh | Latina y urbana | https://streamer.radio.co/s00c7ec6fa/listen
+La Mega Madrid | Latina y urbana | https://stream.zeno.fm/b4ct2g5e0chvv
+ONE Urban | Latina y urbana | https://stream.onefm.es/listen/one_urban/one-urban.mp3
+Radio Salsomanos | Latina y urbana | https://streaming.serviclictecnologia.com/8030/stream
+Salsa FM | Latina y urbana | https://stream-288.surfernetwork.com/k9rar19rqrquv
+
+## Música / Flamenco y copla
+Energía Flamenca | Flamenco y copla | https://axarquia.emisiononline.es/radio/8020/radio.mp3
+Flamenco Barcelona | Flamenco y copla | https://stream.zeno.fm/ya41fhze22quv
+Flamenco FM | Flamenco y copla | https://sonic.mediatelekom.net/8534/;
+Flamenco Radio | Flamenco y copla | https://rtva-live-radio.flumotion.com/rtva/flamenco.mp3
+La Flamenca | Flamenco y copla | https://stream.emisorasmusicales.net/listen/la_flamenca/laflamenca.mp3
+
+## Música / Relax
+Absolute Chillout | Relax | https://edge4.peta.live365.net/b05055_128mp3
+Café del Mar | Relax | https://streams.radio.co/se1a320b47/listen
+Café del Mar Calm | Relax | https://streamer.radio.co/sb748f24ad/listen
+Café Mambo Ibiza | Relax | https://streamer.radio.co/sd7b28e5f3/listen
+Cappuccino Radio | Relax | https://stream.recasound.es/proxy/breakfast/stream
+Costa del Mar Chillout | Relax | https://radio4.cdm-radio.com:18020/stream-mp3-Chill
+Ibiza Chill | Relax | https://radio2.vip-radios.fm:18018/stream-128kmp3-IbizaChill
+Loca FM Chill Out | Relax | https://s2.we4stream.com/listen/loca_chill_out/live
+!MODA Relax | Relax | https://stream.tunerplay.com/listen/moda_relax/modarelax.mp3
+
+## Música / Clásica y jazz
+Adagio Radio | Clásica y jazz | https://stream.tunerplay.com/radio/8010/adagioradioHD.mp3
+Catalunya Música | Clásica y jazz | https://shoutcast.ccma.cat/ccma/catalunyamusicaHD.mp3
+Cloud Jazz | Clásica y jazz | https://stream-57.zeno.fm/w3phtkukfg8uv
+Costa del Mar Smooth Jazz | Clásica y jazz | https://radio4.cdm-radio.com:18024/stream-mp3-Smooth
+Free FM Classical | Clásica y jazz | https://stream.zeno.fm/x5jlpogsaedvv
+Jazz 4 Ever | Clásica y jazz | https://mars.streamerr.co/8064/stream
+Jazz FM Spain | Clásica y jazz | https://ns1.estaciondigital.es/listen/jazzfmspain/live
+Jazz Radio Barcelona | Clásica y jazz | https://stream.zeno.fm/u40kkya8hg8uv
+Jazz Radio Spain | Clásica y jazz | https://stream.tunerplay.com/radio/8020/jazzradiospain.mp3
+
+## Música / Infantil
+Babyradio | Infantil | https://playerservices.streamtheworld.com/api/livestream-redirect/SAM04AAC34_SC
+Babyradio Cuentos | Infantil | https://srv6022.dns-lcinternet.com:8049/stream
+Babyradio Nanas | Infantil | https://srv6022.dns-lcinternet.com:8027/stream
+
+## Hablada / Las más conocidas
+Cadena SER | Noticias y magacín | https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3
+COPE | Noticias y deportes | https://net1-cope-rrcast.flumotion.com/cope/net1-low.mp3
+Onda Cero | Noticias y magacín | https://atres-live.ondacero.es/live/ondacero/bitrate_1.m3u8
+Radio Nacional | Radio pública | https://dispatcher.rndfnk.com/crtve/rne1/mad/mp3/high
+Radio 5 | Noticias todo el día | https://dispatcher.rndfnk.com/crtve/rne5/mad/mp3/high
+esRadio | Actualidad y opinión | https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-low.mp3
+Radio Marca | Deportes | https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL.mp3
+
+## Hablada / Generalistas
+Radio Exterior | Generalistas | https://rtvelivestream.rtve.es/rtvesec/rne/rne_re_main_720.m3u8
+Radio Inter | Generalistas | https://radioserver12.profesionalhosting.com/proxy/pkg156993/stream
+Radio Intercontinental | Generalistas | https://cast5.servcast.net/proxy/inter/stream
+
+## Hablada / Deportes
+Radio Esport Valencia | Deportes | https://streaming.radioesport914.com:58000/stream
+Radio Sporting | Deportes | https://radioserver12.profesionalhosting.com/proxy/pkg162223/stream
+Real Betis Radio | Deportes | https://comcast01-h-cloud.flumotion.com/betistv/radio1.mp3
+Sevilla FC Radio | Deportes | https://livesg.sevillafc.hiway.media/restreamer/sevillafc_client/gpu-f-c1-7/restreamer/outgest/77e28a19-40d0-4940-8524-d2fab3d287e6/audio_manifest.m3u8
+UD Almería Radio | Deportes | https://srv6022.dns-lcinternet.com:8002/livelq
+Valencia CF Radio | Deportes | https://radio-valencia-direct.flumotion.com/rvfc/shoutcast.mp3
+
+## Hablada / Economía
+Capital Radio | Economía | https://mdstrm.com/audio/67d2a8685ae4234de49e40f6/live.m3u8
+Negocios | Economía | https://streaming013.gestec-video.com/hls/negociostv.m3u8
+Radio Intereconomía | Economía | https://intereconomia.emitironline.com/
+
+## Hablada / Universidad y cultura
+Cuac FM | Universidad y cultura | https://streaming.cuacfm.org/cuacfm-128k.mp3
+Fred Film Radio | Universidad y cultura | https://s10.webradio-hosting.com/proxy/fredradiosp/stream
+Inforadio UCM | Universidad y cultura | https://stream.zeno.fm/qefzsghgz5nvv
+Misterio FM | Universidad y cultura | https://stream-38.zeno.fm/zr1ntv61fchvv?zs=B6YIARuRSaujjyuQoZxg0g
+RadiOlavide | Universidad y cultura | https://upotv.upo.es/radio/olavide.m3u8
+Radio Relativa | Universidad y cultura | https://streamer.radio.co/sd6131729c/listen
+Radio Universidad de Navarra | Universidad y cultura | https://s2.radio.co/sb23429e9f/listen
+Vaughan FM | Universidad y cultura | https://vaughanradioweb.streaming-pro.com:8057/;streamdemo_mp3.nsv
+Vaughan Radio | Universidad y cultura | https://cdn-peer021.streaming-pro.com:8058/vaughanradio.mp3
+Vox UJI Ràdio | Universidad y cultura | https://radiouji.uji.es:8443/high.mp3
+
+## Hablada / Religión
+Radio María | Religión | https://dreamsiteradiocp4.com/proxy/rmspain1?mp=/stream/1/
+
+## Zona / Andalucía
+Canal Fiesta | Autonómica | https://rtva-live-radio.flumotion.com/rtva/cfr.mp3
+Canal Sur Radio | Autonómica | https://rtva-live-radio.flumotion.com/rtva/csr.mp3
+Canal Sur Sevilla | Autonómica | https://rtva-live-radio.flumotion.com/rtva/csrsev.mp3
+Radio Andalucía Información | Autonómica | https://rtva-live-radio.flumotion.com/rtva/rai.mp3
+Canal Sur Almería | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csralm.mp3
+Canal Sur Cádiz | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csrcad.mp3
+Canal Sur Campo de Gibraltar | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csralg.mp3
+Canal Sur Córdoba | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csrcor.mp3
+Canal Sur Granada | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csrgra.mp3
+Canal Sur Jaén | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csrjae.mp3
+Canal Sur Jerez | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csrjer.mp3
+Canal Sur Málaga | Canal Sur | https://rtva-live-radio.flumotion.com/rtva/csrmal.mp3
+SER Algeciras | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ALGECIRAS.mp3
+SER Almería | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ALMERIA.mp3
+SER Andalucía Centro | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ESTEPA.mp3
+SER Andújar | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ANDUJAR.mp3
+SER Antequera | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ANTEQUERA.mp3
+SER Axarquía | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_AXARQUIA.mp3
+SER Baza | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_BAZA.mp3
+SER Cádiz | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_CADIZ.mp3
+SER Comarca | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_COMARCA.mp3
+SER Córdoba | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_CORDOBA.mp3
+SER Costa de la Luz | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_COSTA_LUZ.mp3
+SER Granada | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_MAS_GRANADA.mp3
+SER Guadix | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_GUADIXAAC_SC
+SER Huelva | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_HUELVA.mp3
+SER Jaén | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_JAEN.mp3
+SER Jerez | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_ASO_JEREZ.mp3
+SER La Janda | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_LA_JANDA.mp3
+SER Levante | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_LEVANTE.mp3
+SER Linares | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_LINARES.mp3
+SER Lucena | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_LUCENAAAC.aac
+SER Málaga | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MALAGA.mp3
+SER Marbella Costa del Sol | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MARBELLA_COSTA_SOL.mp3
+SER Motril | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_MOTRIL.mp3
+SER Palma del Río | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_PALMA_DEL_RIO.mp3
+SER Poniente | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_PONIENTE.mp3
+SER Radio Jódar | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_JODAR.mp3
+SER Ronda | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_RONDA.mp3
+SER Roquetas | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ROQUETAS.mp3
+SER Sevilla | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SEVILLA.mp3
+SER Úbeda | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_UBEDAAAC.aac
+COPE Almería | COPE | https://wecast-bl01.flumotion.com/copesedes/almeria.mp3
+COPE Cádiz | COPE | https://wecast-bl01.flumotion.com/copesedes/cadiz.mp3
+COPE Córdoba | COPE | https://wecast-bl01.flumotion.com/copesedes/cordoba.mp3
+COPE El Ejido | COPE | https://wecast-bl01.flumotion.com/copesedes/ejido.mp3
+COPE Granada | COPE | https://flucast13-h-cloud.flumotion.com/cope/net1.mp3
+COPE Guadix | COPE | https://wecast-bl01.flumotion.com/copesedes/guadix.mp3
+COPE Huelva | COPE | https://wecast-bl01.flumotion.com/copesedes/huelva.mp3
+COPE Jaén | COPE | https://wecast-bl01.flumotion.com/copesedes/jaen.mp3
+COPE Jerez | COPE | https://wecast-bl01.flumotion.com/copesedes/jerez.mp3
+COPE Málaga | COPE | https://flucast31-h-cloud.flumotion.com/cope/net1.mp3
+COPE Marbella | COPE | https://sonic.sistemahost.es/8236/stream
+COPE Motril | COPE | https://wecast-bl01.flumotion.com/copesedes/motril.mp3
+COPE Ronda | COPE | https://wecast-bl01.flumotion.com/copesedes/ronda.mp3
+COPE Santa Fe | COPE | https://granada-copesedes-rrcast.flumotion.com/copesedes/granada-low.mp3
+COPE Sevilla | COPE | https://wecast09-h-cloud.flumotion.com/copesedes/sevilla.mp3
+COPE Sierra Norte | COPE | https://eu1.lhdserver.es:8011/stream
+COPE Sierra Norte de Sevilla | COPE | https://sonic.mediatelekom.net/8096/stream
+Onda Cero Algeciras | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALGECIRASAAC.m3u8
+Onda Cero Almería | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALMERIAAAC.m3u8
+Onda Cero Baza | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_BAZAAAC.m3u8
+Onda Cero Cádiz | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/cadiz/master.m3u8
+Onda Cero Córdoba | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/cordoba/master.m3u8
+Onda Cero El Ejido | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_EL_EJIDOAAC.m3u8
+Onda Cero Granada | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/granada/bitrate_1.m3u8
+Onda Cero Huelva | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/huelva/master.m3u8
+Onda Cero Jaén | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_JAENAAC.m3u8
+Onda Cero Jerez | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_JEREZAAC.m3u8
+Onda Cero Málaga | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/malaga/master.m3u8
+Onda Cero Marbella | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MARBELLAAAC.m3u8
+Onda Cero Motril | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MOTRILAAC.m3u8
+Onda Cero Sevilla | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/sevilla/master.m3u8
+Radio 5 Almería | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/alm/mp3/high
+Radio 5 Cádiz | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/cad/mp3/high
+Radio 5 Granada | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/gra/mp3/high
+Radio 5 Jaén | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/jae/mp3/high
+Radio 5 Málaga | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/mal/mp3/high
+Radio Nacional Andalucía | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/and/mp3/high
+Radio Nacional Jaén | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/jae/mp3/high
+Radio Nacional Málaga | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/mal/mp3/high
+esRadio Almería | esRadio | https://streaming.indalteco.net/proxy/esradioalmeria?mp=/stream
+esRadio Granada | esRadio | https://azura.abcorp.es/listen/esradio_granada/radio.mp3
+esRadio Málaga | esRadio | https://azura.abcorp.es/listen/esradio_malaga/radio.mp3
+esRadio Sevilla | esRadio | https://libertaddigital-radio-live3.flumotion.com/libertaddigital/ld-live3-low.aac
+Radio Marca Huelva | Radio Marca | https://sonic.mediatelekom.net/8524/stream
+Radio Marca Málaga | Radio Marca | https://malagafm.streaming-pro.com:8130/malagafmmobile
+Radio Marca Sevilla | Radio Marca | https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_SEVILLA_SC
+Albanchez Radio | Local | https://listen.streamaudio.co/proxy/albanchezradio/stream
+Alhaurín Radio | Local | https://server8.emitironline.com:18266/radio
+Antena Huelva | Local | https://stm2.emiteonline.com:9024/antenahuelva
+Beautiful FM Marbella | Local | https://beautifulfm.streampartner.nl/live?type=.mp3
+Cadena Dial Almería | Cadena Dial | https://streaming.indalteco.net/proxy/dial?mp=/dial.mp3
+Cadena Dial Arahal | Cadena Dial | https://playerservices.streamtheworld.com/api/livestream-redirect/DIAL_ASO_MORON.mp3
+Cadena Dial Ronda | Cadena Dial | https://playerservices.streamtheworld.com/api/livestream-redirect/DIAL_ASO_RONDA.mp3
+Cadena Dial Sevilla | Cadena Dial | https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL_SEVILLA.mp3
+Cadena Luna | Local | https://radio.cadenaluna.com:8010/radio
+Canal Cádiz | Local | https://realserver.es/listen/cadiz/radio.mp3
+Canal Málaga | Local | https://canalmalaga-radio-live-hls.flumotion.com/playlist.m3u8
+Central FM | Local | https://s29.myradiostream.com/4922/listen.mp3
+Chilli FM | Local | https://stream.aiir.com/gzsyvjpqs4svv
+Dipalme Radio | Local | https://streaming.indalteco.net/proxy/dipalmerad?mp=/stream
+Gozadera FM | Local | https://azura.abcorp.es/listen/gozadera-almeria/almeria
+LOS40 Almería | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_ASO_ALMERIA.mp3
+LOS40 Classic Almería | LOS40 | https://streaming.indalteco.net/proxy/40classic?mp=/40classic.mp3
+LOS40 Indalo | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_ASO_INDALO.mp3
+LOS40 Jerez | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_ASO_JEREZ.mp3
+LOS40 Poniente | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_ASO_PONIENTE.mp3
+LOS40 Sevilla | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_SEVILLA.mp3
+LOS40 Sur | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_ASO_MORON.mp3
+Master FM Écija | Local | https://radios.masterfm.es:8000/ecija
+Onda Cádiz Radio | Local | https://ondacadiztv.es:30443/ocr/directo_radio/playlist.m3u8
+Onda Guillena Radio | Local | https://srv6021.dns-lcinternet.com:10171/stream
+Onda Jerez Radio | Local | https://radio.ondajerez.com:8443/Ondajerez.mp3
+Onda Libre La Iruela | Local | https://stream.zeno.fm/72xtkklgjv7tv
+Onda Loja | Local | https://stream.radiofutura.es:8090/stream
+Onda Sur Motril | Local | https://radio.telemotril.com/live
+Radio Alcalá | Local | https://stream-177.surfernetwork.com/lvolgj7o5p4tv
+Radio Alfaguara | Local | https://server8.emitironline.com:18582/stream
+Radio Almaina | Local | https://radiobot.radioslibres.info:8020/radio.mp3
+Radio Cartaya | Local | https://eu1.lhdserver.es:9237/stream
+Radio Guadaira | Local | https://control.streaming-pro.com:8052/stream
+Radio Jerez | Local | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_JEREZ.mp3
+Radio La Isla | Local | https://server10.emitironline.com:30132/stream
+Radiolé Almería | Radiolé | https://streaming.indalteco.net/proxy/radiole?mp=/radiole.mp3
+Radiolé Costa de la Luz | Radiolé | https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOLE_ASO_COSTA_LUZ.mp3
+Radio Luz Dalías | Local | https://broadcast.radioponiente.org:8034/;.mp3
+Radio Marbella | Local | https://streaming.rtvmarbella.tv/hls/streamingradio.m3u8
+Radio Metropolitana Málaga | Local | https://streaming.enacast.com/radiometropolitanamalaga128.mp3
+Radio Poniente | Local | https://broadcast.radioponiente.org:8036/;
+Radio Puerto Real | Local | https://realserver.es/listen/puerto_real/radio.mp3
+Radio Rinconada | Local | https://sonic.mediatelekom.net/9048/stream
+Radio Sierra de Aracena | Local | https://server10.emitironline.com:10044/radio.mp3
+Radio Sintonía El Ejido | Local | https://srv7031.dns-lcinternet.com/8026/stream
+Radio Sintonía Puente Genil | Local | https://eu5.fastcast4u.com/proxy/sintoniapg?mp=/;&1624009007228
+Sanlúcar Radio | Local | https://stream.zeno.fm/fdnbh54avqzuv
+Sol FM Córdoba | Local | https://sonic.mediatelekom.net/9954/stream
+Tocata FM Radio | Local | https://radios.lamaster.es:8030/tocatafm
+
+## Zona / Aragón
+Aragón Radio Teruel | Autonómica | https://eu.mdstrm.com/audio/699349cc460ec30e4113f42c/live.m3u8
+SER Barbastro | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_BARBASTRO.mp3
+SER Cinco Villas | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CINCO_VILLAS.mp3
+SER Graus | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_GRAUS.mp3
+SER Huesca | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_HUESCA.mp3
+SER Jaca | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_JACA.mp3
+SER Sabiñánigo | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SABINANIGO.mp3
+SER Sariñena | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SARINENA.mp3
+SER Teruel | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TERUEL.mp3
+SER Zaragoza | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ZARAGOZA.mp3
+COPE Alto Aragón | COPE | https://wecast-bl01.flumotion.com/copesedes/barbastro.mp3
+COPE Huesca | COPE | https://wecast-bl01.flumotion.com/copesedes/huesca.mp3
+COPE Jaca | COPE | https://wecast-bl01.flumotion.com/copesedes/jaca.mp3
+COPE Teruel | COPE | https://wecast-bl01.flumotion.com/copesedes/teruel.mp3
+COPE Zaragoza | COPE | https://wecast-bl01.flumotion.com/copesedes/zaragoza.mp3
+Onda Cero Cinca | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_CINCAAAC.m3u8
+Onda Cero Huesca | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_HUESCAAAC.m3u8
+Onda Cero Teruel | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_TERUELAAC.m3u8
+Onda Cero Zaragoza | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/zaragoza/bitrate_1.m3u8
+Radio 5 Huesca | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/ter/mp3/high
+Radio Nacional Aragón | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/ara/mp3/high
+Radio Nacional Zaragoza | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/zgz/mp3/high
+Radio Marca Zaragoza | Radio Marca | https://c6.auracast.net/radio/8020/radio.mp3
+Estación Andorra FM | Local | https://topradio.one/proxy/andorra/stream
+La Almunia Radio | Local | https://stream.zeno.fm/2baaf74xa0hvv
+Radio Espiritrompa | Local | https://radiobot.radioslibres.info/listen/radio_espiritrompa/radio.mp3
+Radio La Granja | Local | https://radiobot.radioslibres.info/listen/radio_la_granja/rlg.mp3
+Radio Somontano | Local | https://eu1.lhdserver.es:3137/stream
+Radio Topo | Local | https://radiobot.radioslibres.info/listen/radio_topo/radio96.mp3
+Radio VIP FM | Local | https://sonicssl.namehost.ro/8003/stream
+
+## Zona / Asturias
+RPA, Radio del Principado | Autonómica | https://cdn-rtpa.watchity.net/wct-3545e416-1a16-44b5-b0db-481136ecacc9/continuous/7be5c015-1da2-4927-a49b-8d232faa69be/radio/index.m3u8
+SER Asturias | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ASTURIAS.mp3
+SER Avilés | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_AVILES.mp3
+SER Gijón | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_GIJON.mp3
+COPE Asturias | COPE | https://wecast-bl01.flumotion.com/copesedes/asturias.mp3
+COPE Avilés | COPE | https://wecast-bl01.flumotion.com/copesedes/aviles.mp3
+COPE Gijón | COPE | https://wecast-bl01.flumotion.com/copesedes/gijon.mp3
+Onda Cero Cangas del Narcea | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/cangasdenarcea/master.m3u8
+Onda Cero Gijón | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/gijon/bitrate_1.m3u8
+Onda Cero Infiesto | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_INFIESTOAAC.m3u8
+Onda Cero Luarca | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_LUARCAAAC.m3u8
+Onda Cero Oviedo | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_OVIEDOAAC.m3u8
+Radio Nacional Asturias | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/ast/mp3/high
+Radio Marca Asturias | Radio Marca | https://streaming.enacast.com/radiomarcaasturiasHD.mp3
+La Bomba Radio | Local | https://stm2.emiteonline.com:9014/labomba
+La Mega Asturias | Local | https://broadcast.radioponiente.org:8032/;.mp3
+LOS40 Asturias | LOS40 | https://27913.live.streamtheworld.com/LOS40_ASO_ASTURIASAAC.aac
+Onda Avilés Radio | Local | https://stream-179.surfernetwork.com/ptzhy52dcchvv
+Onda Peñes | Local | https://eu1.lhdserver.es:2999/stream?type=.mp3
+
+## Zona / Baleares
+IB3 Música | Autonómica | https://icecast.ib3radio.com/ib3musica.mp3
+IB3 Ràdio | Autonómica | https://icecast.ib3radio.com/ib3radio.mp3
+SER Ibiza | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_IBIZA.mp3
+SER Mallorca | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_MALLORCA.mp3
+SER Menorca | Cadena SER | https://server10.emitironline.com:8040/
+COPE Mallorca | COPE | https://wecast-bl01.flumotion.com/copesedes/mallorca.mp3
+COPE Menorca | COPE | https://wecast-bl01.flumotion.com/copesedes/menorca.mp3
+Onda Cero Ibiza y Formentera | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_IBIZAAAC.m3u8
+Onda Cero Mallorca | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/mallorca/master.m3u8
+Onda Cero Menorca | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MENORCAAAC.m3u8
+Radio 5 Islas Baleares | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/pmi/mp3/high
+Radio Nacional Islas Baleares | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/bal/mp3/high
+Alcúdia Ràdio | Local | https://enacast.com/alcudiaradio/streams/HD
+Canal 4 Ràdio | Local | https://stream.recasound.es/proxy/canal4radio/stream
+Das Inselradio | Local | https://addrad.io/445fxk9
+Fibwi Radio | Local | https://sound.gigaradius.eu/proxy/fibwiradio/stream
+Formentera Ràdio | Local | https://relay.stream.enacast-cloud.com:30400/formenteraradioHD.mp3
+HFM Ibiza | Local | https://radio.shoutcheap.com/proxy/hfmibiza/stream
+Hits 1 Ibiza | Local | https://hits1spain-audiomediaradio.radioca.st/hits1mallorca
+Hits 1 Mallorca | Local | https://radio7.pro-fhi.net/radio/9006/hits1ibiza
+IdòFM | Local | https://ido.omedia.cat/listen/idofm/idofm.mp3
+Mallorca-1 | Local | https://streaming.mallorcahit.fm/live
+Marratxí FM | Local | https://c40.radioboss.fm:8226/stream
+Ràdio Illa Formentera | Local | https://srv6021.dns-lcinternet.com:10220/stream
+Ràdio Pollença | Local | https://stream.recasound.es/proxy/radiopollensa/stream
+Radio Vilasound | Local | https://s9.citrus3.com:8174/stream
+
+## Zona / Canarias
+Canarias Radio | Autonómica | https://radio1-rtvc.flumotion.cloud/playlist.m3u8
+SER Club Tenerife | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TENERIFE.mp3
+SER Lanzarote | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_LANZAROTE.mp3
+SER La Palma | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_LA_PALMA.mp3
+SER Las Palmas | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_LAS_PALMAS.mp3
+SER Maspalomas | Cadena SER | https://sonic.globalstreaming.net/8146/stream
+SER Tenerife | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_TENERIFE.mp3
+COPE Gran Canaria | COPE | https://wecast-bl01.flumotion.com/copesedes/laspalmas.mp3
+COPE Tenerife | COPE | https://wecast04-o-cloud.flumotion.com/copesedes/tenerife-mas.mp3
+Onda Cero Las Palmas | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/laspalmas/
+Onda Cero Tenerife | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/tenerife/bitrate_1.m3u8
+Radio 5 Las Palmas | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/lpa/mp3/high
+Radio 5 Tenerife | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/ten/mp3/high
+Radio Nacional Canarias | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/cnr/mp3/high
+esRadio Tenerife | esRadio | https://panel5.soydigital.fm/8024/live?1678447316174
+Atlántico Radio | Local | https://streaming.atlanticoradio.es/atlanticoradio
+Coast FM Tenerife | Local | https://securestreams.autopo.st:1209/tenerife
+Energy FM Tenerife | Local | https://stream.airwavebroadcast.com/listen/energy_fm/energy320
+Europa FM Tenerife | Europa FM | https://str1.mediatelekom.net/proxy/europafm1/stream/;
+Gaymas Maspalomas | Local | https://escucha.calima.fm/cero
+La Clave Stereo | Local | https://stream.integracionvirtual.com/proxy/laclavestereo?mp=/stream
+Lancelot Radio | Local | https://live.lancelot.tv/directo/lancelot.radio/1/index.m3u8
+Oasis FM Tenerife | Local | https://stream3.themediasite.co.uk:8128/
+Onda Tamaraceite | Local | https://relay.stream.enacast-cloud.com:40051/radiotamaraceite128.mp3
+Onda Tenerife | Local | https://radioserver11.profesionalhosting.com/proxy/pkg90177?mp=/stream
+Radio 6 Tenerife | Local | https://ns6.emisionlocal.com/proxy/radio6?mp=/stream
+Radio Atlántida | Local | https://server8.emitironline.com:18766/stream
+Radio Calima | Local | https://escucha.calima.fm/stream
+Radio Chinyero | Local | https://radiostreamingserver.com/listen/radio_chinyero/radio.mp3
+Radio Faro del Noroeste | Local | https://srv7031.dns-lcinternet.com/8090/stream
+Radio Gigante | Local | https://server8.emitironline.com:18163/stream
+Radio Guiniguada | Local | https://streamtotal.net/proxy/guiniguada/;.mp3
+Radio Lanzarote | Local | https://sonic.mediatelekom.net/9054/stream
+Radio Las Medianías | Local | https://streaming.enacast.com/lasmedianias128.mp3
+Radio Mogán | Local | https://streaming.elitecomunicacion.cloud:8334/stream
+Radio Taoro | Local | https://ssl5.azotosolutions.com:1066/;
+Radio Tinamar | Local | https://radiostreaming.online/8012/stream
+Radio Top 21 | Local | https://radiostreaming.online:8004/stream
+RPV Gran Canaria | Local | https://stream.radio-pv.com/
+Son FM | Local | https://sonic.mediatelekom.net:10860/stream
+Vistamar Radio | Local | https://radiostreaming.online/8014/stream
+Xtra Música | Local | https://s36.myradiostream.com/:18372/listen.mp3
+
+## Zona / Cantabria
+SER Asón | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASON.mp3
+SER Castro Urdiales | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CASTRO_URDIALES.mp3
+SER Santander | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SANTANDER.mp3
+SER Torrelavega | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TORRELAVEGA.mp3
+COPE Santander | COPE | https://wecast-bl01.flumotion.com/copesedes/santander.mp3
+Onda Cero Castro Urdiales | Onda Cero | https://server8.emitironline.com:10854/;
+Onda Cero Santander | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_SANTANDERAAC.m3u8
+Radio 5 Cantabria | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/ctb/mp3/high
+Radio Nacional Cantabria | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/ctb/mp3/high
+Cantabria Radio | Local | https://cantabria.radioca.st/stream
+Castro Punto Radio | Local | https://server8.emitironline.com:10891/;
+LOS40 Santander | LOS40 | https://22183.live.streamtheworld.com/LOS40_SANTANDERAAC.aac
+Mix FM Cantabria | Local | https://ns100.emisionlocal.com/proxy/radiomix?mp=/;stream.mp3
+Radio Altamira | Local | https://eu1.lhdserver.es:3239/stream
+Radio Costa Esmeralda | Local | https://s26.myradiostream.com/:14264/listen.mp3
+Radio Foramontanos | Local | https://foramontanos.fm:8443/live
+Radio Kala | Local | https://radio.pperez.es/stream
+Radio Laredo | Local | https://radio.radiolaredo.com/8002/strem
+Radio Merindad de Campoo | Local | https://server8.emitironline.com:18774/stream
+Radio Meruelo | Local | https://ns100.emisionlocal.com/proxy/radiomeruelo?mp=/stream
+Radio Remix Cantabria | Local | https://stream.zeno.fm/qay2bzn27qzuv
+Top Cantabria FM | Local | https://live.topcantabriafm.com/listen/top_cantabria_fm_radio/live
+
+## Zona / Castilla-La Mancha
+SER Albacete | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ALBACETE.mp3
+SER Alcázar | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ALCAZAR.mp3
+SER Ciudad Real | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CIUDAD_REAL.mp3
+SER Cuenca | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_CUENCA.mp3
+SER Guadalajara | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_GUADALAJARA.mp3
+SER Motilla | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_MOTILLA.mp3
+SER Puertollano | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_PUERTOLLANO.mp3
+SER Talavera | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TALAVERA.mp3
+SER Tarancón | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TARANCON.mp3
+SER Toledo | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_TOLEDO.mp3
+SER Valdepeñas | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VALDEPENAS.mp3
+COPE Albacete | COPE | https://wecast-bl02.flumotion.com/copesedes/albacete.mp3
+COPE Ciudad Real | COPE | https://wecast-bl01.flumotion.com/copesedes/ciudadreal.mp3
+COPE Cuenca | COPE | https://wecast-bl01.flumotion.com/copesedes/cuenca.mp3
+COPE Guadalajara | COPE | https://wecast-bl01.flumotion.com/copesedes/guadalajara.mp3
+COPE Toledo | COPE | https://wecast-bl01.flumotion.com/copesedes/toledo.mp3
+Onda Cero Albacete | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALBACETEAAC.m3u8
+Onda Cero Alcázar de San Juan | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALCAZARAAC.m3u8
+Onda Cero Ciudad Real | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_CIUDAD_REALAAC.m3u8
+Onda Cero Cuenca | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_CUENCAAAC.m3u8
+Onda Cero Guadalajara | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_GUADALAJARAAAC.m3u8
+Onda Cero Puertollano | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_PUERTOLLANOAAC.m3u8
+Onda Cero Talavera | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_TALAVERAAAC.m3u8
+Onda Cero Toledo | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_TOLEDOAAC.m3u8
+Onda Cero Valdepeñas | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_VALDEPENASAAC.m3u8
+Radio 5 Castilla-La Mancha | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/tol/mp3/high
+Radio Nacional Castilla-La Mancha | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/clm/mp3/high
+Radio Marca Albacete | Radio Marca | https://server9.emitironline.com:19844/stream
+K90 Radio Cuenca | Local | https://ec1.yesstreaming.net:4390/;
+La Ruñidera Radio | Local | https://vivo.miradio.in/8008/stream
+Onda Polígono | Local | https://icecast.ondapoligono.org/stream
+Pedro Muñoz FM | Local | https://radio.pedromunozfm.com:8443/endirecto.mp3
+Radio 65 | Local | https://stream-166.zeno.fm/sf0qn4ddftktv
+Radio Hellín | Local | https://srv7021.dns-lcinternet.com/8006/stream
+Radio Puebla | Local | https://server10.emitironline.com:9321/
+Radio Serranía | Local | https://stream-59.zeno.fm/suyydyfgwf9uv?zs=a0anzakwTviNz0Aqn6C0xg
+Radio Socuéllamos | Local | https://stream.zeno.fm/a1ec7gx3p48uv
+Radio Surco Tomelloso | Local | https://carina.streamerr.co:8032/surco
+Radio Villacañas | Local | https://stream.mediasector.es/listen/radio_villacanas/radiovillacanas.mp3
+RM Radio La Manchuela | Local | https://cast2.rmradio.es:8053/campillo
+RM Radio Quintanar | Local | https://cast2.rmradio.es:8053/albacete
+SoloRadio Hellín | Local | https://streaming2.elitecomunicacion.es/proxy/soloradiohellin/stream
+Surco Manzanares | Local | https://node-31.zeno.fm/v9k530trzwzuv
+
+## Zona / Castilla y León
+SER Aranda | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ARANDA.mp3
+SER Ávila | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_AVILA.mp3
+SER Azul | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_AZUL.mp3
+SER Bierzo | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_BIERZO.mp3
+SER Burgos | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_BURGOS.mp3
+SER Cuéllar | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_CUELLAR.mp3
+SER León | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_LEON.mp3
+SER Medina | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_MEDINA.mp3
+SER Miranda de Ebro | Cadena SER | https://25483.live.streamtheworld.com/SER_ASO_MIRANDA_EBROAAC_SC
+SER Peñafiel | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_PENAFIEL.mp3
+SER Salamanca | Cadena SER | https://27903.live.streamtheworld.com/SER_SALAMANCAAAC.aac
+SER Segovia | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_SEGOVIA.mp3
+SER Soria | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SORIA.mp3
+SER Valladolid | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_VALLADOLID.mp3
+SER Zamora | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ZAMORA.mp3
+COPE Ávila | COPE | https://wecast-bl01.flumotion.com/copesedes/avila.mp3
+COPE Burgos | COPE | https://wecast-bl01.flumotion.com/copesedes/burgos.mp3
+COPE León | COPE | https://wecast-bl01.flumotion.com/copesedes/leon.mp3
+COPE Palencia | COPE | https://wecast-bl01.flumotion.com/copesedes/palencia.mp3
+COPE Salamanca | COPE | https://wecast-bl01.flumotion.com/copesedes/salamanca.mp3
+COPE Segovia | COPE | https://wecast-bl01.flumotion.com/copesedes/segovia.mp3
+COPE Soria | COPE | https://wecast-bl01.flumotion.com/copesedes/soria.mp3
+COPE Valladolid | COPE | https://wecast-bl01.flumotion.com/copesedes/valladolid.mp3
+COPE Zamora | COPE | https://wecast-bl02.flumotion.com/copesedes/zamora.mp3
+Onda Cero Burgos | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_BURGOSAAC.m3u8
+Onda Cero Ciudad Rodrigo | Onda Cero | https://sonic.sistemahost.es/8134/stream
+Onda Cero La Bañeza | Onda Cero | https://srv7021.dns-lcinternet.com/8012/stream
+Onda Cero León | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_LEONAAC.m3u8
+Onda Cero Palencia | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_PALENCIAAAC.m3u8
+Onda Cero Salamanca | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_SALAMANCAAAC.m3u8
+Onda Cero Segovia | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_SEGOVIAAAC.m3u8
+Onda Cero Valladolid | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/valladolid/master.m3u8
+Onda Cero Zamora | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ZAMORAAAC.m3u8
+Radio 5 Castilla y León | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/vll/mp3/high
+Radio 5 Zamora | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/zam/aac/high
+Radio Nacional Castilla y León | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/cyl/mp3/high
+esRadio Castilla y León | esRadio | https://libertaddigital-radio-live4.flumotion.com/libertaddigital/ld-live4-med.aac
+esRadio Soria | esRadio | https://srv6021.dns-lcinternet.com:10256/stream
+Radio Marca Valladolid | Radio Marca | https://radiomarcavalladolid.streaming-pro.com:6106/radiomarca.mp3
+Anda Onda Lerma | Local | https://radio13.pro-fhi.net/radio/9007/stream
+Europa FM Medina | Europa FM | https://server10.emitironline.com:8102/;
+FM Bierzo | Local | https://streaming12.elitecomunicacion.es/proxy/bierzofm/stream
+Laciana FM | Local | https://nodo102.liveradio.com.es/8004/stream
+Locactiva Radio | Local | https://pr1cen101.emisionlocal.com/proxy/locactivaradio?mp=/stream
+Novaonda | Local | https://sonic.mediatelekom.net/8047/stream
+Onda Bierzo | Local | https://pr1cen101.emisionlocal.com/proxy/ondabierzo?mp=/stream
+Onda Medina | Local | https://s28.myradiostream.com:13006/listen.mp3
+Onda Zamora | Local | https://eu1.lhdserver.es:8003/stream
+Radio Aguilar | Local | https://pr1cen101.emisionlocal.com/proxy/radioaguilar?mp=/stream
+Radio Arlanzón | Local | https://stream.zeno.fm/lmdmr08sga7vv
+Radio Briviesca | Local | https://radios.blumhost.es:8034/stream
+Radio Guardo | Local | https://stream.radioguardoamgu.org/radioguardo.mp3
+Radio Guijuelo | Local | https://radio.guijuelo.es/emision/directo.ogg
+Radio Laciana | Local | https://server8.emitironline.com:18528/stream
+Radio Montealegre | Local | https://sonic2.sistemahost.es:8092/;
+Tormes FM | Local | https://str1.mediatelekom.net/proxy/tormesfm/stream
+Vive Radio | Local | https://streaming.viveradio.es/viveburgos
+
+## Zona / Cataluña
+Catalunya Informació | Autonómica | https://shoutcast.ccma.cat/ccma/catalunyainformacioHD.mp3
+Catalunya Ràdio | Autonómica | https://directes-radio-int.3catdirectes.cat/live-content/catalunya-radio-hls/bitrate_1.m3u8
+iCat FM | Autonómica | https://shoutcast.ccma.cat/ccma/icatHD.mp3
+SER Barcelona | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_BARCELONA.mp3
+SER Catalunya | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CAT.mp3
+SER Catalunya Central | Cadena SER | https://streaming.enacast.com:8000/taronjadigital-bages56.mp3
+SER Ebre | Cadena SER | https://cadenaserebre.streaming-pro.com:6021/stream
+SER Girona | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_GIRONA.mp3
+SER Lleida | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_LLEIDA.mp3
+SER Penedès-Garraf | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_PENEDES_GARRAF.mp3
+SER Reus | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_REUS.mp3
+SER Tarragona | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TARRAGONA.mp3
+COPE Barcelona | COPE | https://wecast-bl01.flumotion.com/copesedes/barcelona.mp3
+COPE Girona | COPE | https://wecast-bl01.flumotion.com/copesedes/gerona.mp3
+COPE Lleida | COPE | https://wecast-bl01.flumotion.com/copesedes/lleida.mp3
+COPE Tarragona | COPE | https://wecast-bl01.flumotion.com/copesedes/tarragona.mp3
+Onda Cero Barcelona | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_BARCELONAAAC.m3u8
+Onda Cero Lleida | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_LLEIDAAAC.m3u8
+Onda Cero Tarragona | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_TARRAGONAAAC.m3u8
+Onda Cero Vilanova | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_VILANOVAAAC.m3u8
+Radio 5 Cataluña | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/bcn/mp3/high
+Radio Nacional Catalunya | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/cat/mp3/high
+Alcanar Ràdio | Local | https://relay.stream.enacast-cloud.com:40241/alcanarradioHD.mp3
+Alpicat Ràdio | Local | https://enacast.com/alpicatradio/streams/SD
+Altafulla Ràdio | Local | https://enacast.com/altafullaradio/streams/HD
+amb2 FM | Local | https://frilab.wlan.cat/amb2fm
+Anoia Radio | Local | https://anoiaradio.stream.laut.fm/anoiaradio
+Barcelona City FM | Local | https://s2.radio.co/sd9da54aa0/listen
+Cadena 100 Barcelona | Cadena 100 | https://cadena100bcn-cope.flumotion.com/playlist.m3u8
+Can10FM | Local | https://radios.solumedia.com/6716/stream
+Canal Blau | Local | https://enacast.com/canalblau/streams/SD
+Cerdanyola Ràdio | Local | https://comcast01-h-cloud.flumotion.com/ajcerdanyola/live.mp3
+Colera Ràdio | Local | https://servidor24-5.brlogic.com:7494/live
+Constantí Ràdio | Local | https://streaming.enacast.com/radioconstantiSD.mp3
+El Prat Ràdio | Local | https://server.elprat.digital/stream.mp3
+Espluga FM Ràdio | Local | https://relay.stream.enacast-cloud.com:40319/esplugafmHD.mp3
+Esplugues FM | Local | https://antares.dribbcast.com/proxy/espluguesfm?mp=/stream
+Flaix FM | Música | https://stream.flaixfm.cat/icecast
+Fórmula CAT | Local | https://stream.rubostudio.es/listen/cat/radio.mp3
+Gran Via Ràdio | Local | https://servidor14-3.brlogic.com:7066/live
+Imagina Radio | Local | https://relay.stream.enacast-cloud.com:30286/imaginaradioHD.mp3
+LOS40 Catalunya | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CAT_SC
+Matadepera Ràdio | Local | https://relay.stream.enacast-cloud.com:30360/radiomatadeperaSD.mp3
+Mataró Ràdio | Local | https://relay.stream.enacast-cloud.com:30049/mataroradioHD.mp3
+Montserrat Ràdio | Local | https://enacast.com/radioabadiademontserrat/streams/HD
+Nova Radio Lloret | Local | https://lloret.frilab.com:8443/lloret
+Ona Cat Ràdio | Local | https://server8.emitironline.com:10824/
+Ona Codinenca | Local | https://relay.stream.enacast-cloud.com:40230/onacodinencaHD.mp3
+Ona de Sants-Montjuïc | Local | https://edge.mixlr.com/channel/dlyio
+Ona Mar | Local | https://streaming.enacast.com/onamar128.mp3
+Onda 80 Radio Bellvitge | Local | https://radiostreamingserver.com/listen/onda80bellvitge/radio.mp3
+RAC1 | Actualidad | https://playerservices.streamtheworld.com/api/livestream-redirect/RAC_1.mp3
+RAC105 | Local | https://playerservices.streamtheworld.com/api/livestream-redirect/RAC105.mp3
+Ràdio 4 | Local | https://rtvelivestream.rtve.es/rtvesec/rne/rne_r4_main.m3u8
+Radio Amistad | Local | https://srv7031.dns-lcinternet.com/8010/stream
+Ràdio Àrab | Local | https://radioarab.streamradio.live/listen/radio/stream
+Ràdio Arenys de Munt | Local | https://enacast.com/radioarenysdemunt/streams/HD
+Ràdio Barberà | Local | https://relay.stream.enacast-cloud.com:40318/radiobarberaHD.mp3
+Ràdio Begur | Local | https://streaming.enacast.com/radiobegurHD.mp3
+Ràdio Caldes | Local | https://relay.stream.enacast-cloud.com:40062/radiocaldes128.mp3
+Ràdio Cardedeu | Local | https://azuracast.rtvc.cat/radio/8000/radio.mp3
+Ràdio Cassà | Local | https://eu1.lhdserver.es:9085/stream
+Radio Castelldefels | Local | https://streaming.enacast.com/radiocastelldefels128.mp3
+Ràdio Ciutat de Badalona | Local | https://enacast.com/radiob/streams/HD
+Ràdio Corbera | Local | https://streaming.enacast.com/radiocorbera128.mp3
+Ràdio Cornellà | Local | https://enacast.com/radiocornella/streams/SD
+Ràdio Cubelles | Local | https://streaming.enacast.com/cubelles128.mp3
+Ràdio Cunit | Local | https://streaming.enacast.com/radiocunitHD.mp3
+Ràdio Desvern | Local | https://enacast.com/radiodesvern/streams/HD
+Ràdio el Vendrell | Local | https://enacast.com/rtvelvendrell/streams/SD
+Ràdio Esparreguera | Local | https://relay.stream.enacast-cloud.com:40091/radioesparraguera128.mp3
+Radio Estel | Local | https://srv6021.dns-lcinternet.com:10244/stream
+Ràdio Falset | Local | https://radiofalset.streaming-pro.com:8026/stream
+Ràdio Flaixbac | Local | https://stream.flaixbac.cat/icecast
+Ràdio Flix | Local | https://server8.emitironline.com:18940/stream
+Ràdio Gavà | Local | https://enacast.com/radiogava/streams/SD
+Ràdio Gelida | Local | https://gelida.raudio.es:8000/stream
+Ràdio Gràcia | Local | https://usa20.fastcast4u.com:3590/;.mp3
+Ràdio Havanera | Local | https://a5.asurahosting.com:7220/radio.mp3
+Ràdio Igualada | Local | https://srv7031.dns-lcinternet.com/8024/stream
+Ràdio la Selva | Local | https://enacast.com/radiolaselva/streams/SD
+Ràdio l'Hospitalet de l'Infant | Local | https://streaming.enacast.com/radiohospitalet56.mp3
+Ràdio Llançà | Local | https://relay.stream.enacast-cloud.com:40323/radiollancaHD.mp3
+Ràdio Llavaneres | Local | https://streaming.enacast.com/radiollavaneres128.mp3
+Ràdio Manlleu | Local | https://enacast.com/radiomanlleu/streams/HD
+Radio Marina | Local | https://streaming.enacast.com/radiomarina128.mp3
+Radio Molins | Local | https://enacast.com/radiomolinsderei/streams/HD
+Ràdio Montblanc | Local | https://relay.stream.enacast-cloud.com:40045/radiomontblanc128.mp3
+Ràdio Montornès | Local | https://cast4.my-control-panel.com/proxy/rmonto/stream
+Ràdio Palafrugell | Local | https://radio.martiproduccions.com/radiopalafrugell
+Ràdio Palamós | Local | https://relay.stream.enacast-cloud.com:30352/radiopalamosHD.mp3
+Ràdio Piera | Local | https://rapiera-mscsoft.radioca.st/stream
+Radio Pineda | Local | https://streaming.enacast.com/radiopineda56.mp3
+Ràdio Ponts | Local | https://enacast.com/radioponts/streams/HD
+Ràdio Puig-reig | Local | https://enacast.com/puigreig/streams/SD
+Ràdio Ràpita | Local | https://enacast.com/radiorapita/streams/SD
+Ràdio Sabadell | Local | https://streamer.radio.co/s39e9c768a/listen
+Ràdio Salut | Local | https://radiomarcabcnmedia.dns-lcinternet.com:9001/stream
+Ràdio Sant Boi | Local | https://streaming.enacast.com/radiosantboi128.mp3
+Ràdio Sant Esteve Sesrovires | Local | https://relay.stream.enacast-cloud.com:40301/radiosantesteveHD.mp3
+Ràdio Sant Feliu de Guíxols | Local | https://streaming.enacast.com/radiosantfeliudeguixolsHD.mp3
+Ràdio Sant Fruitós | Local | https://ascella.streamerr.co/listen/radiosantfruitos/radio.mp3
+Ràdio Santpedor | Local | https://radiosantpedor.radioca.st/stream
+Ràdio Sant Quirze | Local | https://streaming.enacast.com/radiosantquirzeHD.mp3
+Ràdio Sant Vicenç | Local | https://streaming.enacast.com/stvicenc56.mp3
+Ràdio Sentmenat | Local | https://enacast.com/radiosentmenat/streams/HD
+Ràdio Seu | Local | https://enacast.com/radioseu/streams/HD
+Ràdio Taradell | Local | https://relay.stream.enacast-cloud.com:40314/radiotaradellHD.mp3
+Ràdio Tàrrega | Local | https://enacast.com/radiotarrega/streams/HD
+Ràdio Tele-Taxi | Local | https://mdstrm.com/audio/697382c0662b3e30d30e12a4/live.m3u8
+Ràdio Terrassa | Local | https://control.streaming-pro.com:8002/stream
+Radio Tordera | Local | https://relay.stream.enacast-cloud.com:40295/radiotorderaHD.mp3
+Ràdio Ulldecona | Local | https://enacast.com/radioulldecona/streams/HD
+Ràdio Vilablareix | Local | https://enacast.com/radiovilablareix/streams/SD
+Ràdio Vilafranca | Local | https://radio.rtvvilafranca.cat/rtvvilafranca.mp3
+Ràdio Vilamajor | Local | https://stream980.servemp3.com/radio
+Ràdio Voltregà | Local | https://streaming.radiovoltrega.com/directe
+Ripollès FM | Local | https://streaming.enacast.com/livefm128.mp3
+Ripollet Ràdio | Local | https://directe.ripolletradio.cat/live?mp3
+Rock FM Barcelona | Rock FM | https://rockfm-barcelona.flumotion.com/playlist.m3u8
+Una Cosa Ràdio | Local | https://node-23.zeno.fm/v27tywkbwp8uv
+Vilassar Ràdio | Local | https://relay.stream.enacast-cloud.com:40226/radiovilassardemarHD.mp3
+
+## Zona / Ceuta y Melilla
+SER Ceuta | Cadena SER | https://21223.live.streamtheworld.com/SER_CEUTA.mp3
+SER Melilla | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MELILLA.mp3
+Onda Cero Ceuta | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_CEUTAAAC.m3u8
+Radio 5 Ceuta | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/ceu/mp3/high
+Radio 5 Melilla | Radio Nacional | https://rnelivestream.rtve.es/rne5/mel/master.m3u8
+Radio Nacional Ceuta | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/ceu/mp3/high
+Radio Nacional Melilla | Radio Nacional | https://rnelivestream.rtve.es/rne1/mel/master.m3u8
+
+## Zona / Comunidad de Madrid
+Onda Madrid | Autonómica | https://live.telemadrid.cross-media.es/6389770485112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzcwNDg1MTEyIn0.MZsybG7gZngXIa5TKgjC4kKqA5hzM_oyShyMLKKaohQ/chunklist_audio0.m3u8
+SER Madrid | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_MADRID.mp3
+SER Madrid Norte | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_MADRID_NORTE.mp3
+SER Madrid Oeste | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MADRID_OESTE.mp3
+SER Madrid Sierra | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_MADSIERRA.mp3
+SER Madrid Sur | Cadena SER | https://25453.live.streamtheworld.com/SER_MAS_MADRID_SC
+COPE Sierra de Madrid | COPE | https://wecast-bl01.flumotion.com/copesedes/villalba.mp3
+Onda Cero Alcalá de Henares | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALCALAAAC.m3u8
+Onda Cero Madrid Sur | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MADRID_SURAAC.m3u8
+Onda Cero Sierra | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MADRIDSIERRAAAC.m3u8
+Radio Marca Madrid | Radio Marca | https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL_SC
+Antena CEMU | Local | https://sonic.mediatelekom.net/9980/stream
+Bravo por la Radio | Local | https://everestpanel.lowcoststream.com:5567/stream
+Chueca FM | Local | https://streaming2.elitecomunicacion.es/proxy/chuecafm/stream
+La Indie Madrid | Local | https://stream.emisorasmusicales.net/listen/la_indie/laindie-madrid.mp3
+Libre FM | Local | https://stream.zeno.fm/4yv8mmea51zuv
+LOS40 Madrid | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_MADRID.mp3
+Master FM Madrid | Local | https://radios.lamaster.es:8000/web24
+OMC Radio | Local | https://radio.radiobot.org/listen/omc/directo.mp3
+Onda Aranjuez | Local | https://server8.emitironline.com:18544/stream
+Onda Vallekana | Local | https://sonic.sistemahost.es/8152/;
+Radio Callao Madrid | Local | https://server8.emitironline.com:18176/stream
+Radio Radio | Local | https://az.csolarosa.net/listen/radio_radio/radio.mp3
+Radio Vallekas | Local | https://radio.radiobot.org/listen/rvk/rvk.mp3
+Radio Villalba | Local | https://srv7041.dns-lcinternet.com/8042/stream
+REC Radio | Local | https://server9.emitironline.com:19488/stream
+Ushuaïa Radio | Local | https://s4.radio.co/sc6f29e098/listen
+
+## Zona / Comunidad Valenciana
+À Punt | Autonómica | https://fastly.live.brightcove.com/1854461588069069227/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NTQ0NjE1ODgwNjkwNjkyMjcifQ.RKqA-z0MRntFVph2G3tE9YzBp7vfdMXcynOKpyqvZTg/playlist-hls-dvr.m3u8
+SER Alcoy | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_ASO_ALCOY.mp3
+SER Alicante | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_ALICANTE.mp3
+SER Benidorm | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_BENIDORM.mp3
+SER Castellón | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_CASTELLON.mp3
+SER Dénia | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_DENIA.mp3
+SER Elche | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_ASO_ELCHE.mp3
+SER Elda | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ELDA.mp3
+SER Gandia | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_ASO_GANDIA.mp3
+SER La Vall d'Uixó | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_VALLDUIXO.mp3
+SER Ontinyent | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ONTIYENT.mp3
+SER Orihuela | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ORIHUELA.mp3
+SER Valencia | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_VALENCIA.mp3
+SER Villena | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VILLENA.mp3
+SER Xàtiva | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_XATIVA.mp3
+COPE Alcoy | COPE | https://server8.emitironline.com:10876/;
+COPE Alicante | COPE | https://wecast-bl01.flumotion.com/copesedes/alicante.mp3
+COPE Castellón | COPE | https://wecast-bl01.flumotion.com/copesedes/castellon.mp3
+COPE Dénia | COPE | https://wecast-bl01.flumotion.com/copesedes/denia.mp3
+COPE Valencia | COPE | https://wecast-bl01.flumotion.com/copesedes/valencia.mp3
+COPE Vinaròs | COPE | https://wecast-bl01.flumotion.com/copesedes/vinaroz.mp3
+Onda Cero Alicante | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALICANTEAAC.m3u8
+Onda Cero Alzira | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ALZIRAAAC.m3u8
+Onda Cero Castellón | Onda Cero | https://19993.live.streamtheworld.com/OC_CASTELLONAAC/HLS/playlist.m3u8
+Onda Cero Elche | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_ELCHEAAC.m3u8
+Onda Cero Gandia | Onda Cero | https://one.cloudstreaming.eu/proxy/ondacero/stream
+Onda Cero Marina Baixa | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_VILLAJOYOSAAAC.m3u8
+Onda Cero Sagunto | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_SAGUNTOAAC.m3u8
+Onda Cero Valencia | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/valencia/master.m3u8
+Onda Cero Vega Baja | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_TORREVIEJAAAC.m3u8
+Radio 5 Comunidad Valenciana | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/vlc/mp3/high
+Radio Nacional Comunidad Valenciana | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/val/mp3/high
+Radio Nacional Valencia | Radio Nacional | https://rnelivestream.rtve.es/rne1/val/128/seglist.m3u8
+esRadio Elche | esRadio | https://ns6.emisionlocal.com/proxy/esradioelche?mp=/stream
+esRadio Valencia | esRadio | https://aequum821.dns-lcinternet.com:8200/stream
+Radio Marca Elche | Radio Marca | https://directo.teleelx.es:8000/radio.mp3
+Activa FM Valencia | Local | https://stream.emisorasmusicales.net/radio/8000/activafm.mp3
+Aldaia Ràdio | Local | https://relay.stream.enacast-cloud.com:30223/aldaiaradioHD.mp3
+Alzira Ràdio | Local | https://alziraradiomob.streaming-pro.com:6172/alziraradio.mp3
+BayRadio Spain | Local | https://securestreams2.autopo.st:1317/stream
+Benicarló Ràdio | Local | https://streaming.enacast.com/radiobenicarlo128.mp3
+Bikini FM | Local | https://stream.emisorasmusicales.net/listen/bikini_fm/bikinifm.mp3
+Comboi Ràdio | Local | https://stream.emisorasmusicales.net/listen/comboi/comboi.mp3
+Costa Blanca Radio | Local | https://stream.costablancaradio.nl/costablancaradio
+Gold FM | Local | https://stream.emisorasmusicales.net/radio/8050/goldfm.mp3
+La Jungla Radio Valencia | Local | https://azurasttp.es/listen/wepappnew/webappnew.mp3
+La Que Suena | Local | https://stream.emisorasmusicales.net/radio/8090/laquesuena.mp3
+Latina FM Alicante | Local | https://eu1.lhdserver.es:9221/stream
+Llosa FM | Local | https://stream.zeno.fm/2ntgukmg0hhvv
+LOS40 Castellón | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_ASO_CASTELLON.mp3
+Muy Buena Valencia | Local | https://stream.emisorasmusicales.net/listen/muybuena/muybuena.mp3
+Onda Azul Torrevieja | Local | https://usa3.lhdserver.es:8199/stream?type=.mp3
+Party FM | Local | https://stream.emisorasmusicales.net/listen/party_fm/partyfm.mp3
+Play Radio Valencia | Local | https://icecast-eu-1.cdn.enetres.net/playradio
+Radio 90 FM Valencia | Local | https://stream90.es/listen/radio90fm/radio
+Ràdio Altea | Local | https://enacast.com/radioaltea/streams/HD
+Ràdio Bocairent | Local | https://a10.asurahosting.com:7680/radio.mp3
+Ràdio Calp | Local | https://stream.emisorasmusicales.net/listen/radio-calp/radio-calp.mp3
+Radio Ibi | Local | https://streaming.enacast.com/radioibiSD.mp3
+Ràdio Litoral | Local | https://stream.serviciospararadios.es/radio/8310/litoralfm.mp3
+Ràdio Litoral Oro | Local | https://stream.serviciospararadios.es/listen/litoral_oro/litoral-oro.mp3
+Ràdio l'Om Picassent | Local | https://radiolom.es:8800/;&type=mp3
+Ràdio Manises | Local | https://stream.mediasector.es/listen/radiomanises/radiomanises.mp3
+Radio Monóvar | Local | https://radioserver12.profesionalhosting.com/proxy/pkg155112/stream
+Radio Murta | Local | https://stream.recasound.es/proxy/radiomurta/stream
+Radio Pinoso | Local | https://acast.mcmpinoso.com:8010/radio.mp3
+Ràdio Sol Albal | Local | https://stream.mediasector.es/listen/radiosol_albal/radiosolalbal.mp3
+Radio Utiel | Local | https://player.radioutiel.es/;stream.mp3
+Radio Valencia | Local | https://listen.radiovalencia.fm/live
+Radio Valencianismo | Local | https://stream.zeno.fm/oqux7fanb3lvv
+Ràdio Vila-real | Local | https://pr1cen101.emisionlocal.com/proxy/radiovilareal?mp=/live
+Radio Zona Benetússer | Local | https://stream.zeno.fm/31tbhym5cm8uv
+Riba-roja Ràdio | Local | https://streaming.enacast.com/radioribarroja128.mp3
+Torrevieja Radio | Local | https://eu1.lhdserver.es:3031/stream
+TotRàdio | Local | https://www.totradio.com:8000/128kbps
+Vega Baja Radio | Local | https://node-21.zeno.fm/3xnvzk9dztzuv
+Versión Radio | Local | https://radioserver11.profesionalhosting.com/proxy/hcauhcvs?mp=/stream
+Xúquer Radio | Local | https://jose-radiohosting.radioca.st/mp3
+
+## Zona / Extremadura
+Canal Extremadura | Autonómica | https://dpdcrurkn82q1.cloudfront.net/wct-24e14bfa-c6bf-4b58-9b12-dda97484f818/continuous/4d975a39-0232-43e0-9277-9503453777a9/radio-live/radio_128k-aac.m3u8
+SER Cáceres | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CACERES.mp3
+SER Extremadura | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_EXTREMADURAAAC.aac
+SER Mérida | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MERIDA.mp3
+SER Norte de Extremadura | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_NORTE_EXTREMADURA.mp3
+SER Tierra de Barros | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ALMENDRALEJO.mp3
+SER Vegas Altas | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VEGAS_ALTAS.mp3
+COPE Badajoz | COPE | https://wecast-bl01.flumotion.com/copesedes/badajoz.mp3
+COPE Cáceres | COPE | https://wecast-bl01.flumotion.com/copesedes/caceres.mp3
+COPE Mérida | COPE | https://wecast-bl01.flumotion.com/copesedes/merida.mp3
+Onda Cero Badajoz | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_BADAJOZAAC.m3u8
+Onda Cero Cáceres | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_CACERESAAC.m3u8
+Onda Cero Mérida | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MERIDAAAC.m3u8
+Radio 5 Extremadura | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/cce/mp3/high
+Radio Nacional Extremadura | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/ext/mp3/high
+esRadio Extremadura | esRadio | https://radio.esradioextremadura.com/;stream.mp3
+Cadena 100 Vegas Altas | Cadena 100 | https://eu1.lhdserver.es:8017/stream
+Radio Miajadas | Local | https://srv7031.dns-lcinternet.com/8044/stream
+
+## Zona / Galicia
+Radio Galega | Autonómica | https://crtvg-radiogalega-hls.flumotion.cloud/chunklist.m3u8
+Radio Galega Música | Autonómica | https://crtvg-radiogalega-musica-hls.flumotion.cloud/playlist.m3u8
+SER Arosa | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_AROSA.mp3
+SER Baixo Miño | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_BAIXOMINO.mp3
+SER Coruña | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_CORUNA.mp3
+SER Ferrol | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_FERROL.mp3
+SER Galicia | Cadena SER | https://27913.live.streamtheworld.com/SER_GALICIA_SC
+SER Lugo | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_LUGOAAC.aac
+SER Nordes | Cadena SER | https://25483.live.streamtheworld.com/SER_ASO_CEE.mp3
+SER Ourense | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_OURENSE.mp3
+SER Pontevedra | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_PONTEVEDRA.mp3
+SER Vigo | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_VIGO.mp3
+COPE A Coruña | COPE | https://wecast-bl01.flumotion.com/copesedes/lacoruna.mp3
+COPE Ferrol | COPE | https://wecast-bl01.flumotion.com/copesedes/ferrol.mp3
+COPE Lugo | COPE | https://wecast-bl01.flumotion.com/copesedes/lugo.mp3
+COPE Ourense | COPE | https://wecast-bl01.flumotion.com/copesedes/orense.mp3
+COPE Pontevedra | COPE | https://wecast-bl01.flumotion.com/copesedes/pontevedra.mp3
+COPE Ribadeo | COPE | https://wecast-bl01.flumotion.com/copesedes/ribadeo.mp3
+COPE Santiago | COPE | https://wecast-bl01.flumotion.com/copesedes/santiago.mp3
+COPE Vigo | COPE | https://wecast-bl01.flumotion.com/copesedes/vigo.mp3
+Onda Cero A Coruña | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OCAAC.m3u8
+Onda Cero Lugo | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_LUGOAAC.m3u8
+Onda Cero Monforte | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MONFORTEAAC.m3u8
+Onda Cero Ourense | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/ourense/master.m3u8
+Onda Cero Pontevedra | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_PONTEVEDRAAAC.m3u8
+Onda Cero Santiago | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_SANTIAGOAAC.m3u8
+Onda Cero Vigo | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/vigo/master.m3u8
+Radio Nacional Galicia | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/gal/mp3/high
+esRadio Galicia | esRadio | https://libertaddigital-radio-live2.flumotion.com/libertaddigital/ld-live2-low.mp3
+Radio Marca Coruña | Radio Marca | https://27873.live.streamtheworld.com/RADIOMARCA_CORUNA.mp3?dist=radiomarcaweb
+A Xente de Teo | Local | https://axentedeteo.ddns.net/radio/8000/radio.mp3
+Kiss FM Galicia | Kiss FM | https://server8.emitironline.com:18394/stream
+LOS40 Classic Vigo | LOS40 | https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40CL_ASO_VIGO.mp3
+Metro FM Ferrol | Local | https://metrofm01.arsenet.com/stream
+Radio 8 Vigo | Local | https://relay.stream.enacast-cloud.com:30271/radio8HD.mp3
+Radio Estrada | Local | https://srv6022.dns-lcinternet.com:8059/live
+Radio Fene | Local | https://srv7031.dns-lcinternet.com/8086/stream
+Radio Festa | Local | https://server8.emitironline.com:18743/
+Radio FilispiM | Local | https://streaming.cuacfm.org/filispim.mp3
+Radiofusion | Local | https://srv7031.dns-lcinternet.com/8032/stream
+Radio Líder | Local | https://server8.emitironline.com:18520/
+Radio Líder Santiago | Local | https://server8.emitironline.com:18520/stream
+Radio Linguas | Local | https://radiolinguas.eu:8001/radiolinguas
+Radio Municipal de Tui | Local | https://srv7021.dns-lcinternet.com/8070/stream
+Radio Oleiros | Local | https://radiooleiros.streaming-pro.com:8034/stream.mp3
+Radio Piratona | Local | https://zeppelin.streampunk.cc/_stream/radiopiratona.ogg
+Radio Redondela | Local | https://stream.visualtec.host:8000/redondela.mp3
+RadioVoz | Local | https://live.radiovoz.es/mp3/stream_coruna.mp3
+RadioVoz Compostela | Local | https://live.radiovoz.es/mp3/stream_santiago.mp3?source=web&station=7&dial=Santiago_de_Compostela
+RadioVoz Lugo | Local | https://live.radiovoz.es/mp3/stream_lugo.mp3
+RadioVoz Ourense | Local | https://live.radiovoz.es/mp3/stream_orense.mp3
+RadioVoz Pontevedra | Local | https://live.radiovoz.es/mp3/stream_vigo.mp3
+Son Galicia Radio | Local | https://crtvg-songalicia-hls.flumotion.cloud/chunklist_b300000.m3u8
+Sons iRadio | Local | https://pl.crystalweb.net:6640/stream
+
+## Zona / La Rioja
+SER Calahorra | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CALAHORRA.mp3
+SER Haro | Cadena SER | https://streaming.radioharo.com/radioharo.mp3
+SER Rioja | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_RIOJA.mp3
+COPE Logroño | COPE | https://wecast-bl01.flumotion.com/copesedes/logrono.mp3
+Onda Cero La Rioja | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_LOGRONOAAC.m3u8
+Radio 5 La Rioja | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/rio/mp3/high
+Radio Nacional La Rioja | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/rio/mp3/high
+Radio Arnedo | Local | https://stream20.usastreams.com/8154/stream
+Radio Logroño | Local | https://stream.zeno.fm/19buxw48djlvv
+
+## Zona / Navarra
+SER Pamplona | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_PAMPLONA.mp3
+SER Tafalla | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TAFALLA.mp3
+SER Tudela | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_TUDELA.mp3
+COPE Pamplona | COPE | https://wecast-bl01.flumotion.com/copesedes/pamplona.mp3
+COPE Tierra Estella | COPE | https://server8.emitironline.com:9866/radio
+COPE Tudela | COPE | https://wecast-bl01.flumotion.com/copesedes/tudela.mp3
+Onda Cero Pamplona | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_PAMPLONAAAC.m3u8
+Radio 5 Navarra | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/nav/mp3/high
+Radio Nacional Navarra | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/nav/mp3/high
+Cadena 100 Estella | Cadena 100 | https://server9.emitironline.com:9373/radio
+Eguzki Irratia | Local | https://streaming.eguzki.eus/eguzki.mp3
+
+## Zona / País Vasco
+EITB Musika | Autonómica | https://multimedia.eitb.eus/live-content/eitbmusika-hls/master.m3u8
+Euskadi Irratia | Autonómica | https://multimedia.eitb.eus/live-content/euskadirratia-hls/master.m3u8
+Euskal Kantak | Autonómica | https://multimedia.eitb.eus/live-content/eitbeuskalkantak-hls/master.m3u8
+Gaztea | Autonómica | https://multimedia.eitb.eus/live-content/gaztea-hls/master.m3u8
+Radio Euskadi | Autonómica | https://multimedia.eitb.eus/live-content/radioeuskadi-hls/master.m3u8
+Radio Vitoria | Autonómica | https://multimedia.eitb.eus/live-content/radiovitoria-hls/master.m3u8
+SER Bilbao | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_BILBAO.mp3
+SER Eibar | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_EIBAR.mp3
+SER Irun | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_IRUN.mp3
+SER San Sebastián | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SAN_SEBASTIAN.mp3
+SER Vitoria | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VITORIA.mp3
+COPE Bilbao | COPE | https://wecast-bl01.flumotion.com/copesedes/bilbao.mp3
+COPE San Sebastián | COPE | https://wecast-bl01.flumotion.com/copesedes/ssebastian.mp3
+COPE Vitoria | COPE | https://wecast-bl01.flumotion.com/copesedes/vitoria.mp3
+Onda Cero Bilbao | Onda Cero | https://atres-live.ondacero.es/live/delegaciones/oc/bilbao/bitrate_1.m3u8
+Onda Cero San Sebastián | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_SSEBASTIANAAC.m3u8
+Onda Cero Vitoria | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_VITORIAAAC.m3u8
+Radio 5 País Vasco | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/vit/mp3/high
+Radio Nacional País Vasco | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/eus/mp3/high
+Radio Marca Bilbao | Radio Marca | https://server8.emitironline.com:18475/stream
+Radio Marca Donostia | Radio Marca | https://marca-sansebastian.streaming-pro.com:6101/live
+Ataria Irratia | Local | https://server8.emitironline.com:18444/stream
+Ataun Irratia | Local | https://zuzenean.ataunirratia.eus/zuzenean01.aacp
+Bilbo Hiria Irratia | Local | https://server8.emitironline.com:18392/stream
+Bizkaia Irratia | Local | https://stream.mediasector.es/radio/8230/bizkaiairratia.mp3
+Bizkaia Irratia Musika | Local | https://stream.mediasector.es/listen/bizkaia_irratia_musika/radio.mp3
+Cadena 100 Gipuzkoa | Cadena 100 | https://stream.zeno.fm/129gp05ccchvv
+Europa FM Gipuzkoa | Europa FM | https://stream.zeno.fm/se76qau1hc9uv
+Formula Hit | Local | https://sonic.sistemahost.es/8176/stream?1785319144024
+Hala Bedi | Local | https://stream.halabedi.eus/1B
+Irola Irratia | Local | https://s.streampunk.cc/irola_irratia.mp3
+Mozoilo Irratia | Local | https://a10.asurahosting.com:9060/radio.mp3
+Naiz Irratia | Local | https://zuzenean.naizirratia.eus/naiz_irratia.mp3
+Norte Radio | Local | https://servidor38-5.brlogic.com:7424/live
+Oiartzun Irratia | Local | https://stream.halabedi.eus/oiartzun.mp3
+Punk Irratia | Local | https://punkirratia.net:8443/punk
+Radio 7 Barakaldo | Local | https://radio7.streaming-pro.com:6146/radio7.mp3
+Radio Donosti | Local | https://cdn-peer011.streaming-pro.com:6139/radiodonosti.mp3
+Radio Gorbea | Local | https://cdn-peer021.streaming-pro.com:6135/radiogorbea.mp3
+Radio Nervión | Local | https://radionervion.streaming-pro.com:6132/radionervion
+Santurtzi Irratia | Local | https://one.cloudstreaming.eu/proxy/stzradio/stream
+Segura Irratia | Local | https://soporte.ikernet.net:6443/listen/segura_irratia/radio.mp3
+Sorgintxu Irratia | Local | https://stream.zeno.fm/42qzmgdu4tzuv
+Ttanttakun Irratia | Local | https://ttanttakun.org/stream/ttanttakun.ogg
+Urban FM Bilbao | Local | https://urbanfm.streamradio.live/listen/urbanfm/pdigitales
+Xorroxin Irratia | Local | https://control.streaming-pro.com:6002/xorroxinirratia.mp3
+Zintzilik Irratia | Local | https://aizu.maritxusarea.eus/listen/zintzilik_irratia/radio.mp3
+
+## Zona / Región de Murcia
+Onda Regional de Murcia | Autonómica | https://crmlive.redctnet.es/liveedge/orm/orm/chunklist_w329392737.m3u8
+SER Cartagena | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_CARTAGENA.mp3
+SER Lorca | Cadena SER | https://playerservices.streamtheworld.com/api/livestream-redirect/SER_LORCA.mp3
+SER Murcia | Cadena SER | https://25593.live.streamtheworld.com/SER_MURCIA_SC
+COPE Alhama | COPE | https://eu1.lhdserver.es:3197/stream
+COPE Cartagena | COPE | https://wecast03-h-cloud.flumotion.com/copesedes/cartagena.mp3
+COPE Cieza | COPE | https://sonic.mediatelekom.net/8448/;
+COPE Jumilla | COPE | https://eu1.lhdserver.es:9055/stream
+COPE Lorca | COPE | https://wecast-bl01.flumotion.com/copesedes/lorca.mp3
+COPE Murcia | COPE | https://wecast-bl01.flumotion.com/copesedes/murcia.mp3
+COPE Sureste | COPE | https://sonic.mediatelekom.net/8538/live
+COPE Yecla | COPE | https://eu1.lhdserver.es:9169/stream
+Onda Cero Cartagena | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_CARTAGENAAAC.m3u8
+Onda Cero Murcia | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MURCIAAAC.m3u8
+Onda Cero Noroeste | Onda Cero | https://sonic.mediatelekom.net/8572/stream
+Onda Cero Yecla | Onda Cero | https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_YECLAAAC.m3u8
+Radio 5 Murcia | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne5/mur/mp3/high
+Radio Nacional Murcia | Radio Nacional | https://dispatcher.rndfnk.com/crtve/rne1/mur/mp3/high
+esRadio Murcia | esRadio | https://sonic.mediatelekom.net/8274/stream
+Azul FM Murcia | Local | https://azura5.emisiononline.es:8000/azulfm986
+Color Estéreo | Local | https://azura5.emisiononline.es/listen/colorestereo/radio.mp3
+Frecuencia Murcia Económica | Local | https://eu1.lhdserver.es:9153/stream
+Kiss FM Yecla | Kiss FM | https://ondamusical.com/kissfmyecla
+La Jungla Radio Cieza | Local | https://central.radiolocal.eu/radio/8020/lajunglacieza128
+Metropólitan Radio | Local | https://sonic.mediatelekom.net/8012/stream
+Moderna FM | Local | https://panel.radioip.es/listen/modernafmwebexternas/radio.mp3
+Murcia FM Radio | Local | https://c18.radioboss.fm:18300/murcia
+Onda Cieza | Local | https://sonic.mediatelekom.net/8436/stream
+Onda Regional Música | Local | https://crmlive.redctnet.es/liveedge/orm/ormmusical/chunklist_w835504041.m3u8
+Órbita Dance | Local | https://panel.radioip.es/listen/orbitadance/radio.mp3
+Radio en Yecla | Local | https://emision.yeclamedia.com:8080/emision
+Radio Sintonía Alcantarilla | Local | https://nodo102.liveradio.com.es/8008/stream
+Radio Sudeste | Local | https://radiosudeste.es:8000/radiosudeste?
+Radio Super Mix FM | Local | https://securestream.radioshd.info:7003/;
+Radio Torre Pacheco | Local | https://crmlive.redctnet.es/liveedge/rpacheco/playlist.m3u8
+Radio Unión | Local | https://server8.emitironline.com:10826/;
+Tremenda FM | Local | https://radios.blumhost.es/8002/stream

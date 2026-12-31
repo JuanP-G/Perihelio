@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="160" height="160" role="img" aria-label="Perihelio">
+  <defs><linearGradient id="cielo" x2="1" y2="0.6"><stop stop-color="#2C5CC0"/><stop offset="1" stop-color="#137BB8"/></linearGradient></defs>
+  <rect width="192" height="192" rx="44" fill="url(#cielo)"/>
+  <g transform="translate(96 96) scale(1.5) rotate(-40)">
+    <path d="M38.51,12.17 A41,35.5 0 1 1 38.51,-12.17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="20.5" r="10" fill="#FFC652"/>
+    <circle cx="41" r="6.5" fill="#fff"/>
+  </g>
+</svg>

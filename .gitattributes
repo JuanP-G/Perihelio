@@ -1,0 +1,5 @@
+* text=auto
+# Va firmado: ni un byte puede cambiar.
+actualizacion/version.txt -text
+# En el reloj, un retorno de carro lo rompe.
+*.sh text eol=lf

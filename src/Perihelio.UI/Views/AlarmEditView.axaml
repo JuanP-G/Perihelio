@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.AlarmEditView"
+             x:DataType="vm:AlarmEditViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="{Binding Title}" Margin="20,0" />
+      <Button Grid.Column="2" Classes="quiet" Content="Borrar" Command="{Binding DeleteCommand}"
+              IsVisible="{Binding !IsNew}" Margin="0,0,12,0" />
+      <Button Grid.Column="3" Classes="main" Content="Guardar" Command="{Binding SaveCommand}" />
+    </Grid>
+    <!-- La franja marca la fila que vale, y las dos ruedas pasan por ella. -->
+    <Border Grid.Row="1" Classes="card" Width="400" Height="100" VerticalAlignment="Center" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+      <c:NumberWheel Value="{Binding Hour}" Count="24" Width="180" AutomationProperties.Name="Hora" />
+      <TextBlock Text=":" FontSize="72" VerticalAlignment="Center" Margin="0,-14,0,0" />
+      <c:NumberWheel Value="{Binding Minute}" Count="60" Width="180" AutomationProperties.Name="Minutos" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="2" Spacing="12" Margin="36,12,36,24">
+      <TextBlock Classes="note" Text="{Binding Repeats}" HorizontalAlignment="Center" />
+      <ItemsControl ItemsSource="{Binding Days}" HorizontalAlignment="Center">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="16" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:DayToggleViewModel">
+            <ToggleButton Content="{Binding Letter}" IsChecked="{Binding IsOn}" Width="64" Height="64" Padding="0" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </Grid>
+</UserControl>

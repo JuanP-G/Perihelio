@@ -1,0 +1,234 @@
+using Perihelio.Core.Alarms;
+using Perihelio.Core.Audio;
+using Perihelio.Core.Radio;
+using Perihelio.Core.Settings;
+
+namespace Perihelio.Tests;
+
+public sealed class SoundTests
+{
+    private static readonly TimeSpan Soon = TimeSpan.FromSeconds(10);
+
+    private readonly SilentSpeaker _speaker = new();
+    private readonly Lock _lock = new();
+
+    [Fact]
+    public void Radio_connects_plays_and_lets_go_of_everything()
+    {
+        var decoder = new Decoder(() => new Tone(endless: true));
+        using var radio = Radio(decoder);
+        radio.Volume = 1;
+        radio.Play(Station.All[0]);
+        Until(() => radio.State == RadioState.Playing && _speaker.Loudest > 9000);
+
+        radio.Stop();
+        Assert.Equal(RadioState.Stopped, radio.State);
+        Until(() => decoder.Opened == 1 && decoder.StillOpen == 0 && _speaker.Open == 0);
+    }
+
+    [Fact]
+    public void Changing_station_closes_the_previous_one()
+    {
+        var decoder = new Decoder(() => new Tone(endless: true));
+        using var radio = Radio(decoder);
+        radio.Play(Station.All[0]);
+        Until(() => radio.State == RadioState.Playing);
+        radio.Play(Station.All[1]);
+        Until(() => radio.State == RadioState.Playing && decoder.Opened == 2 && decoder.StillOpen == 1);
+        Assert.Equal(Station.All[1], radio.Station);
+    }
+
+    [Fact]
+    public void Dead_station_gives_up_and_says_so()
+    {
+        var decoder = new Decoder(() => new MemoryStream());
+        using var radio = Radio(decoder);
+        radio.Play(Station.All[0]);
+        Until(() => radio.State == RadioState.Failed);
+        Assert.Equal("No se puede conectar", radio.Problem);
+        Assert.Equal(RadioPlayer.Attempts, decoder.Opened);
+    }
+
+    [Fact]
+    public void Cut_station_connects_again()
+    {
+        var decoder = new Decoder(() => new Tone(endless: false));
+        using var radio = Radio(decoder);
+        radio.Play(Station.All[0]);
+
+        // Muchos más cortes que intentos: como cada vez llega a sonar, no se rinde.
+        Until(() => decoder.Opened > RadioPlayer.Attempts * 2);
+        Assert.NotEqual(RadioState.Failed, radio.State);
+    }
+
+    [Fact]
+    public void Missing_program_is_told_and_not_retried()
+    {
+        var decoder = new Decoder(() => throw new SoundException("Falta el programa ffmpeg"));
+        using var radio = Radio(decoder);
+        radio.Play(Station.All[0]);
+        Until(() => radio.State == RadioState.Failed);
+        Assert.Equal("Falta el programa ffmpeg", radio.Problem);
+        Assert.Equal(1, decoder.Opened);
+    }
+
+    [Fact]
+    public void Alarm_sounds_softly_first_and_insists_if_the_speaker_fails()
+    {
+        _speaker.Failures = 1;
+        using var alarm = new AlarmSound(_speaker);
+        alarm.Start(1);
+        Until(() => _speaker.Loudest > 1000);
+        Assert.True(_speaker.Loudest < short.MaxValue / 2);
+        alarm.Stop();
+        Until(() => _speaker.Open == 0);
+    }
+
+    [Fact]
+    public void Alarm_melody_repeats_without_a_click()
+    {
+        var melody = AlarmSound.CreateMelody();
+        Assert.InRange(Math.Abs((int)melody[^1]), 0, 50);
+        Assert.InRange(Math.Abs((int)melody[0]), 0, 50);
+        Assert.InRange(melody.Max(), 25000, short.MaxValue);
+    }
+
+    [Fact]
+    public void Every_station_is_secure_and_only_once()
+    {
+        Assert.All(Station.All, station => Assert.Equal("https", station.Stream.Scheme));
+        Assert.Equal(Station.All.Count, Station.All.Select(station => station.Name).Distinct().Count());
+        Assert.Equal(Station.All.Count, Station.All.Select(station => station.Stream).Distinct().Count());
+    }
+
+    [Fact]
+    public void Search_ignores_accents_spaces_and_case()
+    {
+        Assert.Equal("COPE Córdoba", Station.Search("cope cor").First().Name);
+        Assert.Equal("Cadena SER", Station.Search("CADENASER").First().Name);
+        Assert.Equal("Radio 3", Station.Search("radio 3").First().Name);
+        Assert.Empty(Station.Search("  "));
+        Assert.Empty(Station.Search("zzz"));
+    }
+
+    [Fact]
+    public void Settings_are_saved_once_when_the_bar_stops()
+    {
+        var time = ManualTime.At(2026, 12, 31, 12, 0);
+        var store = new MemorySettings();
+        var preferences = new Preferences(time, store);
+        for (var i = 1; i <= 50; i++)
+        {
+            var level = i / 100.0;
+            preferences.Change(settings => settings with { Brightness = level });
+            preferences.Tick();
+        }
+
+        Assert.Equal(0, store.Saves);
+        time.Now += TimeSpan.FromSeconds(3);
+        preferences.Tick();
+        preferences.Tick();
+        Assert.Equal(1, store.Saves);
+        Assert.Equal(0.5, store.Saved.Brightness);
+    }
+
+    [Fact]
+    public void Settings_file_survives_a_restart_and_a_bad_edit()
+    {
+        var folder = Directory.CreateTempSubdirectory("perihelio-").FullName;
+        try
+        {
+            var file = Path.Combine(folder, "ajustes.json");
+            var store = new JsonSettingsStore(file);
+            Assert.Equal(0.7, store.Load().AlarmVolume);
+            store.Save(new ClockSettings { Favorites = ["Rock FM"], LastStation = "Radio 3", AlarmVolume = 0.5 });
+            var loaded = store.Load();
+            Assert.Equal(["Rock FM"], loaded.Favorites);
+            Assert.Equal((0.5, "Radio 3"), (loaded.AlarmVolume, loaded.LastStation));
+
+            File.WriteAllText(file, """{"AlarmVolume":0,"Brightness":7,"Favorites":null}""");
+            loaded = store.Load();
+            Assert.Equal((ClockSettings.MinimumAlarmVolume, 1), (loaded.AlarmVolume, loaded.Brightness));
+            Assert.Empty(loaded.Favorites);
+
+            File.WriteAllText(file, "{mal");
+            Assert.Equal(0.7, store.Load().AlarmVolume);
+            Assert.True(File.Exists(file + ".roto"));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static void Until(Func<bool> condition) =>
+        Assert.True(SpinWait.SpinUntil(condition, Soon), "No ha pasado a tiempo.");
+
+    private RadioPlayer Radio(IStreamDecoder decoder) => new(decoder, _speaker, Post, TimeSpan.FromMilliseconds(5));
+
+    private void Post(Action action)
+    {
+        lock (_lock)
+        {
+            action();
+        }
+    }
+
+    private sealed class Decoder(Func<Stream> open) : IStreamDecoder
+    {
+        private readonly List<Stream> _streams = [];
+        private int _opened;
+
+        public int Opened => Volatile.Read(ref _opened);
+
+        public int StillOpen
+        {
+            get
+            {
+                lock (_streams)
+                {
+                    return _streams.Count(stream => stream.CanRead);
+                }
+            }
+        }
+
+        public Stream Open(Uri stream)
+        {
+            Interlocked.Increment(ref _opened);
+            var opened = open();
+            lock (_streams)
+            {
+                _streams.Add(opened);
+            }
+
+            return opened;
+        }
+    }
+
+    /// <summary>Un tono cuadrado, sin fin o de un segundo escaso.</summary>
+    private sealed class Tone(bool endless) : MemoryStream(Samples(), writable: false)
+    {
+        public override int Read(Span<byte> buffer)
+        {
+            var read = base.Read(buffer);
+            if (read == 0 && endless)
+            {
+                Position = 0;
+                read = base.Read(buffer);
+            }
+
+            return read;
+        }
+
+        private static byte[] Samples()
+        {
+            var bytes = new byte[40960];
+            for (var i = 0; i < bytes.Length; i += 2)
+            {
+                BitConverter.TryWriteBytes(bytes.AsSpan(i), (short)(i / 200 % 2 == 0 ? 10000 : -10000));
+            }
+
+            return bytes;
+        }
+    }
+}

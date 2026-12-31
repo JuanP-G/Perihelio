@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="using:Perihelio.UI.Touch"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.UpdatesView"
+             x:DataType="vm:UpdatesViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,8">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="Actualizaciones" Margin="20,0" />
+      <Button Grid.Column="3" Classes="main" Content="{Binding ButtonText}" Command="{Binding PressCommand}" IsEnabled="{Binding CanPress}" IsVisible="{Binding !IsWorking}" />
+    </Grid>
+    <!-- Las novedades se deslizan si no caben; lo demás se queda quieto. -->
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,Auto" VerticalAlignment="Center" Margin="60,0">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="note" Text="{Binding Version}" />
+        <TextBlock Classes="digits" Text="{Binding State}" FontSize="44" LetterSpacing="-1" t:Motion.Move="Fade" t:Motion.State="{Binding Step}" />
+      </StackPanel>
+      <ScrollViewer Grid.Row="1" MaxHeight="112" Margin="0,8,0,0" IsVisible="{Binding News.Count}" t:Motion.Enter="0,24">
+        <ItemsControl ItemsSource="{Binding News}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Grid ColumnDefinitions="26,*" Margin="0,2">
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,11,0,0" />
+                <TextBlock Grid.Column="1" FontSize="23" Text="{Binding}" TextWrapping="Wrap" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <ProgressBar Grid.Row="2" Value="{Binding Progress, Mode=OneWay}" Maximum="1" IsVisible="{Binding IsWorking}" Margin="0,16,0,8" />
+      <TextBlock Grid.Row="3" Classes="note" Text="{Binding Detail}" TextWrapping="Wrap" Margin="0,8,0,0" />
+    </Grid>
+    <Border Grid.Row="2" Classes="card" Margin="36,0,36,36">
+      <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="84">
+            <Path Data="{x:Static ui:Icons.Moon}" Margin="24,0,20,0" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Classes="text" Text="Instalar de madrugada" />
+              <TextBlock Classes="note" Text="{Binding AutoHint}" />
+            </StackPanel>
+            <ToggleButton Grid.Column="2" Theme="{StaticResource Switch}" IsChecked="{Binding AutoUpdate}" VerticalAlignment="Center"
+                          AutomationProperties.Name="Instalar de madrugada" />
+          </Grid>
+    </Border>
+  </Grid>
+</UserControl>

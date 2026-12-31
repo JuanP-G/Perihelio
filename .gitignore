@@ -1,0 +1,23 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Copias y volcados del reloj: llevan datos únicos del aparato (número de serie, MAC)
+# y software propietario. No se suben nunca.
+copias/
+backups/
+*.bin
+*.img
+*.img.gz
+# mtkclient los deja en la carpeta desde la que se ejecuta.
+/logs/
+.state
+hwparam.json
+
+# Herramientas descargadas
+herramientas/
+
+# Los hace tools/Perihelio.Publish y se suben a la release, no aquí. La clave privada, a ningún sitio.
+paquetes/
+*.pem

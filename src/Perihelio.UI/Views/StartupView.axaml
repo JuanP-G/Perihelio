@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             x:Class="Perihelio.UI.Views.StartupView">
+  <StackPanel Name="Drawing" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="14">
+    <c:Logo Name="Mark" Width="190" Height="190" Ink="{DynamicResource Ink}" Sun="{DynamicResource Sun}" />
+    <StackPanel Name="Words" Spacing="2">
+      <TextBlock Text="Perihelio" FontSize="44" LetterSpacing="-1" HorizontalAlignment="Center" />
+      <TextBlock Name="Version" Classes="note" Foreground="{DynamicResource Soft}" HorizontalAlignment="Center" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

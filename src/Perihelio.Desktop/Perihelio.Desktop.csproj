@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Para llamar a las funciones de sonido de Windows. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../NOVEDADES.md" LogicalName="NOVEDADES.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Perihelio.UI\Perihelio.UI.csproj" />
+  </ItemGroup>
+</Project>

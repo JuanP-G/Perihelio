@@ -1,0 +1,77 @@
+# Updates
+
+[Español](actualizaciones.md)
+
+The clock reads one file from this repository's `main` branch. If it announces a version newer than its own and the
+signature is good, the clock downloads it, installs it and restarts. If the new version does not work, it goes back to
+the previous one.
+
+> This is built and tested on a PC, not on the clock yet.
+
+## What the clock does
+
+1. **It checks** once a night, between 3:00 and 5:00, or when you tap "Buscar" (Search). It reads
+   `actualizacion/version.txt`, which holds the version, what is new, the package's size and hash, and the signature.
+2. **It verifies the signature** with the keys in `src/Perihelio.Core/Updates/claves.txt`. Without a good signature it goes
+   no further. It also refuses a version that is the same or older, or that is for another device.
+3. **It downloads the package** from that version's release and checks its hash.
+4. **It installs it in a separate folder.** The working version is not touched, so a power cut cannot break it.
+5. **It restarts**, but never with the radio on, while an alarm is ringing or within 15 minutes of one: it waits. At
+   night it does not even begin if the next alarm is less than an hour away.
+6. **It tries it out.** If the new version runs for a minute, it stays. If it closes or hangs three times, the start
+   script goes back to the previous one and never installs that version again: it waits for the next.
+
+Alarms and settings are stored outside those folders. GitHub sees the clock's internet address, as it does when anyone
+opens a page; the clock sends nothing else.
+
+This is how it looks on the clock:
+
+```text
+/opt/perihelio/arranque.sh             start script, not updated over wifi
+/opt/perihelio/estado                  which version is in use and which one is on trial
+/opt/perihelio/versiones/0.3.0/Perihelio   the program
+```
+
+## Creating the key
+
+Only once, and always by a person. The command asks for a new password, which you make up, and then for the same one
+again. Nothing shows on screen while you type: that is normal. It is asked for again every time you sign a version.
+
+```powershell
+dotnet run --project tools/Perihelio.Publish -- clave
+```
+
+The private key is stored encrypted in `.perihelio-firma`, in your user folder (or wherever the `PERIHELIO_FIRMA` variable
+points). The public key is added to `claves.txt`, which does belong in the repository.
+
+- **Never upload the private key**, not even as a GitHub secret: the signature is there precisely in case someone gets
+  into your account.
+- **Keep a copy** of the key and the password outside your PC. If you lose them, clocks already installed can only be
+  updated by cable.
+
+To change it later, publish a version signed with the old key that already lists both in `claves.txt`. Once every clock
+has it, sign with the new key and remove the old one.
+
+## Publishing a version
+
+> Not possible yet: the program for the clock is missing. Its executable must be called `Perihelio`.
+
+1. Raise `Version` in `Directory.Build.props` and say what is new in `NOVEDADES.md`. That text is shown on the clock:
+   up to 8 sentences of 70 characters at most.
+2. With the key already created, run the tests and build the clock's program for `linux-arm64` with `dotnet publish`.
+3. Package and sign it. `<folder>` is the one the previous step produced:
+
+   ```powershell
+   dotnet run --project tools/Perihelio.Publish -- preparar <folder>
+   ```
+
+4. Create the release `v0.3.0` (with your number) and upload the `.zip` from `paquetes/` to it.
+5. **Only then**, push `actualizacion/version.txt` to `main`. Clocks see it as soon as it is there.
+6. Check what you published the same way a clock would:
+
+   ```powershell
+   dotnet run --project tools/Perihelio.Publish -- comprobar
+   ```
+
+To withdraw a bad version, publish another one with a higher number. Restoring the previous file stops more clocks from
+installing it, but does not remove it from those that already have it.

@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:t="using:Perihelio.UI.Touch"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.PanelView"
+             x:DataType="vm:PanelViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="16" Margin="36,18,36,12">
+    <TextBlock Classes="title digits" Text="{Binding Time}" />
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+      <c:LevelSlider Value="{Binding Brightness}" Maximum="{Binding MaximumBrightness}" Icon="{x:Static ui:Icons.Brightness}" AutomationProperties.Name="Brillo" />
+      <ToggleButton Grid.Column="1" Content="Auto" IsChecked="{Binding IsAutomatic}" IsVisible="{Binding HasSensor}"
+                    Width="116" Height="76" Margin="16,0,0,0" CornerRadius="24" Padding="0" AutomationProperties.Name="Brillo automático" />
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+      <c:LevelSlider Value="{Binding Volume}" Icon="{x:Static ui:Icons.Speaker}" AutomationProperties.Name="Volumen" />
+      <ToggleButton Grid.Column="1" IsChecked="{Binding IsRadioOn}" Width="116" Height="76" CornerRadius="24" Padding="0"
+                    AutomationProperties.Name="Encender o apagar la radio">
+        <StackPanel>
+          <Path Data="{x:Static ui:Icons.Power}" t:Motion.Move="Draw" t:Motion.State="{Binding IsRadioOn}" />
+          <TextBlock Text="{Binding RadioSwitch}" t:Motion.Move="Fade" t:Motion.State="{Binding IsRadioOn}" FontSize="21" HorizontalAlignment="Center" />
+        </StackPanel>
+      </ToggleButton>
+    </Grid>
+
+    <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+      <ToggleButton IsChecked="{Binding IsNight}" Classes="tile">
+        <StackPanel Spacing="8">
+          <Path Classes="glyph" Data="{x:Static ui:Icons.Moon}" t:Motion.Move="Swing" t:Motion.State="{Binding IsNight}" />
+          <TextBlock Text="Noche" FontSize="21" HorizontalAlignment="Center" />
+        </StackPanel>
+      </ToggleButton>
+      <Button Grid.Column="1" Classes="quiet tile" Command="{Binding OpenAlarmsCommand}">
+        <StackPanel Spacing="8">
+          <Path Classes="glyph" Data="{x:Static ui:Icons.AlarmClock}" />
+          <TextBlock Text="Alarmas" FontSize="21" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button Grid.Column="2" Classes="quiet tile" Command="{Binding OpenRadioCommand}">
+        <StackPanel Spacing="8">
+          <Path Classes="glyph" Data="{x:Static ui:Icons.Radio}" />
+          <TextBlock Text="Radio" FontSize="21" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button Grid.Column="3" Classes="quiet tile" Command="{Binding OpenSettingsCommand}">
+        <StackPanel Spacing="8">
+          <Path Classes="glyph" Data="{x:Static ui:Icons.Gear}" />
+          <TextBlock Text="Ajustes" FontSize="21" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </Grid>
+
+    <Button Grid.Row="4" Classes="bare" Command="{Binding CloseCommand}" MinHeight="20" HorizontalAlignment="Center"
+            Padding="60,6" AutomationProperties.Name="Cerrar el panel">
+      <Border Width="44" Height="5" CornerRadius="2.5" Background="{DynamicResource Muted}" />
+    </Button>
+
+    <TextBlock Classes="note" Text="{Binding Station}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+  </Grid>
+</UserControl>

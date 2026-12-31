@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>0.3.0</Version>
+    <!-- De dónde se bajan las versiones. En un fork, pon el tuyo y cambia también Updates/claves.txt. -->
+    <UpdateRepository>JuanP-G/Perihelio</UpdateRepository>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Las vistas se crean con parámetros; el aviso es para quien las carga por su nombre. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+    <AvaloniaVersion>12.1.5</AvaloniaVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+</Project>

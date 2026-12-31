@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:t="using:Perihelio.UI.Touch"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:views="using:Perihelio.UI.Views"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.ClockScreen"
+             x:DataType="vm:ClockViewModel"
+             Background="{DynamicResource Surface}"
+             Foreground="{DynamicResource Ink}"
+             FontFamily="fonts:Inter#Inter">
+
+  <!-- Todo se dibuja sobre 800×480, los píxeles del reloj, y se escala. En Android la misma pantalla mide
+       533×320 unidades: sin esto, cada tamaño saldría mal allí. -->
+  <Viewbox Stretch="Uniform">
+    <Panel Name="Stage" Width="800" Height="480" ClipToBounds="True" Background="Transparent">
+      <ContentControl Name="PageHost" Content="{Binding Page}"
+                      HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <ContentControl.DataTemplates>
+          <DataTemplate DataType="vm:HomeViewModel">
+            <views:HomeView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:CityListViewModel">
+            <views:CityListView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:AlarmListViewModel">
+            <views:AlarmListView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:AlarmEditViewModel">
+            <views:AlarmEditView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:RingingViewModel">
+            <views:RingingView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:RadioViewModel">
+            <views:RadioView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:StationSearchViewModel">
+            <views:StationSearchView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:SettingsViewModel">
+            <views:SettingsView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:UpdatesViewModel">
+            <views:UpdatesView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:AboutViewModel">
+            <views:AboutView />
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+
+      <views:PanelView Name="Sheet" DataContext="{Binding Panel}" IsVisible="False" />
+
+      <Border Width="360" VerticalAlignment="Top" Margin="0,24" IsVisible="{Binding IsVolumeShown}" t:Motion.Enter="0,-60"
+              IsHitTestVisible="False">
+        <c:LevelSlider Value="{Binding Volume, Mode=OneWay}" Icon="{x:Static ui:Icons.Speaker}" />
+      </Border>
+
+      <views:StartupView Name="Startup" />
+    </Panel>
+  </Viewbox>
+</UserControl>
