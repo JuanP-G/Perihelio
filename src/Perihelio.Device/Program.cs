@@ -20,6 +20,7 @@ internal static class Program
             var input = new DeviceInput(files);
             var program = AppBuilder.Configure(() => new App { Files = files, Input = input })
                 .With(new LinuxFramebufferPlatformOptions { Fps = FramesPerSecond })
+                .UseHarfBuzz()
                 .WithInterFont();
             using var stop = PosixSignalRegistration.Create(PosixSignal.SIGTERM, Close);
             using var interrupt = PosixSignalRegistration.Create(PosixSignal.SIGINT, Close);
