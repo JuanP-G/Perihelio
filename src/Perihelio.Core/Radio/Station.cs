@@ -65,16 +65,29 @@ public sealed class Station(string name, string about, StationKind kind, string 
     private static string Simplify(string text)
     {
         var key = new StringBuilder(text.Length);
-        foreach (var letter in text.Normalize(NormalizationForm.FormD))
+        foreach (var letter in text)
         {
             if (char.IsLetterOrDigit(letter))
             {
-                key.Append(char.ToLowerInvariant(letter));
+                key.Append(WithoutAccent(char.ToLowerInvariant(letter)));
             }
         }
 
         return key.ToString();
     }
+
+    /// <summary>Las de las lenguas de aquí. .NET sabe quitar todas, pero solo con los datos de idiomas del sistema.</summary>
+    private static char WithoutAccent(char letter) => letter switch
+    {
+        'á' or 'à' => 'a',
+        'é' or 'è' => 'e',
+        'í' or 'ï' => 'i',
+        'ó' or 'ò' => 'o',
+        'ú' or 'ü' => 'u',
+        'ñ' => 'n',
+        'ç' => 'c',
+        _ => letter,
+    };
 
     private static List<Station> Load()
     {

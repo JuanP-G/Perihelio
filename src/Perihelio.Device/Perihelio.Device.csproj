@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- El nombre que busca dispositivo/arranque.sh. -->
+    <AssemblyName>Perihelio</AssemblyName>
+    <!-- Para llamar a las funciones de Linux. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Avalonia no garantiza que la pantalla y el tacto propios sigan igual en otra versión: al subirla, hay que probarlos. -->
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);AVA3001</MSBuildWarningsAsMessages>
+    <!-- Al publicarlo va con todo dentro, sin lo que no usa y ya traducido al procesador: ocupa la mitad y abre antes. -->
+    <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+    <PublishTrimmed>true</PublishTrimmed>
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.LinuxFramebuffer" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Perihelio.UI\Perihelio.UI.csproj" />
+  </ItemGroup>
+</Project>

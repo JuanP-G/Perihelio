@@ -81,11 +81,11 @@ Al minuto sin tocar nada vuelve a la hora.
 
 ## Qué falta en lo demás
 
-- **El programa del reloj.** Hoy solo existe el simulador. Falta el que arranca en el aparato y, con él, la primera
-  versión que se pueda publicar.
+- **Encenderlo en el reloj.** El [programa que arranca en el aparato](docs/programa.md) está hecho, pero todavía no se ha
+  probado en uno.
 - **Wifi.** Los ajustes solo enseñan a qué red está conectado. Para cambiarla falta que el teclado del buscador tenga minúsculas y símbolos.
 - **El sensor de luz.** Este modelo lo lleva (un EM30719), pero hasta leerlo en el reloj no se sabe si funciona.
-- **El sonido en el reloj.** Hay que escribir su `ISpeaker` y ver si tiene `ffmpeg` o hace falta incluirlo.
+- **El botón de silencio.** Falta averiguar cómo lo ve Linux.
 
 ## Cómo está organizado
 
@@ -94,15 +94,14 @@ Al minuto sin tocar nada vuelve a la hora.
 | `src/Perihelio.Core` | Alarmas, tiempo, radio, sonido, ajustes, luz, actualizaciones y la lista de lo que se le pide al aparato (`IClockHardware`, `ISpeaker`). Sin pantalla. |
 | `src/Perihelio.UI` | La interfaz: una vista por página en `Views`, los gestos en `Touch` y las medidas comunes en `Theme.axaml`. No sabe si está en un PC o en el reloj. |
 | `src/Perihelio.Desktop` | El simulador para el PC. |
+| `src/Perihelio.Device` | El [programa del reloj](docs/programa.md), para Linux. |
 | `tools/Perihelio.Publish` | Prepara y firma las versiones. |
 | `dispositivo` | El guion que arranca el reloj y vuelve atrás si una versión falla. |
 | `actualizacion` | El archivo firmado que miran los relojes. Aparece al preparar la primera versión. |
 | `tests/Perihelio.Tests` | Pruebas. También guardan capturas de cada pantalla en `bin/Debug/net10.0/capturas`. |
+| `tests/linux` | Arranca el programa del reloj en un Linux cualquiera, con el aparato imitado. |
 
 La interfaz del reloj está solo en español, para que ocupe lo menos posible. La documentación también está en inglés.
-
-Para llevarlo al reloj hay que escribir lo que se le pide al aparato (`IClockHardware` e `ISpeaker`) y otro programa
-de arranque; la interfaz no cambia.
 
 ```powershell
 dotnet test

@@ -33,7 +33,7 @@ En el reloj queda así:
 
 ## Crear la clave
 
-Solo una vez, y siempre lo hace una persona. La orden pide una contraseña nueva, que te inventas tú, y otra vez la misma.
+Solo una vez, y siempre lo hace una persona. La orden pide una contraseña nueva, de 4 caracteres o más, y otra vez la misma.
 Al escribirla no se ve nada en pantalla: es normal. Después se vuelve a pedir cada vez que se firma una versión.
 
 ```powershell
@@ -44,6 +44,8 @@ La clave privada se guarda cifrada en `.perihelio-firma`, en tu carpeta de usuar
 `PERIHELIO_FIRMA`). La pública se apunta sola en `claves.txt`, que sí se sube.
 
 - **Nunca subas la privada**, ni siquiera a los secretos de GitHub: la firma sirve justo por si alguien entra en tu cuenta.
+- **La contraseña solo protege si alguien se lleva ese archivo**, y una corta se adivina enseguida. Con una corta, lo que
+  hay que cuidar es el archivo.
 - **Guarda una copia** de la clave y de la contraseña fuera del PC. Si se pierden, los relojes instalados solo se
   podrán actualizar por cable.
 
@@ -52,11 +54,9 @@ los relojes la tengan, firma con la nueva y quita la vieja.
 
 ## Publicar una versión
 
-> Todavía no se puede: falta el programa del reloj. El suyo tiene que llamarse `Perihelio`.
-
 1. Sube `Version` en `Directory.Build.props` y cuenta qué trae en `NOVEDADES.md`. Es lo que se lee en el reloj: hasta
    8 frases de 70 letras como mucho.
-2. Con la clave ya creada, pasa las pruebas y compila el programa del reloj para `linux-arm64`, con `dotnet publish`.
+2. Con la clave ya creada, pasa las pruebas y [prepara el programa del reloj](programa.md#prepararlo).
 3. Prepara y firma. `<carpeta>` es la que ha dejado el paso anterior:
 
    ```powershell

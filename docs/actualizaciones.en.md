@@ -34,7 +34,7 @@ This is how it looks on the clock:
 
 ## Creating the key
 
-Only once, and always by a person. The command asks for a new password, which you make up, and then for the same one
+Only once, and always by a person. The command asks for a new password, 4 characters or more, and then for the same one
 again. Nothing shows on screen while you type: that is normal. It is asked for again every time you sign a version.
 
 ```powershell
@@ -54,11 +54,9 @@ has it, sign with the new key and remove the old one.
 
 ## Publishing a version
 
-> Not possible yet: the program for the clock is missing. Its executable must be called `Perihelio`.
-
 1. Raise `Version` in `Directory.Build.props` and say what is new in `NOVEDADES.md`. That text is shown on the clock:
    up to 8 sentences of 70 characters at most.
-2. With the key already created, run the tests and build the clock's program for `linux-arm64` with `dotnet publish`.
+2. With the key already created, run the tests and [build the clock's program](programa.en.md#building-it).
 3. Package and sign it. `<folder>` is the one the previous step produced:
 
    ```powershell

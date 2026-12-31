@@ -19,5 +19,7 @@ hwparam.json
 herramientas/
 
 # Los hace tools/Perihelio.Publish y se suben a la release, no aquí. La clave privada, a ningún sitio.
-paquetes/
+/paquetes/
+/publicado/
+/capturas/
 *.pem

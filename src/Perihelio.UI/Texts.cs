@@ -7,7 +7,15 @@ namespace Perihelio.UI;
 /// <summary>Convierte horas, días y el tiempo en el texto que se ve en pantalla.</summary>
 public static class Texts
 {
-    private static readonly CultureInfo Spanish = CultureInfo.GetCultureInfo("es-ES");
+    // Escritos aquí para no llevar los idiomas de todo el mundo, que en Linux ocupan más que el reloj entero.
+    private static readonly string[] WeekDayNames =
+        ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+    private static readonly string[] MonthNames =
+    [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+    ];
 
     public static readonly IReadOnlyList<(WeekDays Day, string Letter)> DayLetters =
     [
@@ -22,13 +30,9 @@ public static class Texts
 
     public static string Time(TimeOnly time) => time.ToString("HH:mm", CultureInfo.InvariantCulture);
 
-    public static string WeekDay(DateTimeOffset date)
-    {
-        var name = date.ToString("dddd", Spanish);
-        return char.ToUpper(name[0], Spanish) + name[1..];
-    }
+    public static string WeekDay(DateTimeOffset date) => WeekDayNames[(int)date.DayOfWeek];
 
-    public static string Date(DateTimeOffset date) => date.ToString("d 'de' MMMM", Spanish);
+    public static string Date(DateTimeOffset date) => $"{date.Day} de {MonthNames[date.Month - 1]}";
 
     /// <summary>La hora de la alarma, con el día delante si no es en las próximas 24 horas.</summary>
     public static string NextAlarm(DateTimeOffset alarm, DateTimeOffset now)

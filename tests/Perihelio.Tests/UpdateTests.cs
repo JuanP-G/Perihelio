@@ -200,7 +200,7 @@ public sealed class UpdateTests : IDisposable
     public void Publisher_refuses_what_a_clock_would_not_like()
     {
         var publisher = CreateProject();
-        Assert.Throws<PublishException>(() => publisher.CreateKey("corta"));
+        Assert.Throws<PublishException>(() => publisher.CreateKey("123"));
         CreateProgram("");
         publisher.CreateKey(Password);
         Assert.Throws<PublishException>(() => publisher.Prepare(Path.Combine(_root, "compilado"), "linux-arm64", Password)); // Sin la clave.

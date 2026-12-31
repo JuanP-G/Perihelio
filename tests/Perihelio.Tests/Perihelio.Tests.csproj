@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <IsPackable>false</IsPackable>
+    <!-- Para mirar lo que dibuja la pantalla de Perihelio.Device. -->
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);AVA3001</MSBuildWarningsAsMessages>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
@@ -9,6 +12,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Perihelio.Device\Perihelio.Device.csproj" />
     <ProjectReference Include="..\..\src\Perihelio.Desktop\Perihelio.Desktop.csproj" />
     <ProjectReference Include="..\..\tools\Perihelio.Publish\Perihelio.Publish.csproj" />
   </ItemGroup>

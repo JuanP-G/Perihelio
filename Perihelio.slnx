@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Perihelio.Core/Perihelio.Core.csproj" />
+    <Project Path="src/Perihelio.Device/Perihelio.Device.csproj" />
     <Project Path="src/Perihelio.Desktop/Perihelio.Desktop.csproj" />
     <Project Path="src/Perihelio.UI/Perihelio.UI.csproj" />
   </Folder>

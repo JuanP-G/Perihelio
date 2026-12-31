@@ -9,7 +9,9 @@ namespace Perihelio.Tests;
 /// <summary>Una hora que solo avanza cuando la prueba lo dice, siempre en Madrid.</summary>
 internal sealed class ManualTime(DateTimeOffset start) : TimeProvider
 {
-    public static readonly TimeZoneInfo Madrid = TimeZoneInfo.FindSystemTimeZoneById("Europe/Madrid");
+    /// <summary>Windows la llama de otra manera.</summary>
+    public static readonly TimeZoneInfo Madrid =
+        TimeZoneInfo.FindSystemTimeZoneById(OperatingSystem.IsWindows() ? "Romance Standard Time" : "Europe/Madrid");
 
     private readonly DateTimeOffset _start = start;
 

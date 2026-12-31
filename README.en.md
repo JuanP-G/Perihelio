@@ -84,13 +84,12 @@ After a minute without touching anything it goes back to the time.
 
 ## What else is missing
 
-- **The clock's own program.** Today only the simulator exists. The program that starts on the device is missing and,
-  with it, the first version that can be published.
+- **Starting it on the clock.** The [program that runs on the device](docs/programa.en.md) is written, but it has not been
+  tried on one yet.
 - **Wifi.** Settings only show which network it is connected to. To change it, the search keyboard needs lower case and
   symbols.
 - **The light sensor.** This model has one (an EM30719), but until it is read on the clock nobody knows whether it works.
-- **Sound on the clock.** Its `ISpeaker` has to be written, and someone has to see whether it has `ffmpeg` or it must be
-  included.
+- **The mute button.** How Linux sees it still has to be found out.
 
 ## How it is organised
 
@@ -99,13 +98,12 @@ After a minute without touching anything it goes back to the time.
 | `src/Perihelio.Core` | Alarms, weather, radio, sound, settings, light, updates and the list of what the device must provide (`IClockHardware`, `ISpeaker`). No screen. |
 | `src/Perihelio.UI` | The interface: one view per page in `Views`, gestures in `Touch` and shared sizes in `Theme.axaml`. It does not know whether it is on a PC or on the clock. |
 | `src/Perihelio.Desktop` | The PC simulator. |
+| `src/Perihelio.Device` | The [clock's program](docs/programa.en.md), for Linux. |
 | `tools/Perihelio.Publish` | Packages and signs versions. |
 | `dispositivo` | The script that starts the clock and goes back if a version fails. |
 | `actualizacion` | The signed file the clocks look at. It appears when the first version is prepared. |
 | `tests/Perihelio.Tests` | Tests. They also save captures of every screen in `bin/Debug/net10.0/capturas`. |
-
-To take it to the clock you have to write what the device must provide (`IClockHardware` and `ISpeaker`) and another
-startup program; the interface does not change.
+| `tests/linux` | Starts the clock's program on any Linux, with the device imitated. |
 
 ```powershell
 dotnet test

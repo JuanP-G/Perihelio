@@ -8,8 +8,8 @@ public enum HardwareButton
 }
 
 /// <summary>
-/// Todo lo que la interfaz necesita del aparato. En el PC lo simula Perihelio.Desktop; en el reloj habrá una
-/// versión para Linux o para Android, y la interfaz no cambia.
+/// Todo lo que la interfaz necesita del aparato. En el PC lo simula Perihelio.Desktop y en el reloj
+/// lo hace Perihelio.Device; la interfaz no cambia.
 /// </summary>
 public interface IClockHardware
 {

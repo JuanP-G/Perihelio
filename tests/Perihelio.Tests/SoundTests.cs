@@ -104,10 +104,15 @@ public sealed class SoundTests
     [Fact]
     public void Search_ignores_accents_spaces_and_case()
     {
+        var plain = "áàéèíïóòúüñç".Zip("aaeeiioouunc").ToDictionary(pair => pair.First, pair => pair.Second);
         Assert.Equal("COPE Córdoba", Station.Search("cope cor").First().Name);
         Assert.Equal("Cadena SER", Station.Search("CADENASER").First().Name);
         Assert.Equal("Radio 3", Station.Search("radio 3").First().Name);
         Assert.Empty(Station.Search("  "));
+
+        // Si una emisora nueva trae otra letra rara, no se podría encontrar escribiendo sin ella.
+        Assert.All(Station.All, station => Assert.Contains(
+            station, Station.Search(string.Concat(station.Name.Select(letter => char.IsAscii(letter) ? letter : plain[char.ToLowerInvariant(letter)])))));
         Assert.Empty(Station.Search("zzz"));
     }
 

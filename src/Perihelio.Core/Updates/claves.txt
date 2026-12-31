@@ -1,3 +1,4 @@
 # Claves públicas de quien puede publicar versiones, una por línea.
 # Las añade «dotnet run --project tools/Perihelio.Publish -- clave». Sin ninguna, el reloj no se actualiza solo.
 # Si haces un fork, borra las que haya y pon la tuya.
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEiK1780M5YfVGwhFR/9a1oZw9EbaigpuX0X7bcKBoV8nOQ8RgSAdggkmziRY+vKTpitjV+TJkzGIYRx7frQrbyQ==

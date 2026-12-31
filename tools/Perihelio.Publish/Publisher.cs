@@ -15,7 +15,7 @@ public sealed class PublishException(string message) : Exception(message);
 /// <param name="keyFolder">Dónde se guarda la clave privada, siempre fuera del proyecto.</param>
 public sealed class Publisher(string repository, string keyFolder)
 {
-    public const int MinimumPassword = 12;
+    public const int MinimumPassword = 4;
 
     /// <summary>Más largo no se lee de un vistazo en la pantalla del reloj.</summary>
     public const int MaxNews = 8;
