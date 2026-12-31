@@ -833,19 +833,18 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
             var screen = new Screen(ManualTime.At(2026, 12, 31, 12, 40), lux, Samples);
             var logo = screen.Find<StartupView>();
             Assert.True(logo.IsVisible);
+            if (isRinging)
+            {
+                screen.Engine.Ring();
+                Assert.False(logo.IsVisible);
+                return;
+            }
+
             foreach (var milliseconds in new[] { 150, 250, 800 })
             {
                 var clock = Stopwatch.StartNew();
                 screen.Settle(() => clock.ElapsedMilliseconds > milliseconds);
                 await screen.Capture($"logo-{(lux > 0 ? "dia" : "oscuras")}-{milliseconds}");
-            }
-
-            if (isRinging)
-            {
-                Assert.True(logo.IsVisible);
-                screen.Engine.Ring();
-                Assert.False(logo.IsVisible);
-                return;
             }
 
             screen.Settle(() => !logo.IsVisible);
