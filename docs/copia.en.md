@@ -2,105 +2,88 @@
 
 [Español](copia.md)
 
-Everything on this page **only reads**: it changes nothing on the clock. The backup is what lets you go back, because
-there is no official download of the X04G's system. It also keeps data that only your unit has (the wifi and Bluetooth
-addresses and their calibration).
+Everything on this page **only reads**: it changes nothing on the clock. It is what makes it possible to go back, because
+Xiaomi offers no download of the X04G's system. It also keeps data only your unit has (its wifi and Bluetooth addresses and
+their calibration).
 
-> These steps come from the guides by [octathorp](https://github.com/octathorp/x04g_tools/blob/HEAD/howtos/BackupFlash.md)
-> and [adamk324](https://github.com/adamk324/X04G_LINUX/blob/main/docs/RECOVERY.md). **They have not been tried on this
-> clock yet.** If something does not go as described, stop and look into it before going on.
+> An assistant does it, `tools/copia/copia.py`; its messages are in Spanish. **It has copied a real X04G in full**, on
+> 1 January 2027, with both readings equal. Putting that backup back on the clock has not been tried. The steps and the
+> mtkclient version are the ones [chchaoo](https://github.com/chchaoo/lx04-flashing-guide) used on Windows with an LX04, the
+> same device with the Chinese system. If something does not go as described here, stop and look into it before going on.
 
 ## What you need
 
-- A micro-USB **data** cable. Many only charge: if the PC detects nothing, try another one.
-- A USB port on the PC itself, preferably at the back. No hub: the cable also powers the clock.
-- About 10 GB of free space.
-- [Python](https://www.python.org/) 3.10 or later and [Git](https://git-scm.com/).
-- [UsbDk](https://github.com/daynix/UsbDk/releases), 64-bit. It is a USB driver, asks for administrator permission and
-  may need a restart.
+- A PC with 64-bit Windows 10 or 11, 10 GB free, [Python](https://www.python.org/) 3.12 and [Git](https://git-scm.com/).
+- A USB to micro-USB **data** cable. Many only charge.
+- An afternoon: a few minutes of attention and almost 3 hours of waiting.
 
-## 1. Prepare mtkclient
+## How it is connected
 
-This is the program that talks to the clock's processor. A fixed version is used, the one reviewed in adamk324's guide,
-so that it does not change unexpectedly. Note that the guide reviewed it by reading the code: there is no record of
-anyone backing up an X04G with it, and there was a report of backups of this model failing with newer versions.
+The cable goes from the **clock's micro-USB**, where its charger plugs in, to a **USB port on the PC**. The charger is not
+used: the PC powers the clock. A port at the back is better, without USB hubs. Nothing has to be opened.
 
-```powershell
-git clone https://github.com/bkerler/mtkclient herramientas/mtkclient
-```
+## 1. Get the PC ready
+
+Once, and without the clock. It downloads [mtkclient](https://github.com/bkerler/mtkclient), the program that talks to the
+clock's processor, and what it needs: about 80 MB, always the same versions. It all stays in the `herramientas` folder.
 
 ```powershell
-git -C herramientas/mtkclient checkout 118a000
+python tools/copia/copia.py preparar
 ```
+
+And the USB driver, [UsbDk](https://github.com/daynix/UsbDk). It asks for administrator permission. Restart the PC afterwards.
 
 ```powershell
-python -m venv herramientas/mtkclient/.venv
+winget install --id daynix.UsbDk --exact
 ```
+
+mtkclient uses a flaw in the processor to be able to read it, so an antivirus may distrust it. If a warning appears, do not
+turn the antivirus off: look at which file it points to first.
+
+## 2. Check the cable
+
+With the clock connected to the PC and **without touching any button**. It says whether the PC sees it:
 
 ```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe -m pip install -r herramientas/mtkclient/requirements.txt
+python tools/copia/copia.py cable
 ```
+
+## 3. Make the backup
 
 ```powershell
-New-Item -ItemType Directory -Force copias/original
+python tools/copia/copia.py
 ```
 
-## 2. Connect the clock
+It goes step by step and asks for the same thing in each one:
 
-Repeat this **before each command** in step 3:
+1. Unplug the clock and wait until it tells you: about 5 seconds.
+2. Hold **volume +** and, without letting go, connect it to the PC.
+3. Let go when messages start to appear.
 
-1. Unplug the clock.
-2. Run the command. It waits.
-3. Hold down **volume +** and, without letting go, connect the cable to the PC.
-4. Let go when messages start to appear.
+| Step | Takes |
+|---|---|
+| Connection test | Under a minute |
+| Boot areas, 1 and 2 | Under a minute each |
+| The whole memory | 1 hour and 20 minutes |
+| Second reading, to compare it | 1 hour and 20 minutes |
 
-If nothing happens, unplug it and start again. As long as you write nothing, a mistake here does not harm the clock:
-unplug it, plug it back in and it starts as usual.
+The screen stays black while it reads. Do not move the cable or turn the PC off; the assistant keeps it from going to
+sleep. If it is cut short, run the same command again: it goes on where it was. Cutting a reading does not damage the clock,
+which starts as always after unplugging it and plugging it in.
 
-## 3. Read everything
+At the end it compares both readings. The backup is only good if it finishes with **COPIA COMPROBADA** (backup verified).
 
-First, a short test: it shows the list of partitions. If it fails, **stop here**: do not try other mtkclient commands,
-because some of them erase or write.
+If the connection test fails, **stop there** and do not try other mtkclient commands: some of them erase or write.
+
+## 4. Keep it on another disk
+
+A single copy does not count. With a USB stick or an external disk, changing `E:\` for its letter:
 
 ```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py printgpt --noreconnect
+python tools/copia/copia.py guardar E:\
 ```
 
-The two boot areas:
+**Do not publish it or upload it to GitHub**: it contains the serial number, the network addresses and Xiaomi's software. The
+`copias/` folder is already left out of Git.
 
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py r preloader copias/original/boot1.bin --parttype boot1 --noreconnect
-```
-
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py r preloader copias/original/boot2.bin --parttype boot2 --noreconnect
-```
-
-Every partition, separately:
-
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py rl copias/original/particiones --noreconnect
-```
-
-And the whole memory in one file of about 3.7 GB:
-
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py rf copias/original/completa.bin --noreconnect
-```
-
-## 4. Check that it is good
-
-- `completa.bin` takes about 3.7 GB, and the `particiones` folder adds up to almost the same.
-- `particiones` contains at least `seccfg`, `lk`, `boot`, `recovery`, `vbmeta`, `super`, `nvram`, `nvdata`, `proinfo`
-  and `persist`.
-- The commands finished without errors.
-
-A program that compares each partition with the full copy is still missing. It must be written **before writing
-anything** to the clock.
-
-## 5. Keep it safe
-
-- Copy it to a second disk. A single copy does not count.
-- **Do not publish it or upload it to GitHub**: it contains the serial number, the network addresses and Xiaomi's
-  software. Git already ignores the `copias/` folder and the logs mtkclient leaves behind (`logs/`, `.state`,
-  `hwparam.json`).
+When you are not going to connect the clock any more, `winget uninstall --id daynix.UsbDk` removes the driver.

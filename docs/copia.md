@@ -2,105 +2,88 @@
 
 [English](copia.en.md)
 
-Todo lo de esta página **solo lee**: no cambia nada en el reloj. Es lo que permite volver atrás, porque no hay
-ninguna descarga oficial del sistema del X04G. Además, guarda datos que solo tiene tu unidad (las direcciones
-del wifi y del Bluetooth y su calibración).
+Todo lo de esta página **solo lee**: no cambia nada en el reloj. Es lo que permite volver atrás, porque Xiaomi no ofrece
+ninguna descarga del sistema del X04G. Además, guarda datos que solo tiene tu unidad (las direcciones del wifi y del
+Bluetooth y su calibración).
 
-> Estos pasos salen de las guías de [octathorp](https://github.com/octathorp/x04g_tools/blob/HEAD/howtos/BackupFlash.md)
-> y de [adamk324](https://github.com/adamk324/X04G_LINUX/blob/main/docs/RECOVERY.md). **Aún no se han probado con
-> este reloj.** Si algo no sale como aquí, para y míralo antes de seguir.
+> Lo hace un asistente, `tools/copia/copia.py`. **Ha copiado entero un X04G de verdad** el 1 de enero de 2027, con las dos
+> lecturas iguales. Devolver esa copia al reloj no se ha probado. Los pasos y la versión de mtkclient son los que
+> [chchaoo](https://github.com/chchaoo/lx04-flashing-guide) usó en Windows con un LX04, el mismo aparato con el sistema chino.
+> Si algo no sale como aquí, para y míralo antes de seguir.
 
 ## Qué hace falta
 
-- Un cable micro-USB **de datos**. Muchos solo cargan: si el PC no detecta nada, prueba otro.
-- Un puerto USB del propio PC, mejor trasero. Ni regleta ni concentrador: el cable también alimenta el reloj.
-- Unos 10 GB libres.
-- [Python](https://www.python.org/) 3.10 o posterior y [Git](https://git-scm.com/).
-- [UsbDk](https://github.com/daynix/UsbDk/releases) de 64 bits. Es un controlador USB, pide permisos de
-  administrador y puede necesitar un reinicio.
+- Un PC con Windows 10 u 11 de 64 bits, 10 GB libres, [Python](https://www.python.org/) 3.12 y [Git](https://git-scm.com/).
+- Un cable USB a micro-USB **de datos**. Muchos solo cargan.
+- Una tarde: son unos minutos de atención y casi 3 horas de espera.
 
-## 1. Preparar mtkclient
+## Cómo se conecta
 
-Es el programa que habla con el procesador del reloj. Se usa una versión fija, la que revisó la guía de
-adamk324, para que no cambie por sorpresa. Ojo: la guía la revisó leyendo el código, pero no consta que nadie haya
-copiado un X04G con ella, y hubo un aviso de que la copia de este modelo fallaba con versiones nuevas.
+El cable va del **micro-USB del reloj**, donde se enchufa su cargador, a un **USB del PC**. El cargador no se usa: el
+reloj se alimenta del PC. Mejor un puerto de la parte de atrás, sin regletas USB. No hay que abrir nada.
 
-```powershell
-git clone https://github.com/bkerler/mtkclient herramientas/mtkclient
-```
+## 1. Preparar el PC
+
+Una vez, y sin el reloj. Baja [mtkclient](https://github.com/bkerler/mtkclient), el programa que habla con el procesador del
+reloj, y lo que necesita: unos 80 MB, siempre las mismas versiones. Queda todo en la carpeta `herramientas`.
 
 ```powershell
-git -C herramientas/mtkclient checkout 118a000
+python tools/copia/copia.py preparar
 ```
+
+Y el controlador USB, [UsbDk](https://github.com/daynix/UsbDk). Pide permiso de administrador. Reinicia el PC después.
 
 ```powershell
-python -m venv herramientas/mtkclient/.venv
+winget install --id daynix.UsbDk --exact
 ```
+
+mtkclient aprovecha un fallo del procesador para poder leerlo, así que un antivirus puede desconfiar de él. Si salta un aviso,
+no lo desactives: mira antes qué archivo señala.
+
+## 2. Comprobar el cable
+
+Con el reloj conectado al PC y **sin tocar ningún botón**. Dice si el PC lo ve:
 
 ```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe -m pip install -r herramientas/mtkclient/requirements.txt
+python tools/copia/copia.py cable
 ```
+
+## 3. Hacer la copia
 
 ```powershell
-New-Item -ItemType Directory -Force copias/original
+python tools/copia/copia.py
 ```
 
-## 2. Conectar el reloj
+Va paso a paso y, en cada uno, pide lo mismo:
 
-Hay que repetirlo **antes de cada orden** del paso 3:
+1. Desenchufa el reloj y espera a que te avise: tarda unos 5 segundos.
+2. Mantén pulsado **volumen +** y, sin soltarlo, conéctalo al PC.
+3. Suéltalo cuando empiecen a salir mensajes.
 
-1. Desenchufa el reloj.
-2. Lanza la orden. Se queda esperando.
-3. Mantén pulsado **volumen +** y, sin soltarlo, conecta el cable al PC.
-4. Suelta cuando empiecen a salir mensajes.
+| Paso | Tarda |
+|---|---|
+| Prueba de conexión | Menos de un minuto |
+| Arranque, 1 y 2 | Menos de un minuto cada uno |
+| La memoria entera | 1 hora y 20 minutos |
+| Segunda lectura, para compararla | 1 hora y 20 minutos |
 
-Si no pasa nada, desenchufa y vuelve a empezar. Mientras no escribas nada, equivocarse aquí no estropea el
-reloj: al desenchufarlo y enchufarlo arranca como siempre.
+Mientras lee, la pantalla se queda en negro. No muevas el cable ni apagues el PC; de que no se duerma se encarga el
+asistente. Si se corta, vuelve a lanzar la misma orden: sigue por donde iba. Cortar una lectura no estropea el reloj, que al
+desenchufarlo y enchufarlo arranca como siempre.
 
-## 3. Leerlo todo
+Al final compara las dos lecturas. La copia solo vale si termina con **COPIA COMPROBADA**.
 
-Primero, una prueba corta: enseña la lista de particiones. Si falla, **para aquí**: no pruebes otras órdenes de mtkclient,
-porque algunas borran o escriben.
+Si la prueba de conexión falla, **para ahí** y no pruebes otras órdenes de mtkclient: algunas borran o escriben.
+
+## 4. Guardarla en otro disco
+
+Una sola copia no cuenta. Con un pendrive o un disco externo, cambiando `E:\` por su letra:
 
 ```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py printgpt --noreconnect
+python tools/copia/copia.py guardar E:\
 ```
 
-Las dos zonas de arranque:
+**No la publiques ni la subas a GitHub**: lleva el número de serie, las direcciones de red y software de Xiaomi. La carpeta
+`copias/` ya está excluida de Git.
 
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py r preloader copias/original/boot1.bin --parttype boot1 --noreconnect
-```
-
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py r preloader copias/original/boot2.bin --parttype boot2 --noreconnect
-```
-
-Todas las particiones, por separado:
-
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py rl copias/original/particiones --noreconnect
-```
-
-Y la memoria entera en un archivo de unos 3,7 GB:
-
-```powershell
-herramientas/mtkclient/.venv/Scripts/python.exe herramientas/mtkclient/mtk.py rf copias/original/completa.bin --noreconnect
-```
-
-## 4. Comprobar que vale
-
-- `completa.bin` ocupa unos 3,7 GB, y la carpeta `particiones` suma casi lo mismo.
-- En `particiones` están, al menos: `seccfg`, `lk`, `boot`, `recovery`, `vbmeta`, `super`, `nvram`, `nvdata`,
-  `proinfo` y `persist`.
-- Las órdenes han terminado sin errores.
-
-Falta un programa que compare cada partición con la copia completa. Hay que hacerlo **antes de escribir nada**
-en el reloj.
-
-## 5. Guardarla bien
-
-- Cópiala a un segundo disco. Una sola copia no cuenta.
-- **No la publiques ni la subas a GitHub**: lleva el número de serie, las direcciones de red y software de
-  Xiaomi. La carpeta `copias/` ya está excluida de Git, igual que los registros que deja
-  mtkclient (`logs/`, `.state`, `hwparam.json`).
+Cuando ya no vayas a conectar más el reloj, el controlador se quita con `winget uninstall --id daynix.UsbDk`.
