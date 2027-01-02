@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using Perihelio.Core.Audio;
 
 namespace Perihelio.Core.Radio;
@@ -122,29 +121,13 @@ public sealed class RadioPlayer(
     /// <returns>Si ha llegado a sonar.</returns>
     private bool Listen(Station station, CancellationToken stop)
     {
-        using var sound = decoder.Open(station.Stream);
+        using var sound = new SoundAhead(decoder.Open(station.Stream));
         using var closing = stop.Register(sound.Dispose);
         using var output = OpenSpeaker(stop);
-        var block = new short[2048];
         var played = false;
 
-        while (!stop.IsCancellationRequested)
+        while (!stop.IsCancellationRequested && sound.Next() is { } block)
         {
-            var read = 0;
-            try
-            {
-                read = sound.ReadAtLeast(MemoryMarshal.AsBytes(block.AsSpan()), block.Length * 2, throwOnEndOfStream: false);
-            }
-            catch (Exception error) when (error is IOException or ObjectDisposedException)
-            {
-                // Se ha cortado, o la hemos parado nosotros. Lo decide quien llama.
-            }
-
-            if (read < block.Length * 2)
-            {
-                break;
-            }
-
             if (!played)
             {
                 played = true;

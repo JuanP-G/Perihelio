@@ -61,6 +61,35 @@ public sealed class SoundTests
         Assert.NotEqual(RadioState.Failed, radio.State);
     }
 
+    /// <summary>Lo que pasó en el reloj de verdad: con el wifi flojo, la radio se callaba cada 10 segundos.</summary>
+    [Fact]
+    public async Task Sound_is_kept_ahead_for_when_the_next_piece_is_late()
+    {
+        using var source = new Pieces();
+        using var sound = new SoundAhead(source);
+        var ahead = (int)(SoundAhead.Length.TotalSeconds * ISpeaker.SampleRate / SoundAhead.BlockLength);
+        source.Give(ahead + 50);
+
+        // Aunque nadie escuche, lee hasta llenar la reserva y ahí se para: un bloque más, que espera sitio.
+        Until(() => source.Taken == ahead + 1);
+        Thread.Sleep(100);
+        Assert.Equal(ahead + 1, source.Taken);
+
+        // No llega nada más, y aun así hay sonido de sobra.
+        for (var i = 0; i < ahead + 50; i++)
+        {
+            Assert.NotNull(sound.Next());
+        }
+
+        // Al vaciarse no suena a trompicones: espera a juntar unos segundos.
+        var next = Task.Run(sound.Next);
+        source.Give(5);
+        await Task.Delay(100);
+        Assert.False(next.IsCompleted);
+        source.Give((int)(SoundAhead.Refill.TotalSeconds * ISpeaker.SampleRate / SoundAhead.BlockLength));
+        Assert.NotNull(await next.WaitAsync(Soon));
+    }
+
     [Fact]
     public void Missing_program_is_told_and_not_retried()
     {
@@ -257,6 +286,26 @@ public sealed class SoundTests
 
             return opened;
         }
+    }
+
+    /// <summary>Una emisión que solo tiene los bloques que se le dan.</summary>
+    private sealed class Pieces : MemoryStream
+    {
+        private readonly SemaphoreSlim _given = new(0);
+        private int _read;
+
+        public int Taken => Volatile.Read(ref _read);
+
+        public void Give(int blocks) => _given.Release(blocks);
+
+        public override int Read(Span<byte> buffer)
+        {
+            _given.Wait();
+            Interlocked.Increment(ref _read);
+            return buffer.Length;
+        }
+
+        protected override void Dispose(bool disposing) => _given.Release();
     }
 
     /// <summary>Un tono cuadrado, sin fin o de un segundo escaso.</summary>
