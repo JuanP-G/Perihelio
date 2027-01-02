@@ -100,7 +100,7 @@ def open_updates(clock, name):
     time.sleep(4)
     clock.touch((680, 340))
     time.sleep(4)
-    for _ in range(3):
+    for _ in range(5):
         clock.touch(*((400, y) for y in range(440, 120, -40)))
         time.sleep(3)
     clock.screenshot(f"{name}-ajustes.png")
