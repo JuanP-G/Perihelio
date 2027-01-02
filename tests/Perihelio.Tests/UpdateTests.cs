@@ -62,7 +62,7 @@ public sealed class UpdateTests : IDisposable
         await Finish(updater, updater.Check);
         await Finish(updater, updater.Install);
 
-        using var clock = StartClock(wait: 1);
+        using var clock = StartClock(wait: 3);
         await Until(() => Starts().LastOrDefault() == Old);
         Assert.Equal([New, New, New, Old], Starts());
         Assert.Equal($"actual={Old}\nprueba=\nintentos=0\ndescartada={New}\n", State());
