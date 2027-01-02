@@ -29,7 +29,7 @@ que arranca con volumen + y volumen − pulsados, y queda de reserva. El sistema
 
 ## Qué falta
 
-- **Cortes de luz.** Al volver la corriente arranca solo y conserva las alarmas, pero la que tocaba mientras estaba apagado se la
+- **Cortes de luz.** Al volver la corriente arranca solo y conserva las alarmas, pero la que tocaba hace más de 10 minutos se la
   salta. Hasta que encuentra el wifi va retrasado lo que haya durado el corte. Mientras siga así, **no lo uses como único despertador.**
 
 Lo que sí lleva es una protección contra el **calor**: si pasa de 85 °C en tres lecturas seguidas, se apaga. El núcleo de Xiaomi también sabe hacerlo, pero los límites se

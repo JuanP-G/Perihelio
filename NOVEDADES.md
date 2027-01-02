@@ -10,7 +10,8 @@ Lo que se lee en el reloj antes de instalar cada versión. La primera es la más
 - Busca versiones nuevas cada 6 horas y avisa en el panel
 - La radio va más cerca del directo: la SER, de 30 segundos a 5
 - El brillo ya no baila con poca luz: espera a que el cambio dure
-- La noche va por horas, y las eliges tú en Ajustes
+- La noche va por horas, a elegir, y acaba al haber luz
+- Si se va la luz, suena la alarma perdida hace menos de 10 min
 
 ## 0.5.0
 

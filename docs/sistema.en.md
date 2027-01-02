@@ -29,7 +29,7 @@ and `reponer` goes back to it.
 
 ## What is missing
 
-- **Power cuts.** When the power comes back it starts by itself and keeps the alarms, but it misses any that was due while it was off.
+- **Power cuts.** When the power comes back it starts by itself and keeps the alarms, but it misses any that was due over 10 minutes ago.
   Until it finds the wifi, it is late by as long as the cut lasted. Until that changes, **do not use it as your only alarm clock.**
 
 It does protect itself from **heat**: above 85 °C in three readings in a row, it switches off. Xiaomi's kernel can do it too, but a program of Android sets the

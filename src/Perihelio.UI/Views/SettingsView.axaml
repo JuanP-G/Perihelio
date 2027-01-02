@@ -54,7 +54,10 @@
               </Grid>
               <Border Classes="divider" />
               <Grid ColumnDefinitions="*,Auto,Auto,Auto" MinHeight="100" Margin="24,0,16,0">
-                <TextBlock Classes="text" Text="Termina" VerticalAlignment="Center" />
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Classes="text" Text="Termina" />
+                  <TextBlock Classes="note" Text="{Binding NightUntilHint}" />
+                </StackPanel>
                 <Button Grid.Column="1" Classes="round" Background="{DynamicResource Line}" Content="−" FontSize="34" Command="{Binding MoveNightUntilCommand}"
                         CommandParameter="-30" AutomationProperties.Name="Termina antes" />
                 <TextBlock Grid.Column="2" Classes="text" Text="{Binding NightUntil}" FontSize="32" Width="124" TextAlignment="Center" VerticalAlignment="Center" />

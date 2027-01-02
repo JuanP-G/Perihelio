@@ -45,6 +45,8 @@ public sealed partial class SettingsViewModel(
 
     public string NightFrom => Texts.Time(preferences.Current.NightFrom);
 
+    public string NightUntilHint => HasSensor ? "Desde esa hora, en cuanto haya luz" : "A esa hora";
+
     public string NightUntil => Texts.Time(preferences.Current.NightUntil);
 
     public double NightMaximum

@@ -14,7 +14,11 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
     /// </summary>
     private const double AnotherLight = 0.12;
 
+    /// <summary>Lo más que sigue siendo de noche con la habitación a oscuras, desde que puede acabar.</summary>
+    private static readonly TimeSpan LongestMorning = TimeSpan.FromHours(5);
+
     private readonly RoomLight _room = new();
+    private bool _isAwake;
     private (double Level, double Room)? _held;
     private (bool IsNight, bool RedAtNight) _byItself;
     private bool? _chosen;
@@ -92,6 +96,17 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
         }
     }
 
-    private bool IsNightTime() => TimeOnly.FromDateTime(time.GetLocalNow().DateTime)
-        .IsBetween(preferences.Current.NightFrom, preferences.Current.NightUntil);
+    /// <summary>La luz solo acaba la noche a partir de su hora: encenderla a las tres para ir al baño no es levantarse.</summary>
+    private bool IsNightTime()
+    {
+        var (now, from, until) = (TimeOnly.FromDateTime(time.GetLocalNow().DateTime), preferences.Current.NightFrom, preferences.Current.NightUntil);
+        if (now.IsBetween(from, until))
+        {
+            _isAwake = false;
+            return true;
+        }
+
+        _isAwake |= !HasSensor || _room.IsLit;
+        return !_isAwake && from != until && now.IsBetween(until, until.Add(LongestMorning));
+    }
 }

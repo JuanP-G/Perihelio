@@ -10,13 +10,17 @@ public sealed class AlarmEngine
 
     /// <summary>
     /// Una alarma que se descubre más tarde que esto ya no suena. Pasa cuando el reloj, que no tiene
-    /// batería, corrige la hora de golpe: no debe ponerse a sonar por algo de hace horas.
+    /// batería, corrige la hora de golpe al volver la luz: no debe ponerse a sonar por algo de hace horas.
     /// </summary>
-    public static readonly TimeSpan LateLimit = TimeSpan.FromMinutes(5);
+    public static readonly TimeSpan LateLimit = TimeSpan.FromMinutes(10);
+
+    /// <summary>Si la hora retrocede más que esto es que estaba mal, y lo que sonó con ella no cuenta.</summary>
+    private static readonly TimeSpan WrongHour = TimeSpan.FromMinutes(1);
 
     private readonly TimeProvider _time;
     private readonly IAlarmStore _store;
     private readonly List<Alarm> _alarms;
+    private readonly Dictionary<Guid, DateTimeOffset> _rung = [];
     private DateTimeOffset _lastTick;
 
     public AlarmEngine(TimeProvider time, IAlarmStore store)
@@ -57,6 +61,12 @@ public sealed class AlarmEngine
         // La hora ha ido hacia atrás (se ha corregido): se empieza a contar desde aquí.
         if (now <= since)
         {
+            if (since - now > WrongHour && _alarms.Exists(alarm => alarm.Stopped is not null))
+            {
+                _rung.Clear();
+                Replace(alarm => alarm with { Stopped = null });
+            }
+
             return;
         }
 
@@ -67,13 +77,14 @@ public sealed class AlarmEngine
         {
             // Se busca desde el límite de retraso, para que tras un salto largo cuente la hora más reciente.
             var from = now - since > LateLimit ? now - LateLimit : since;
-            if (AlarmSchedule.Next(_alarms[i], from, _time.LocalTimeZone) is not { } due || due > now)
+            if (AlarmSchedule.Next(_alarms[i], from, _time.LocalTimeZone) is not { } due || due > now || due == _alarms[i].Stopped)
             {
                 continue;
             }
 
             ring = true;
             Current = _alarms[i];
+            _rung[_alarms[i].Id] = due;
             if (_alarms[i].IsOneShot)
             {
                 _alarms[i] = _alarms[i] with { Enabled = false };
@@ -122,6 +133,12 @@ public sealed class AlarmEngine
         IsRinging = false;
         SnoozedUntil = null;
         Current = null;
+        if (_rung.Count > 0)
+        {
+            Replace(alarm => _rung.TryGetValue(alarm.Id, out var due) ? alarm with { Stopped = due } : alarm);
+            _rung.Clear();
+        }
+
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
@@ -148,6 +165,16 @@ public sealed class AlarmEngine
         {
             Persist();
         }
+    }
+
+    private void Replace(Func<Alarm, Alarm> change)
+    {
+        for (var i = 0; i < _alarms.Count; i++)
+        {
+            _alarms[i] = change(_alarms[i]);
+        }
+
+        _store.Save(_alarms);
     }
 
     private void Persist()

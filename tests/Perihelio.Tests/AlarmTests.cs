@@ -118,6 +118,43 @@ public sealed class AlarmEngineTests
         Assert.True(engine.IsRinging);
     }
 
+    /// <summary>Se va la luz un rato: al volver, el reloj sigue en la última hora guardada hasta que la pregunta por internet.</summary>
+    [Theory]
+    [InlineData(39, true)]
+    [InlineData(41, false)]
+    public void Alarm_missed_in_a_power_cut_rings_only_if_it_was_just_now(int backAt, bool rings)
+    {
+        var engine = Create(Make.Alarm(7, 30, WeekDays.All));
+        Advance(engine, TimeSpan.FromSeconds(20));
+        Advance(engine, TimeSpan.FromMinutes(backAt - 29));
+        Assert.Equal(rings, engine.IsRinging);
+    }
+
+    [Fact]
+    public void Alarm_already_stopped_does_not_come_back_after_a_power_cut()
+    {
+        var store = new MemoryStore(Make.Alarm(7, 30, WeekDays.All));
+        var engine = new AlarmEngine(_time, store);
+        Advance(engine, TimeSpan.FromMinutes(1));
+        Assert.True(engine.IsRinging);
+
+        // Cortada mientras sonaba, vuelve a sonar.
+        _time.Now -= TimeSpan.FromMinutes(1);
+        engine = new AlarmEngine(_time, new MemoryStore([.. engine.Alarms]));
+        Advance(engine, TimeSpan.FromMinutes(5));
+        Assert.True(engine.IsRinging);
+
+        // Apagada a mano, no; pero la de mañana sí.
+        engine.Stop();
+        _time.Now -= TimeSpan.FromMinutes(5);
+        engine = new AlarmEngine(_time, new MemoryStore([.. engine.Alarms]));
+        Advance(engine, TimeSpan.FromMinutes(5));
+        Assert.False(engine.IsRinging);
+        Advance(engine, TimeSpan.FromHours(23));
+        Advance(engine, TimeSpan.FromMinutes(56));
+        Assert.True(engine.IsRinging);
+    }
+
     private AlarmEngine Create(params Alarm[] alarms) => new(_time, new MemoryStore(alarms));
 
     private void Advance(AlarmEngine engine, TimeSpan by)

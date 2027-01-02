@@ -97,6 +97,55 @@ public sealed class LightTests
         }
     }
 
+    /// <summary>Acaba al levantarse, sea cuando sea: el despertador puede estar en el móvil.</summary>
+    [Fact]
+    public void Night_ends_with_the_light_from_its_hour_on()
+    {
+        var time = ManualTime.At(2027, 1, 2, 22, 0);
+        var hardware = new Clock { Light = 1 };
+        var light = new ScreenLight(time, hardware, new Preferences(time, new MemorySettings()));
+        Pass(5 * 3600);
+        Assert.True(light.IsNight);
+
+        // A las tres se enciende la luz para ir al baño.
+        hardware.Light = 13;
+        Pass(300);
+        Assert.True(light.IsNight);
+
+        // A las siete y media sigue a oscuras, y un destello no es levantarse.
+        hardware.Light = 1;
+        Pass((4 * 3600) + 1800);
+        hardware.Light = 13;
+        Pass(2);
+        hardware.Light = 1;
+        Pass(60);
+        Assert.True(light.IsNight);
+
+        hardware.Light = 6;
+        Pass(10);
+        Assert.False(light.IsNight);
+
+        // Ya es de día hasta la noche siguiente, aunque se baje la persiana. Y sin luz, a mediodía se acaba.
+        hardware.Light = 1;
+        Pass(600);
+        Assert.False(light.IsNight);
+        Pass(16 * 3600);
+        Assert.True(light.IsNight);
+        Pass(8 * 3600);
+        Assert.True(light.IsNight);
+        Pass(5 * 3600);
+        Assert.False(light.IsNight);
+
+        void Pass(int seconds)
+        {
+            for (var second = 0; second < seconds; second++)
+            {
+                time.Now += TimeSpan.FromSeconds(1);
+                light.Tick();
+            }
+        }
+    }
+
     /// <summary>La noche es de tal hora a tal hora, haya la luz que haya.</summary>
     [Fact]
     public void Night_goes_by_the_hours_chosen()
@@ -111,7 +160,6 @@ public sealed class LightTests
         hardware.Light = 26;
         Assert.True(IsNightAt(5, 59));
         Assert.Equal(0.15, light.Brightness);
-        hardware.Light = 1;
         Assert.False(IsNightAt(6, 0));
 
         // La misma hora en los dos sitios es no tener noche.

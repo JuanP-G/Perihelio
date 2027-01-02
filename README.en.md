@@ -58,7 +58,7 @@ After a minute without touching anything it goes back to the time.
   not move it. By hand it
   remembers two levels, one for day and one for night. At night it never goes above 20 %, or whatever is chosen in
   Settings, and a full bar means that maximum. Night goes by the hours, from 23:00 to 7:00 unless they are
-  changed, whatever the light.
+  changed. From the second one on it ends as soon as there is light, and in the dark it goes on for up to five hours more.
 - Radio: more than 900 Spanish stations by style and by region, with search, favourites and "Apagar más tarde" (turn
   off later) to fall asleep to it (from 15 minutes to 2 hours). The list is in `src/Perihelio.Core/Radio/emisoras.txt`, one
   per line. It comes from the public directory [radio-browser.info](https://www.radio-browser.info), and every station
@@ -81,8 +81,8 @@ After a minute without touching anything it goes back to the time.
 ## What is missing before trusting it as an alarm clock
 
 - Surviving a power cut, which is a normal event for a clock without a battery. Today, if the power goes:
-  - an alarm whose time passes while it is off does not ring when it comes back;
-  - a snoozed one is forgotten;
+  - an alarm whose time passes while it is off only rings when it comes back if that was less than 10 minutes ago;
+  - a snoozed one is forgotten if more than 10 minutes have passed since its time;
   - a one-off alarm is lost if the cut comes while it was already ringing.
 - Deciding what an alarm does when the time has not been checked. Today it rings anyway.
 

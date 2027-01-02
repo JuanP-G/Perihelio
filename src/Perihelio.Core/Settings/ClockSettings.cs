@@ -32,7 +32,7 @@ public sealed record ClockSettings
 
     public bool RedAtNight { get; init; } = true;
 
-    /// <summary>De qué hora a qué hora es de noche. Si son la misma, nunca.</summary>
+    /// <summary>De qué hora a qué hora es de noche; si son la misma, nunca. Acaba desde la segunda, en cuanto haya luz.</summary>
     public TimeOnly NightFrom { get; init; } = new(23, 0);
     public TimeOnly NightUntil { get; init; } = new(7, 0);
 

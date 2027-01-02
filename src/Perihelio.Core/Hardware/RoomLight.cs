@@ -11,7 +11,7 @@ public sealed class RoomLight
     /// <summary>Lo que tiene que durar una luz para hacerle caso. Una mano, un coche que pasa o un relámpago no llegan.</summary>
     public static readonly TimeSpan Steady = TimeSpan.FromSeconds(4);
 
-    /// <summary>Hasta aquí, el brillo mínimo. Una habitación normal no baja de 5.</summary>
+    /// <summary>Hasta aquí está a oscuras, y es el brillo mínimo. Una habitación normal no baja de 5.</summary>
     private const double Dark = 2.5;
 
     /// <summary>Desde aquí, todo el brillo.</summary>
@@ -29,6 +29,9 @@ public sealed class RoomLight
 
     /// <summary>El brillo que pide la luz que hay, de 0 a 1.</summary>
     public double Brightness { get; private set; } = 1;
+
+    /// <summary>Si hay luz, aunque sea poca.</summary>
+    public bool IsLit => _light > Dark;
 
     /// <param name="now">El tiempo que lleva en marcha, desde donde sea.</param>
     public void Update(double light, TimeSpan now)

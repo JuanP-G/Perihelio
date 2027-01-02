@@ -53,7 +53,7 @@ Al minuto sin tocar nada vuelve a la hora.
   y sigue ajustándose solo. Un cambio de luz cuenta si dura 4 segundos: una mano o unos faros no lo mueven.
   A mano se recuerdan dos niveles, el de día y el de noche. De noche nunca pasa del 20 %, o de lo que se elija
   en Ajustes, y la barra llena es ese máximo. La noche va
-  por horas, de 23:00 a 7:00 si no se cambian, haya la luz que haya.
+  por horas: de 23:00 a 7:00 si no se cambian. Desde la segunda acaba en cuanto haya luz, y a oscuras sigue hasta cinco horas más.
 - Radio: más de 900 emisoras españolas por estilos y por comunidad autónoma, con buscador, favoritas y
   «Apagar más tarde» para dormirse con ella puesta (de 15 minutos a 2 horas). La lista está en
   `src/Perihelio.Core/Radio/emisoras.txt`, una por línea. Sale del directorio público
@@ -76,8 +76,8 @@ Al minuto sin tocar nada vuelve a la hora.
 ## Qué falta antes de fiarse de él como despertador
 
 - Aguantar un corte de luz, que en un reloj sin batería es lo normal. Hoy, si se va la corriente:
-  - una alarma cuya hora pasa mientras está apagado no suena al volver;
-  - una pospuesta se olvida;
+  - una alarma cuya hora pasa mientras está apagado solo suena al volver si fue hace menos de 10 minutos;
+  - una pospuesta se olvida si han pasado más de 10 minutos de su hora;
   - una de una sola vez se pierde si el corte llega cuando ya estaba sonando.
 - Decidir qué hace una alarma cuando la hora está sin comprobar. Hoy suena igual.
 

@@ -25,6 +25,9 @@ public sealed record Alarm(Guid Id, TimeOnly Time, WeekDays Days, bool Enabled)
     /// <summary>La emisora con la que despierta, o null. Si no conecta suena el tono.</summary>
     public string? Station { get; init; }
 
+    /// <summary>La última vez que se apagó, con la hora a la que tocaba: si se va la luz justo después, esa ya no vuelve a sonar.</summary>
+    public DateTimeOffset? Stopped { get; init; }
+
     public bool IsOneShot => Days == WeekDays.None;
 }
 
