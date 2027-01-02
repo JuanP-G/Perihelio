@@ -74,8 +74,8 @@ public sealed class DeviceInput(DeviceFiles files) : IInputBackend
         try
         {
             using var device = File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-            var x = Linux.AxisRange(device, 0);
-            var y = Linux.AxisRange(device, 1);
+            var x = Linux.AxisRange(device, InputEvents.FingerX) ?? Linux.AxisRange(device, InputEvents.AxisX);
+            var y = Linux.AxisRange(device, InputEvents.FingerY) ?? Linux.AxisRange(device, InputEvents.AxisY);
             var events = new InputEvents((column, row) => new Point(
                 OnScreen(column, x, screen().Width), OnScreen(row, y, screen().Height)));
             events.Touched += touched;

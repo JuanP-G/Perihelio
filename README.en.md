@@ -53,7 +53,8 @@ After a minute without touching anything it goes back to the time.
   coordinates of the centre of that city.
 - A background that follows the weather, by day and by night: sun, clouds, fog, drizzle, rain, snow and storm. With the
   room in the dark, red on black and still.
-- Brightness that follows the light in the room, or set by hand: moving the bar turns automatic off. By hand it
+- Brightness that follows the light in the room, or set by hand. With automatic on, moving the bar makes it a bit brighter
+  or dimmer and it keeps adjusting itself. By hand it
   remembers two levels, one for day and one for night. At night it never goes above 20 %, or whatever is chosen in
   Settings, and a full bar means that maximum. The red colour comes on when the room is dark and, if the light sensor
   does not answer, from 23:00 to 7:00.
@@ -63,10 +64,11 @@ After a minute without touching anything it goes back to the time.
   was checked to be sending sound. The clock connects directly to the station, not through the directory. Addresses
   change without notice, so some will stop working. Some play an advert when you connect.
 - One-off alarms or alarms by day of the week, which can be snoozed for 9 minutes. With the buttons too: volume snoozes,
-  mute stops. The sound is generated on the clock, so it does not need internet, and it gets louder gradually. It has
-  its own volume, never below 20 %, and it stops the radio.
+  mute stops. Each one rings with one of seven tones or with a radio station; if the radio does not work, the tone rings.
+  Tones are generated on the clock, so they do not need internet, and they get louder gradually. It has its own volume,
+  never below 20 %, and it stops the radio.
 - The buttons, when no alarm is ringing: volume is volume, and mute stops the radio.
-- Settings: screen, alarm volume, city, updates and what goes out to the internet.
+- Settings: screen, wifi, alarm volume, city, updates and what goes out to the internet.
 - Updates over wifi: it checks this repository for a new version, verifies the signature, installs it at night and goes
   back to the previous one if it does not start. How it works and how to publish one:
   [Updates](docs/actualizaciones.en.md).
@@ -84,12 +86,9 @@ After a minute without touching anything it goes back to the time.
 
 ## What else is missing
 
-- **Starting it on the clock.** The [program that runs on the device](docs/programa.en.md) is written, but it has not been
-  tried on one yet.
-- **Wifi.** Settings only show which network it is connected to. To change it, the search keyboard needs lower case and
-  symbols.
-- **The light sensor.** This model has one (an EM30719), but until it is read on the clock nobody knows whether it works.
-- **The mute button.** How Linux sees it still has to be found out.
+- **Updates on the clock.** The [complete system](docs/sistema.en.md) already works on a real one, with wifi and radio, but it is
+  still flashed by cable.
+- **Automatic brightness.** The light sensor works; the new adjustment has yet to be seen on the clock.
 
 ## How it is organised
 
@@ -100,9 +99,13 @@ After a minute without touching anything it goes back to the time.
 | `src/Perihelio.Desktop` | The PC simulator. |
 | `src/Perihelio.Device` | The [clock's program](docs/programa.en.md), for Linux. |
 | `tools/Perihelio.Publish` | Packages and signs versions. |
-| `dispositivo` | The script that starts the clock and goes back if a version fails. |
+| `tools/copia` | The assistant for the clock's [backup](docs/copia.en.md), for Windows. |
+| `tools/prueba` | Builds the [first test](docs/prueba.en.md), and writes both the test and the system to the clock. |
+| `tools/sistema` | Builds the [clock's system](docs/sistema.en.md): original kernel, minimal Linux and Perihelio. |
+| `dispositivo` | What starts on the clock before Perihelio, the first test's program and the script that goes back if a version fails. |
 | `actualizacion` | The signed file the clocks look at. It appears when the first version is prepared. |
 | `tests/Perihelio.Tests` | Tests. They also save captures of every screen in `bin/Debug/net10.0/capturas`. |
+| `tests/sistema` | Boots the complete system on an ARM device imitated with QEMU. |
 | `tests/linux` | Starts the clock's program on any Linux, with the device imitated. |
 
 ```powershell
@@ -145,6 +148,9 @@ written to `capturas/coste-movimientos.txt`. If they stutter on the clock, some 
 ## Next steps
 
 1. [Backing up the clock](docs/copia.en.md), which only reads.
-2. [How it will be installed](docs/instalacion.en.md): by cable the first time, over wifi afterwards.
+2. [What is inside](docs/aparato.en.md): parts, booting and what is still unknown.
+3. [The first test](docs/prueba.en.md), which already worked on the clock.
+4. [Perihelio on the clock](docs/sistema.en.md), not yet tried.
+5. [How it will be installed](docs/instalacion.en.md): by cable the first time, over wifi afterwards.
 
 This project is not affiliated with Xiaomi.

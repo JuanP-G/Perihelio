@@ -40,15 +40,17 @@ public sealed partial class StartupView : UserControl
         };
     }
 
-    public void Play(Palette palette, string version)
+    /// <summary>Pone el fondo y la versión. Antes del primer dibujo, o se vería un momento la hora debajo.</summary>
+    public void Paint(Palette palette, string version)
     {
         Version.Text = version;
         Background = new ImmutableLinearGradientBrush(
             [new ImmutableGradientStop(0, palette.Top), new ImmutableGradientStop(1, palette.Bottom)],
             startPoint: new RelativePoint(0, 0, RelativeUnit.Relative),
             endPoint: new RelativePoint(1, 0.6, RelativeUnit.Relative));
-        _drawing.To(1, DrawingTime, Leave);
     }
+
+    public void Play() => _drawing.To(1, DrawingTime, Leave);
 
     /// <summary>Se quita ya, sin despedirse: hay algo más urgente que enseñar.</summary>
     public void Close()

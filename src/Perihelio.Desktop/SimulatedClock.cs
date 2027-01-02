@@ -28,7 +28,8 @@ public sealed class SimulatedClock : IDisposable
         Hardware = new SimulatedHardware(_sound);
         Engine = new AlarmEngine(time, device.Alarms);
         Weather = new SimulatedWeather(new WeatherService(TimeProvider.System, device.Weather, device.City));
-        Model = new ClockViewModel(new ClockParts(time, Engine, Hardware, Weather, _radio, _preferences, updater));
+        Model = new ClockViewModel(new ClockParts(
+            time, Engine, Hardware, new SimulatedWifi((work, wait) => DispatcherTimer.RunOnce(work, wait)), Weather, _radio, _preferences, updater));
         Screen = new ClockScreen(Model);
     }
 

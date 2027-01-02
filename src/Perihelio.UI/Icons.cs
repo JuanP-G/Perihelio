@@ -36,6 +36,8 @@ public static class Icons
     public static readonly Geometry Heart = Geometry.Parse(
         "M16,26 C8,20.5 5,16.5 5,12.3 A5.6,5.6 0 0 1 16,10.4 A5.6,5.6 0 0 1 27,12.3 C27,16.5 24,20.5 16,26 Z");
     public static readonly Geometry Sound = Geometry.Parse("M8,13 V19 M13.3,8 V24 M18.7,11 V21 M24,14 V18");
+    public static readonly Geometry Shift = Geometry.Parse("M16,6 L26,16.5 H20.5 V25 H11.5 V16.5 H6 Z");
+    public static readonly Geometry ShiftLock = Geometry.Parse("M16,4 L26,14.5 H20.5 V21 H11.5 V14.5 H6 Z M11.5,26 H20.5");
     public static readonly Geometry Wifi = Geometry.Parse(
         "M5,13 A15.5,15.5 0 0 1 27,13 M9,17.5 A9.8,9.8 0 0 1 23,17.5 M12.8,21.8 A4.5,4.5 0 0 1 19.2,21.8 M16,25.4 H16.1");
     public static readonly Geometry Pin = Geometry.Parse(

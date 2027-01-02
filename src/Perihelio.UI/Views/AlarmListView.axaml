@@ -26,7 +26,7 @@
                 <Button Classes="row" Command="{Binding EditCommand}" MinHeight="96" HorizontalContentAlignment="Left">
                   <StackPanel Orientation="Horizontal" Spacing="24" Classes.off="{Binding !Enabled}">
                     <TextBlock Classes="digits" Text="{Binding Time}" FontSize="52" LetterSpacing="-1" />
-                    <TextBlock Classes="note" Text="{Binding Days}" VerticalAlignment="Center" />
+                    <TextBlock Classes="note" Text="{Binding Days}" VerticalAlignment="Center" MaxWidth="380" TextTrimming="CharacterEllipsis" />
                   </StackPanel>
                 </Button>
                 <ToggleButton Grid.Column="1" Theme="{StaticResource Switch}" VerticalAlignment="Center"

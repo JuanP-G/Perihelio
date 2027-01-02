@@ -139,8 +139,19 @@ public sealed class JsonAlarmStoreTests : IDisposable
     public void Alarms_survive_a_restart()
     {
         Alarm[] alarms = [Make.Alarm(7, 30, WeekDays.Weekdays), Make.Alarm(10, 5, enabled: false)];
+        alarms[1] = alarms[1] with { Tone = "Arpa", Station = "LOS40" };
         new JsonAlarmStore(File).Save(alarms);
         Assert.Equal(alarms, new JsonAlarmStore(File).Load());
+    }
+
+    [Fact]
+    public void Alarms_from_before_there_were_tones_still_load()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(File)!);
+        System.IO.File.WriteAllText(
+            File, """[{"Id":"735941e2-2c6c-44b5-bbe9-5d05bbec69ff","Time":"15:49:00","Days":6,"Enabled":true}]""");
+        var alarm = Assert.Single(new JsonAlarmStore(File).Load());
+        Assert.Equal((new TimeOnly(15, 49), true, null, null), (alarm.Time, alarm.Enabled, alarm.Tone, alarm.Station));
     }
 
     [Fact]

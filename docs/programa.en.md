@@ -3,38 +3,44 @@
 [Español](programa.md)
 
 It is `src/Perihelio.Device`: the same interface as the simulator, but drawn straight onto the device's screen, without a
-desktop. It is made for Linux and for the kernel adapted to this clock that
+desktop. It works with Xiaomi's original kernel, the one in [the clock's system](sistema.en.md), and with the modern kernel that
 [How it will be installed](instalacion.en.md) talks about.
 
-> It has not been started on the clock yet. What this page says about the device comes from that kernel's description of it.
+> It has not been started on the clock yet. What is said of the original kernel was measured with [the first test](prueba.en.md);
+> what is said of the modern one comes from its description of the device.
 
 ## Where everything comes from
 
 | What | From where | If it is missing |
 |---|---|---|
-| Screen | `/dev/fb0`, 32 bits. It is mounted upright and the program turns the picture | It does not start |
+| Screen | `/dev/fb0`, 32 bits. It is mounted upright and the program turns the picture. If two fit, it draws on the hidden one | It does not start |
 | Touch and buttons | everything in `/dev/input` | It looks again every 3 seconds |
-| Brightness | `/sys/class/backlight`. It only has 16 steps | It does not change |
-| Light in the room | `/sys/bus/iio`. It is off at first and the program turns it on | Brightness is only set by hand |
+| Brightness | `/sys/class/backlight`, with 16 steps, or `/sys/class/leds/lcd-backlight`, with 255, on the original | It does not change |
+| Light in the room | `/sys/bus/iio`, or the driver's `als` file on the original. It is off at first and the program turns it on | Brightness is only set by hand |
 | Sound | ALSA, `default` output | The radio says so; the alarm still shows and keeps trying |
-| Wifi name | the `iw dev` command | It is not shown |
+| Wifi | `wpa_supplicant`, through `/run/wpa_supplicant/red` | It shows as off |
 | Whether the time is right | what the kernel says, whichever program sets the time | It warns that the time has not been checked |
 
-That kernel only describes the volume buttons. Where the mute one is still has to be found out.
+The modern kernel only describes the volume buttons. On the original, the mute one is 248.
 
 ## What the Linux needs
 
-- `ffmpeg`, `iw`, ALSA (`libasound2`), `libfontconfig1`, OpenSSL, `ca-certificates` and `tzdata`. Those are their names on Debian
+- With Alpine on 32-bit ARM, also [`llamadas.c`](../dispositivo/sistema/llamadas.c), which explains why.
+- `ffmpeg`, ALSA (`libasound2`), `libfontconfig1`, OpenSSL, `ca-certificates` and `tzdata`. Those are their names on Debian
   and Ubuntu, or close to it. .NET is not needed: it is included.
 - A program that sets the time over the internet, such as `systemd-timesyncd`, because the clock loses it without power.
-- Wifi already set up. It cannot be done from the screen yet.
-- ALSA's `default` output with mixing, which is the usual, and the speaker turned on and not muted.
+- `wpa_supplicant` running, with `update_config=1` and the interface linked as `red` in `/run/wpa_supplicant`, and something
+  that asks for an address once connected. Without that the network cannot be chosen from the screen.
+- ALSA's `default` output and the speaker turned on and not muted.
 - Permission to use everything in the table. The easiest way is to run it as administrator.
 
 If the system is on universal time, which is how an unconfigured Linux comes, the program uses mainland Spain's time. For
 another zone, change `/etc/localtime`.
 
 ## Building it
+
+For the clock, `tools/sistema/sistema.py` does everything: [Perihelio on the clock](sistema.en.md). By hand, for another Linux
+(to package an update for the clock, with `-r linux-musl-arm`):
 
 ```powershell
 dotnet publish src/Perihelio.Device -c Release -r linux-arm64 -o publicado
@@ -49,7 +55,8 @@ What it leaves in `publicado` goes on the clock in `/opt/perihelio/versiones/0.3
 /opt/perihelio/versiones/0.3.0/Perihelio   executable
 ```
 
-The system has to run `arranque.sh` when it starts. From then on it [updates itself](actualizaciones.en.md). Alarms, the city
+The system has to run `arranque.sh` when it starts. From then on it [updates itself](actualizaciones.en.md). The clock's
+system does not use it yet, so for now it is not updated. Alarms, the city
 and settings are stored in `/var/lib/perihelio`.
 
 ## Trying it without the clock

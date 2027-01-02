@@ -37,7 +37,7 @@ public sealed partial class SimulatorWindow : Window
         WeatherChoice.SelectedIndex = 0;
         UpdateChoice.ItemsSource = Scenarios;
         UpdateChoice.SelectedIndex = (int)_updater.Scenario;
-        Light.Value = Math.Log10(1 + 200);
+        Light.Value = Math.Log10(1 + 15);
         _clock = TurnOn();
 
         WeatherChoice.SelectionChanged += (_, _) => ForceWeather();
@@ -142,8 +142,8 @@ public sealed partial class SimulatorWindow : Window
 
     private void ShowLight()
     {
-        _clock.Hardware.Lux = Sensor.IsChecked == true ? Math.Pow(10, Light.Value) - 1 : null;
-        LightText.Text = _clock.Hardware.Lux is { } lux ? $"{lux:0} lux" : "Sin lectura";
+        _clock.Hardware.Light = Sensor.IsChecked == true ? Math.Pow(10, Light.Value) - 1 : null;
+        LightText.Text = _clock.Hardware.Light is { } light ? $"Nivel {light:0}" : "Sin lectura";
     }
 
     private void ShowSync() => _clock.Hardware.IsTimeSynced = Synced.IsChecked == true;

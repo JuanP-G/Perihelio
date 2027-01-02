@@ -30,6 +30,9 @@
           <DataTemplate DataType="vm:AlarmEditViewModel">
             <views:AlarmEditView />
           </DataTemplate>
+          <DataTemplate DataType="vm:AlarmSoundViewModel">
+            <views:AlarmSoundView />
+          </DataTemplate>
           <DataTemplate DataType="vm:RingingViewModel">
             <views:RingingView />
           </DataTemplate>
@@ -41,6 +44,12 @@
           </DataTemplate>
           <DataTemplate DataType="vm:SettingsViewModel">
             <views:SettingsView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:WifiViewModel">
+            <views:WifiView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:WifiPasswordViewModel">
+            <views:WifiPasswordView />
           </DataTemplate>
           <DataTemplate DataType="vm:UpdatesViewModel">
             <views:UpdatesView />

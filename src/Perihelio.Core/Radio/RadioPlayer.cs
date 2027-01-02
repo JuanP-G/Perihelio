@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Perihelio.Core.Audio;
 
@@ -45,6 +46,9 @@ public sealed class RadioPlayer(
     IStreamDecoder decoder, ISpeaker speaker, Action<Action> post, TimeSpan? retryDelay = null) : IRadio, IDisposable
 {
     public const int Attempts = 5;
+
+    /// <summary>Lo que se espera al altavoz cuando lo tiene otro: al cambiar de emisora, la de antes tarda un momento en soltarlo.</summary>
+    private static readonly TimeSpan SpeakerLimit = TimeSpan.FromSeconds(3);
 
     private readonly TimeSpan _retryDelay = retryDelay ?? TimeSpan.FromSeconds(2);
     private CancellationTokenSource? _stop;
@@ -120,7 +124,7 @@ public sealed class RadioPlayer(
     {
         using var sound = decoder.Open(station.Stream);
         using var closing = stop.Register(sound.Dispose);
-        using var output = speaker.Open();
+        using var output = OpenSpeaker(stop);
         var block = new short[2048];
         var played = false;
 
@@ -152,6 +156,21 @@ public sealed class RadioPlayer(
         }
 
         return played;
+    }
+
+    private ISpeakerStream OpenSpeaker(CancellationToken stop)
+    {
+        for (var since = Stopwatch.GetTimestamp(); ;)
+        {
+            try
+            {
+                return speaker.Open();
+            }
+            catch (SoundException) when (!stop.IsCancellationRequested && Stopwatch.GetElapsedTime(since) < SpeakerLimit)
+            {
+                stop.WaitHandle.WaitOne(TimeSpan.FromMilliseconds(50));
+            }
+        }
     }
 
     private void Report(CancellationToken stop, RadioState state, string problem = "") => post(() =>

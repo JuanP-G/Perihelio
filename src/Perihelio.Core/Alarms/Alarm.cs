@@ -19,6 +19,12 @@ public enum WeekDays
 
 public sealed record Alarm(Guid Id, TimeOnly Time, WeekDays Days, bool Enabled)
 {
+    /// <summary>El nombre de su tono (<see cref="Audio.AlarmTone"/>). Sin él, o si ya no existe, suena el de siempre.</summary>
+    public string? Tone { get; init; }
+
+    /// <summary>La emisora con la que despierta, o null. Si no conecta suena el tono.</summary>
+    public string? Station { get; init; }
+
     public bool IsOneShot => Days == WeekDays.None;
 }
 

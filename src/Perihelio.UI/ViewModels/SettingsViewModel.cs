@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Perihelio.Core.Hardware;
+using Perihelio.Core.Network;
 using Perihelio.Core.Settings;
 using Perihelio.Core.Updates;
 using Perihelio.Core.Weather;
@@ -10,7 +11,7 @@ namespace Perihelio.UI.ViewModels;
 public sealed partial class SettingsViewModel(
     ScreenLight light,
     Preferences preferences,
-    IClockHardware hardware,
+    IWifi wifi,
     IWeather weather,
     IUpdater updater,
     SettingsActions actions) : ObservableObject, IPage
@@ -65,13 +66,15 @@ public sealed partial class SettingsViewModel(
 
     public string TestText => IsTesting ? "Parar" : "Probar";
 
-    public string Wifi => hardware.WifiName ?? "Sin conexión";
+    public string Wifi => WifiViewModel.Describe(wifi);
 
     public string City => weather.City?.Name ?? "Sin elegir";
 
     public string Update => UpdatesViewModel.Describe(updater);
 
     public string Version => updater.Version;
+
+    public void WifiChanged() => OnPropertyChanged(nameof(Wifi));
 
     public void UpdatesChanged() => OnPropertyChanged(nameof(Update));
 
@@ -81,6 +84,9 @@ public sealed partial class SettingsViewModel(
         actions.TestAlarm();
         IsTesting = !IsTesting;
     }
+
+    [RelayCommand]
+    private void OpenWifi() => actions.ShowWifi();
 
     [RelayCommand]
     private void OpenCities() => actions.ShowCities();
@@ -102,7 +108,7 @@ public sealed partial class SettingsViewModel(
 }
 
 public sealed record SettingsActions(
-    Action Back, Action Refresh, Action TestAlarm, Action ShowCities, Action ShowUpdates, Action ShowAbout);
+    Action Back, Action Refresh, Action TestAlarm, Action ShowWifi, Action ShowCities, Action ShowUpdates, Action ShowAbout);
 
 public sealed partial class UpdatesViewModel(IUpdater updater, Preferences preferences, Action back) : ObservableObject, IPage
 {
@@ -191,7 +197,7 @@ public sealed partial class AboutViewModel(IClockHardware hardware, IUpdater upd
 {
     public string Version => updater.Version;
 
-    public string Light => hardware.Lux is { } lux ? $"{lux:0} lux" : "No responde";
+    public string Light => hardware.Light is { } light ? $"Nivel {light:0}" : "No responde";
 
     public string Clock => hardware.IsTimeSynced ? "Comprobada por internet" : "Sin comprobar";
 

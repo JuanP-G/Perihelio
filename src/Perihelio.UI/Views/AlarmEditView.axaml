@@ -24,11 +24,15 @@
     </StackPanel>
 
     <StackPanel Grid.Row="2" Spacing="12" Margin="36,12,36,24">
-      <TextBlock Classes="note" Text="{Binding Repeats}" HorizontalAlignment="Center" />
-      <ItemsControl ItemsSource="{Binding Days}" HorizontalAlignment="Center">
+      <Grid ColumnDefinitions="496,*" ColumnSpacing="24">
+        <TextBlock Classes="note" Text="{Binding Repeats}" HorizontalAlignment="Center" />
+        <TextBlock Grid.Column="1" Classes="note" Text="Suena con" HorizontalAlignment="Center" />
+      </Grid>
+      <Grid ColumnDefinitions="496,*" ColumnSpacing="24">
+      <ItemsControl ItemsSource="{Binding Days}">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
-            <StackPanel Orientation="Horizontal" Spacing="16" />
+            <StackPanel Orientation="Horizontal" Spacing="8" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
@@ -37,6 +41,14 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
+      <Button Grid.Column="1" Classes="quiet" Command="{Binding ChooseSoundCommand}" Height="64" CornerRadius="32" Padding="18,0"
+              HorizontalAlignment="Stretch" AutomationProperties.Name="Sonido de la alarma">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{x:Static ui:Icons.Speaker}" />
+          <TextBlock Text="{Binding Sound}" MaxWidth="126" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      </Grid>
     </StackPanel>
   </Grid>
 </UserControl>

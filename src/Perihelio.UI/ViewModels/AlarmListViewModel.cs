@@ -33,7 +33,7 @@ public sealed partial class AlarmRowViewModel(AlarmEngine engine, Alarm alarm, A
 
     public string Time => Texts.Time(_alarm.Time);
 
-    public string Days => Texts.Days(_alarm.Days);
+    public string Days => _alarm.Station is { } station ? $"{Texts.Days(_alarm.Days)} · {station}" : Texts.Days(_alarm.Days);
 
     public bool Enabled
     {

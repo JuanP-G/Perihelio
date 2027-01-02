@@ -1,5 +1,6 @@
 using Perihelio.Core.Audio;
 using Perihelio.Core.Hardware;
+using Perihelio.Core.Network;
 using Perihelio.Core.Weather;
 
 namespace Perihelio.Desktop;
@@ -41,10 +42,54 @@ public sealed class SimulatedWeather : IWeather
     public void Choose(City city) => _real.Choose(city);
 }
 
+/// <summary>Unas redes inventadas. Con cualquier contraseña conecta, menos con «incorrecta».</summary>
+public sealed class SimulatedWifi(Action<Action, TimeSpan> later) : IWifi
+{
+    public event EventHandler? Changed;
+
+    public WifiState State { get; private set; } = WifiState.Connected;
+
+    public string? Name { get; private set; } = "Casa";
+
+    public IReadOnlyList<WifiNetwork> Networks { get; private set; } = [];
+
+    public bool IsSearching { get; private set; }
+
+    public void Search()
+    {
+        IsSearching = true;
+        Changed?.Invoke(this, EventArgs.Empty);
+        later(() =>
+        {
+            IsSearching = false;
+            Networks =
+            [
+                new("Casa", 3, WifiLock.Password), new("Vecinos del 3.º", 2, WifiLock.Password),
+                new("Cafetería", 1, WifiLock.Open), new("Oficina", 0, WifiLock.Unsupported),
+            ];
+            Changed?.Invoke(this, EventArgs.Empty);
+        }, TimeSpan.FromSeconds(2));
+    }
+
+    public void Connect(WifiNetwork network, string password)
+    {
+        Become(WifiState.Connecting, network.Name);
+        later(() => Become(password == "incorrecta" ? WifiState.WrongPassword : WifiState.Connected, network.Name), TimeSpan.FromSeconds(3));
+    }
+
+    public void Forget() => Become(WifiState.Disconnected, null);
+
+    private void Become(WifiState state, string? name)
+    {
+        (State, Name) = (state, name);
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+}
+
 /// <summary>El sensor, los botones, la pantalla y el altavoz del reloj, manejados desde el simulador.</summary>
 public sealed class SimulatedHardware(AlarmSound? sound = null) : IClockHardware
 {
-    private double? _lux = 200;
+    private double? _light = 15;
     private bool _isTimeSynced = true;
 
     public event EventHandler? SensorsChanged;
@@ -54,14 +99,12 @@ public sealed class SimulatedHardware(AlarmSound? sound = null) : IClockHardware
     /// <summary>Ha cambiado el brillo o el sonido que pide la interfaz.</summary>
     public event EventHandler? OutputChanged;
 
-    public string? WifiName => "Simulado";
-
-    public double? Lux
+    public double? Light
     {
-        get => _lux;
+        get => _light;
         set
         {
-            _lux = value;
+            _light = value;
             SensorsChanged?.Invoke(this, EventArgs.Empty);
         }
     }
@@ -82,6 +125,8 @@ public sealed class SimulatedHardware(AlarmSound? sound = null) : IClockHardware
 
     public double AlarmVolume { get; private set; }
 
+    public AlarmTone? Tone { get; private set; }
+
     public void Press(HardwareButton button) => ButtonPressed?.Invoke(this, button);
 
     public void SetBrightness(double level)
@@ -90,19 +135,17 @@ public sealed class SimulatedHardware(AlarmSound? sound = null) : IClockHardware
         OutputChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void SetAlarmSound(bool playing, double volume)
+    public void StartAlarm(AlarmTone tone, double volume)
     {
-        if (playing)
-        {
-            sound?.Start(volume);
-        }
-        else
-        {
-            sound?.Stop();
-        }
+        sound?.Start(tone, volume);
+        (IsAlarmSoundOn, Tone, AlarmVolume) = (true, tone, volume);
+        OutputChanged?.Invoke(this, EventArgs.Empty);
+    }
 
-        IsAlarmSoundOn = playing;
-        AlarmVolume = volume;
+    public void StopAlarm()
+    {
+        sound?.Stop();
+        IsAlarmSoundOn = false;
         OutputChanged?.Invoke(this, EventArgs.Empty);
     }
 }

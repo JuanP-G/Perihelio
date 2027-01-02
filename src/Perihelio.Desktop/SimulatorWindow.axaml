@@ -59,7 +59,7 @@
         <CheckBox Name="Night" Content="De noche" />
 
         <TextBlock Classes="head" Text="Luz de la habitación" />
-        <Slider Name="Light" Minimum="0" Maximum="3" />
+        <Slider Name="Light" Minimum="0" Maximum="1.6" />
         <TextBlock Name="LightText" Foreground="{StaticResource Soft}" />
         <CheckBox Name="Sensor" Content="El sensor funciona" IsChecked="True" />
 

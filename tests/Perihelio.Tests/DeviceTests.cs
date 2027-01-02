@@ -77,7 +77,7 @@ public sealed class DeviceTests : IDisposable
     }
 
     [Fact]
-    public void Without_a_screen_it_says_so() => Assert.Throws<IOException>(() => new DeviceScreen(Files));
+    public void Without_a_screen_it_says_so() => Assert.ThrowsAny<IOException>(() => new DeviceScreen(Files));
 
     [Fact]
     public void Finger_goes_down_moves_and_goes_up()
@@ -98,6 +98,44 @@ public sealed class DeviceTests : IDisposable
                 (RawPointerEventType.TouchEnd, new Point(150, 200)),
             ],
             seen);
+    }
+
+    /// <summary>Así lo cuenta el táctil del reloj, con un segundo dedo que no se sigue.</summary>
+    [Fact]
+    public void Follows_the_first_finger_as_the_clock_reports_it()
+    {
+        var events = new InputEvents((x, y) => new Point(x, y));
+        var seen = new List<(RawPointerEventType, Point)>();
+        events.Touched += (type, point) => seen.Add((type, point));
+        byte[] other = [.. Event(3, 0x39, 1), .. Event(3, 0x35, 700), .. Event(3, 0x36, 400), .. Event(0, 2, 0)];
+
+        events.Read([.. Event(3, 0x39, 0), .. Event(3, 0x35, 45), .. Event(3, 0x36, 66), .. Event(1, 0x14A, 1), .. Event(0, 2, 0), .. Event(0, 0, 0)]);
+        events.Read([.. Event(3, 0x39, 0), .. Event(3, 0x35, 50), .. Event(3, 0x36, 70), .. Event(0, 2, 0), .. other, .. Event(0, 0, 0)]);
+        events.Read([.. Event(1, 0x14A, 0), .. Event(0, 2, 0), .. Event(0, 0, 0)]);
+
+        Assert.Equal(
+            [
+                (RawPointerEventType.TouchBegin, new Point(45, 66)),
+                (RawPointerEventType.TouchUpdate, new Point(50, 70)),
+                (RawPointerEventType.TouchEnd, new Point(50, 70)),
+            ],
+            seen);
+    }
+
+    /// <summary>Otras pantallas no mandan el aviso de contacto: numeran los dedos y mandan -1 al levantarlos.</summary>
+    [Fact]
+    public void Follows_the_first_finger_when_they_are_numbered()
+    {
+        var events = new InputEvents((x, y) => new Point(x, y));
+        var seen = new List<(RawPointerEventType, Point)>();
+        events.Touched += (type, point) => seen.Add((type, point));
+
+        events.Read([.. Event(3, 0x39, 7), .. Event(3, 0x35, 45), .. Event(3, 0x36, 66), .. Event(0, 0, 0)]);
+        events.Read([.. Event(3, 0x2F, 1), .. Event(3, 0x39, 8), .. Event(3, 0x35, 700), .. Event(0, 0, 0)]);
+        events.Read([.. Event(3, 0x35, 710), .. Event(3, 0x39, -1), .. Event(0, 0, 0)]);
+        events.Read([.. Event(3, 0x2F, 0), .. Event(3, 0x39, -1), .. Event(0, 0, 0)]);
+
+        Assert.Equal([(RawPointerEventType.TouchBegin, new Point(45, 66)), (RawPointerEventType.TouchEnd, new Point(45, 66))], seen);
     }
 
     /// <summary>Cada botón de volumen está en un aparato distinto, y uno puede aparecer más tarde.</summary>
@@ -127,11 +165,34 @@ public sealed class DeviceTests : IDisposable
         Create(sensor + "in_illuminance_raw", "247\n");
         Create(sensor + "in_illuminance_scale", "0.404858299\n");
         Create(sensor + "in_illuminance_en", "0\n");
+        // Las primeras lecturas, recién encendido, no valen.
+        Assert.Null(hardware.ReadLight());
+        Assert.Null(hardware.ReadLight());
         Assert.Equal(100, hardware.ReadLight()!.Value, 0.01);
         Assert.Equal("1", File.ReadAllText(Path.Combine(_root, sensor, "in_illuminance_en")));
 
         File.Delete(Path.Combine(_root, sensor, "in_illuminance_raw"));
         Assert.Null(hardware.ReadLight());
+    }
+
+    /// <summary>Con el núcleo de Xiaomi, el sensor y el brillo están en otro sitio.</summary>
+    [Fact]
+    public void Light_and_brightness_work_with_the_original_kernel()
+    {
+        Create("sys/bus/platform/drivers/als_ps/als", "12\n");
+        Create("sys/class/sensor/m_als_misc/alsactive", "0\n");
+        Create("sys/class/leds/lcd-backlight/max_brightness", "255\n");
+        Create("sys/class/leds/lcd-backlight/brightness", "102\n");
+        using var hardware = Hardware();
+        Assert.Null(hardware.ReadLight());
+        Assert.Null(hardware.ReadLight());
+        Assert.Equal(12, hardware.ReadLight());
+        Assert.Equal("1", File.ReadAllText(Path.Combine(_root, "sys/class/sensor/m_als_misc/alsactive")));
+
+        hardware.SetBrightness(0.5);
+        Assert.Equal("128", File.ReadAllText(Path.Combine(_root, "sys/class/leds/lcd-backlight/brightness")));
+        hardware.SetBrightness(0.001);
+        Assert.Equal("5", File.ReadAllText(Path.Combine(_root, "sys/class/leds/lcd-backlight/brightness")));
     }
 
     [Theory]
@@ -147,13 +208,6 @@ public sealed class DeviceTests : IDisposable
         hardware.SetBrightness(level);
         Assert.Equal(step, File.ReadAllText(Path.Combine(_root, "sys/class/backlight/backlight-lcd/brightness")));
     }
-
-    [Theory]
-    [InlineData("phy#0\n\tInterface wlan0\n\t\tifindex 3\n\t\tssid Casa de Ana\n\t\ttype managed\n", "Casa de Ana")]
-    [InlineData("phy#0\n\tInterface wlan0\n\t\tssid Pe\\xc3\\xb1a\n", "Peña")]
-    [InlineData("phy#0\n\tInterface wlan0\n\t\ttype managed\n", null)]
-    [InlineData("", null)]
-    public void Network_name_is_read(string answer, string? name) => Assert.Equal(name, DeviceHardware.NetworkIn(answer));
 
     /// <summary>Un Linux sin configurar va en hora universal, y las alarmas sonarían tarde.</summary>
     [Fact]

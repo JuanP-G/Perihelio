@@ -12,6 +12,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Perihelio.Core.Alarms;
 using Perihelio.Core.Hardware;
+using Perihelio.Core.Network;
 using Perihelio.Core.Radio;
 using Perihelio.Core.Settings;
 using Perihelio.Core.Updates;
@@ -340,7 +341,7 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public Task Brightness_bar_moves_the_light_and_leaves_automatic(bool finger) => Run(() =>
+    public Task Brightness_bar_adjusts_the_automatic_and_keeps_it(bool finger) => Run(() =>
     {
         var screen = new Screen(ManualTime.At(2026, 12, 31, 12, 40), 300, []) { UsesFinger = finger };
         screen.OpenPanel();
@@ -349,10 +350,15 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
 
         // En diagonal y hacia arriba: aun así manda la barra, y ni se cierra el panel ni cambia la página.
         screen.Drag(bar.X, bar.Y, 100, bar.Y - 60);
-        Assert.False(screen.Clock.Panel.IsAutomatic);
-        Assert.InRange(screen.Hardware.Brightness, 0.05, 0.2);
+        Assert.True(screen.Clock.Panel.IsAutomatic);
+        var chosen = screen.Hardware.Brightness;
+        Assert.InRange(chosen, 0.05, 0.2);
         Assert.True(screen.Clock.IsPanelOpen);
 
+        // Sin él se queda como estaba, y al volver a ponerlo se olvida lo que se había bajado.
+        screen.TapText("Auto");
+        Assert.False(screen.Clock.Panel.IsAutomatic);
+        Assert.Equal(chosen, screen.Hardware.Brightness, 0.001);
         screen.TapText("Auto");
         Assert.True(screen.Clock.Panel.IsAutomatic);
         Assert.True(screen.Hardware.Brightness > 0.8);
@@ -731,6 +737,8 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         screen.OpenPanel();
         screen.TapText("Noche");
         Assert.True(screen.Clock.Panel.IsAutomatic);
+        Assert.Equal(0.15, screen.Hardware.Brightness);
+        screen.Clock.Panel.Brightness = 1;
         Assert.Equal(0.2, screen.Hardware.Brightness);
         screen.TapText("Noche");
         Assert.InRange(screen.Hardware.Brightness, 0.3, 1);
@@ -758,6 +766,178 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         Assert.IsType<RingingViewModel>(screen.Clock.Page);
         Assert.False(screen.Clock.IsPanelOpen);
         return Task.CompletedTask;
+    });
+
+    [Fact]
+    public Task Alarm_sound_is_chosen_and_heard() => Run(async () =>
+    {
+        var screen = new Screen(ManualTime.At(2026, 12, 31, 12, 40), 12, []);
+        screen.Preferences.Change(settings => settings with { Favorites = ["LOS40", "Kiss FM"] });
+        screen.OpenAlarms();
+        screen.TapText("Nueva");
+        screen.TapText("L");
+        screen.TapText("Marimba");
+        await screen.Capture("alarma-sonidos");
+        Assert.False(screen.Hardware.IsAlarmSoundOn);
+        screen.TapText("Arpa");
+        Assert.True(screen.Hardware.IsAlarmSoundOn);
+        Assert.Equal("Arpa", screen.Hardware.Tone!.Name);
+        screen.Drag(400, 400, 400, 120);
+        screen.TapText("Kiss FM");
+        await screen.Capture("alarma-sonidos-radio");
+
+        // Al volver se calla, y lo que ya se había puesto en la alarma sigue ahí.
+        ((AlarmSoundViewModel)screen.Clock.Page).BackCommand.Execute(null);
+        Assert.False(screen.Hardware.IsAlarmSoundOn);
+        await screen.Capture("alarma-con-radio");
+        screen.TapText("Guardar");
+        var alarm = Assert.Single(screen.Engine.Alarms);
+        Assert.Equal(("Arpa", "Kiss FM", WeekDays.Monday), (alarm.Tone, alarm.Station, alarm.Days));
+        await screen.Capture("alarmas-con-radio");
+
+        // Otra emisora, buscándola.
+        screen.TapText("13:00");
+        screen.TapText("Kiss FM");
+        ((AlarmSoundViewModel)screen.Clock.Page).SearchCommand.Execute(null);
+        foreach (var letter in "ROCK FM")
+        {
+            ((StationSearchViewModel)screen.Clock.Page).PressCommand.Execute(letter.ToString());
+        }
+
+        ((StationSearchViewModel)screen.Clock.Page).Found[0].Play.Execute(null);
+        Assert.Contains(((AlarmSoundViewModel)screen.Clock.Page).Stations, row => row.IsChosen && row.Name == "Rock FM");
+    });
+
+    [Theory]
+    [InlineData("connects")]
+    [InlineData("hangs")]
+    [InlineData("fails")]
+    [InlineData("drops")]
+    public Task Radio_alarm_always_ends_up_sounding(string what) => Run(async () =>
+    {
+        var alarm = Make.Alarm(7, 30) with { Tone = "Arpa", Station = "LOS40" };
+        var screen = new Screen(ManualTime.At(2027, 1, 4, 7, 29), 12, [alarm]);
+        screen.Preferences.Change(settings => settings with { Volume = 0 });
+        screen.Time.Now += TimeSpan.FromMinutes(1);
+        screen.Clock.Refresh();
+        Assert.Equal((RadioState.Connecting, "LOS40"), (screen.Radio.State, screen.Radio.Station!.Name));
+        Assert.False(screen.Hardware.IsAlarmSoundOn);
+
+        switch (what)
+        {
+            case "connects":
+                screen.Radio.Become(RadioState.Playing);
+                Wait(25);
+                await screen.Capture("sonando-radio");
+                Assert.False(screen.Hardware.IsAlarmSoundOn);
+                Assert.Equal(0.7, screen.Radio.Volume, 0.001);
+                break;
+            case "hangs":
+                Wait(13);
+                break;
+            case "fails":
+                screen.Radio.Become(RadioState.Failed, "No se puede conectar");
+                break;
+            case "drops":
+                screen.Radio.Become(RadioState.Playing);
+                Wait(60);
+                screen.Radio.Become(RadioState.Connecting);
+                Wait(5);
+                Assert.False(screen.Hardware.IsAlarmSoundOn);
+                Wait(8);
+                break;
+        }
+
+        if (what != "connects")
+        {
+            await screen.Capture("sonando-sin-radio");
+            Assert.True(screen.Hardware.IsAlarmSoundOn);
+            Assert.Equal(("Arpa", RadioState.Stopped), (screen.Hardware.Tone!.Name, screen.Radio.State));
+        }
+
+        // Pospuesta se calla todo, y luego vuelve a intentarlo con la radio.
+        screen.Hardware.Press(HardwareButton.VolumeUp);
+        Assert.False(screen.Hardware.IsAlarmSoundOn);
+        Assert.Equal((RadioState.Stopped, 0), (screen.Radio.State, screen.Radio.Volume));
+        screen.Time.Now += AlarmEngine.SnoozeLength;
+        screen.Clock.Refresh();
+        Assert.Equal(RadioState.Connecting, screen.Radio.State);
+        screen.Hardware.Press(HardwareButton.Mute);
+        Assert.Equal(RadioState.Stopped, screen.Radio.State);
+
+        void Wait(int seconds)
+        {
+            for (var second = 0; second < seconds; second++)
+            {
+                screen.Time.Now += TimeSpan.FromSeconds(1);
+                screen.Clock.Refresh();
+            }
+        }
+    });
+
+    [Fact]
+    public Task Wifi_is_chosen_and_its_password_typed() => Run(async () =>
+    {
+        var screen = new Screen(ManualTime.At(2027, 1, 2, 12, 40), 12, []);
+        screen.OpenPanel();
+        screen.TapText("Ajustes");
+        ((SettingsViewModel)screen.Clock.Page).OpenWifiCommand.Execute(null);
+        await screen.Capture("wifi-apagado");
+
+        screen.Wifi.Become(WifiState.Disconnected, null);
+        screen.Wifi.Find(
+            new("Casa de Ana", 3, WifiLock.Password), new("Vecinos del 3.º", 2, WifiLock.Password), new("Cafetería", 1, WifiLock.Open),
+            new("Oficina", 0, WifiLock.Unsupported));
+        await screen.Capture("wifi");
+        screen.TapText("Oficina");
+        Assert.IsType<WifiViewModel>(screen.Clock.Page);
+
+        screen.TapText("Casa de Ana");
+        screen.TapText("a");
+        TapKey("Mayúsculas");
+        await screen.Capture("wifi-mayusculas");
+        screen.TapText("B");
+        screen.TapText("c");
+        TapKey("Signos");
+        await screen.Capture("wifi-signos");
+        screen.TapText("#");
+        screen.TapText("_");
+        TapKey("Letras");
+        screen.TapText("1");
+        TapKey("Espacio");
+        screen.TapText("z");
+        screen.TapText("z");
+        TapKey("Borrar");
+
+        // Dos toques seguidos las dejan puestas, y otro las quita.
+        TapKey("Mayúsculas");
+        TapKey("Mayúsculas");
+        screen.TapText("X");
+        screen.TapText("Y");
+        await screen.Capture("wifi-bloqueo");
+        TapKey("Mayúsculas");
+        screen.TapText("w");
+        await screen.Capture("wifi-contrasena");
+        screen.TapText("Conectar");
+        Assert.Equal(("Casa de Ana", "aBc#_1 zXYw"), screen.Wifi.Asked);
+
+        Assert.Contains("Conectando…", screen.Texts());
+        screen.Wifi.Become(WifiState.WrongPassword, "Casa de Ana");
+        Assert.Contains("Contraseña incorrecta", screen.Texts());
+        screen.Wifi.Become(WifiState.Connected, "Casa de Ana");
+        await screen.Capture("wifi-conectado");
+        screen.TapText("Olvidar");
+        Assert.Equal(WifiState.Disconnected, screen.Wifi.State);
+
+        // Sin contraseña conecta al tocarla.
+        screen.TapText("Cafetería");
+        Assert.Equal(("Cafetería", ""), screen.Wifi.Asked);
+
+        void TapKey(string name)
+        {
+            var key = screen.Center(screen.Find<Button>(name));
+            screen.Tap(key.X, key.Y);
+        }
     });
 
     [Fact]
@@ -818,6 +998,16 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         await screen.Capture("acerca-de-abajo");
         screen.Drag(300, 250, 600, 250);
         Assert.IsType<SettingsViewModel>(screen.Clock.Page);
+    });
+
+    /// <summary>El primer dibujo sale antes de que nadie avise a la pantalla. Sin fondo se vería la hora un momento.</summary>
+    [Fact]
+    public Task Logo_covers_the_clock_from_the_first_drawing() => Run(() =>
+    {
+        var screen = new Screen(ManualTime.At(2026, 12, 31, 12, 40), 300, Samples);
+        var unopened = new ClockScreen(screen.Clock);
+        Assert.NotNull(unopened.FindControl<StartupView>("Startup")!.Background);
+        return Task.CompletedTask;
     });
 
     /// <summary>El logo se dibuja y se va solo. Una alarma, o un toque, no lo esperan.</summary>
@@ -1062,13 +1252,13 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         private static readonly List<Window> Open = [];
         private readonly Window _window;
 
-        public Screen(ManualTime time, double? lux, Alarm[] alarms)
+        public Screen(ManualTime time, double? light, Alarm[] alarms)
         {
             Time = time;
-            Hardware.Lux = lux;
+            Hardware.Light = light;
             Engine = new AlarmEngine(time, new MemoryStore(alarms));
             Preferences = new Preferences(time, new MemorySettings());
-            Clock = new ClockViewModel(new ClockParts(time, Engine, Hardware, Weather, Radio, Preferences, Updater));
+            Clock = new ClockViewModel(new ClockParts(time, Engine, Hardware, Wifi, Weather, Radio, Preferences, Updater));
             _window = new Window { Width = 800, Height = 480, Content = new ClockScreen(Clock) };
             _window.Closed += (_, _) => Updater.Dispose();
             Open.Add(_window);
@@ -1083,6 +1273,8 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         public FakeWeather Weather { get; } = new();
 
         public FakeRadio Radio { get; } = new();
+
+        public FakeWifi Wifi { get; } = new();
 
         public SimulatedUpdater Updater { get; } = new(speed: 0.05);
 

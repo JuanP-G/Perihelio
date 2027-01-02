@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Perihelio.Core.Alarms;
+using Perihelio.Core.Audio;
 using Perihelio.Core.Hardware;
+using Perihelio.Core.Network;
 using Perihelio.Core.Radio;
 using Perihelio.Core.Settings;
 using Perihelio.Core.Updates;
@@ -13,6 +15,7 @@ public sealed record ClockParts(
     TimeProvider Time,
     AlarmEngine Alarms,
     IClockHardware Hardware,
+    IWifi Wifi,
     IWeather Weather,
     IRadio Radio,
     Preferences Preferences,
@@ -33,6 +36,7 @@ public sealed partial class ClockViewModel : ObservableObject
     private readonly ClockParts _parts;
     private readonly ScreenLight _light;
     private readonly RadioControl _radio;
+    private readonly AlarmRinger _ringer;
     private readonly UpdateSchedule _updates;
     private readonly HomeViewModel _home;
     private long _lastTouch;
@@ -61,6 +65,7 @@ public sealed partial class ClockViewModel : ObservableObject
         _parts = parts;
         _light = new ScreenLight(parts.Time, parts.Hardware, parts.Preferences);
         _radio = new RadioControl(parts.Radio, new SleepTimer(parts.Time, parts.Radio), parts.Preferences);
+        _ringer = new AlarmRinger(parts.Time, parts.Hardware, parts.Radio, parts.Preferences);
         _updates = new UpdateSchedule(
             parts.Time, parts.Updater, parts.Preferences, parts.Alarms, parts.Radio, parts.Hardware);
         _home = new HomeViewModel(ShowAlarms, ShowCities, ShowRadio);
@@ -70,7 +75,16 @@ public sealed partial class ClockViewModel : ObservableObject
 
         parts.Alarms.Changed += (_, _) => OnAlarmsChanged();
         parts.Weather.Changed += (_, _) => UpdateScreen();
-        parts.Radio.Changed += (_, _) => UpdateScreen();
+        parts.Radio.Changed += (_, _) =>
+        {
+            _ringer.Tick();
+            UpdateScreen();
+        };
+        parts.Wifi.Changed += (_, _) =>
+        {
+            (Page as WifiViewModel)?.Update();
+            (Page as SettingsViewModel)?.WifiChanged();
+        };
         parts.Updater.Changed += (_, _) =>
         {
             (Page as UpdatesViewModel)?.Update();
@@ -93,6 +107,7 @@ public sealed partial class ClockViewModel : ObservableObject
         _parts.Weather.Tick();
         _parts.Preferences.Tick();
         _radio.Sleep.Tick();
+        _ringer.Tick();
         _updates.Tick();
         _light.Tick();
 
@@ -176,7 +191,7 @@ public sealed partial class ClockViewModel : ObservableObject
         switch (Page)
         {
             case RingingViewModel ringing:
-                ringing.Update(now);
+                ringing.Update(now, _ringer.Source);
                 break;
             case RadioViewModel radio:
                 radio.Update();
@@ -201,7 +216,15 @@ public sealed partial class ClockViewModel : ObservableObject
             Page = _home;
         }
 
-        _parts.Hardware.SetAlarmSound(_parts.Alarms.IsRinging, _parts.Preferences.Current.AlarmVolume);
+        if (_parts.Alarms.IsRinging)
+        {
+            _ringer.Start(_parts.Alarms.Current);
+        }
+        else
+        {
+            _ringer.Stop();
+        }
+
         UpdateScreen();
     }
 
@@ -267,7 +290,18 @@ public sealed partial class ClockViewModel : ObservableObject
     private void ShowCities() => Show(new CityListViewModel(_parts.Weather, ShowHome));
 
     private void ShowEditor(Alarm? alarm) => Show(new AlarmEditViewModel(
-        _parts.Alarms, alarm, TimeOnly.FromDateTime(_parts.Time.GetLocalNow().DateTime), ShowAlarms));
+        _parts.Alarms, alarm, TimeOnly.FromDateTime(_parts.Time.GetLocalNow().DateTime), ShowSounds, ShowAlarms));
+
+    private void ShowSounds(AlarmEditViewModel alarm)
+    {
+        Show(new AlarmSoundViewModel(alarm, _radio.Favorites, StartTest, Search, () => Show(alarm)));
+
+        void Search() => Show(new StationSearchViewModel(station =>
+        {
+            alarm.Station = station.Name;
+            ShowSounds(alarm);
+        }, () => ShowSounds(alarm)));
+    }
 
     public void ShowUpdates()
     {
@@ -281,14 +315,18 @@ public sealed partial class ClockViewModel : ObservableObject
     }
 
     private void ShowSettings() => Show(new SettingsViewModel(
-        _light, _parts.Preferences, _parts.Hardware, _parts.Weather, _parts.Updater,
+        _light, _parts.Preferences, _parts.Wifi, _parts.Weather, _parts.Updater,
         new SettingsActions(
             ShowHome,
             Refresh,
             ToggleTest,
+            ShowWifi,
             () => Show(new CityListViewModel(_parts.Weather, ShowSettings)),
             ShowUpdates,
             () => Show(new AboutViewModel(_parts.Hardware, _parts.Updater, ShowSettings)))));
+
+    private void ShowWifi() => Show(new WifiViewModel(
+        _parts.Wifi, network => Show(new WifiPasswordViewModel(_parts.Wifi, network, ShowWifi)), ShowSettings));
 
     private void LeavePanel(PanelTarget target)
     {
@@ -316,8 +354,13 @@ public sealed partial class ClockViewModel : ObservableObject
             return;
         }
 
+        StartTest(AlarmTone.Default);
+    }
+
+    private void StartTest(AlarmTone tone)
+    {
         _testStartedAt = _parts.Time.GetTimestamp();
-        _parts.Hardware.SetAlarmSound(true, _parts.Preferences.Current.AlarmVolume);
+        _parts.Hardware.StartAlarm(tone, _parts.Preferences.Current.AlarmVolume);
     }
 
     private void StopTest()
@@ -328,7 +371,7 @@ public sealed partial class ClockViewModel : ObservableObject
         }
 
         _testStartedAt = null;
-        _parts.Hardware.SetAlarmSound(false, 0);
+        _parts.Hardware.StopAlarm();
         if (Page is SettingsViewModel settings)
         {
             settings.IsTesting = false;

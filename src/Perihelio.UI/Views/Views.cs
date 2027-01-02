@@ -22,6 +22,21 @@ public sealed partial class CityListView : UserControl
     public CityListView() => InitializeComponent();
 }
 
+public sealed partial class AlarmSoundView : UserControl
+{
+    public AlarmSoundView() => InitializeComponent();
+}
+
+public sealed partial class WifiView : UserControl
+{
+    public WifiView() => InitializeComponent();
+}
+
+public sealed partial class WifiPasswordView : UserControl
+{
+    public WifiPasswordView() => InitializeComponent();
+}
+
 public sealed partial class AlarmListView : UserControl
 {
     public AlarmListView() => InitializeComponent();

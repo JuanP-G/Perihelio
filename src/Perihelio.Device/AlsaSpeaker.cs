@@ -4,8 +4,8 @@ using Perihelio.Core.Audio;
 namespace Perihelio.Device;
 
 /// <summary>
-/// El altavoz, con el sonido de siempre de Linux (ALSA). Usa la salida «default», que mezcla la radio y la alarma si
-/// coinciden y se adapta a lo que admita el altavoz.
+/// El altavoz, con el sonido de siempre de Linux (ALSA). Usa la salida «default», que se adapta a lo que admita. El núcleo
+/// original no sabe mezclar dos sonidos: si está ocupada se dice en vez de esperar, y la alarma lo intenta otra vez.
 /// </summary>
 public sealed partial class AlsaSpeaker : ISpeaker
 {
@@ -25,6 +25,7 @@ public sealed partial class AlsaSpeaker : ISpeaker
     {
         private const string Alsa = "libasound.so.2";
         private const int Playback = 0;
+        private const int DoNotWait = 1;
         private const int Signed16 = 2;
         private const int Interleaved = 3;
         private const uint Channels = 1;
@@ -35,12 +36,14 @@ public sealed partial class AlsaSpeaker : ISpeaker
 
         public Output()
         {
-            if (snd_pcm_open(out _device, "default", Playback, 0) < 0)
+            if (snd_pcm_open(out _device, "default", Playback, DoNotWait) < 0)
             {
                 throw new SoundException("No hay altavoz");
             }
 
-            if (snd_pcm_set_params(_device, Signed16, Interleaved, Channels, ISpeaker.SampleRate, 1, BufferMicroseconds) < 0)
+            // No esperar era solo para abrirla: al escribir, la espera es la que marca el ritmo.
+            if (snd_pcm_nonblock(_device, 0) < 0
+                || snd_pcm_set_params(_device, Signed16, Interleaved, Channels, ISpeaker.SampleRate, 1, BufferMicroseconds) < 0)
             {
                 Dispose();
                 throw new SoundException("El altavoz no admite este sonido");
@@ -79,6 +82,9 @@ public sealed partial class AlsaSpeaker : ISpeaker
 
         [LibraryImport(Alsa, StringMarshalling = StringMarshalling.Utf8)]
         private static partial int snd_pcm_open(out nint device, string name, int direction, int mode);
+
+        [LibraryImport(Alsa)]
+        private static partial int snd_pcm_nonblock(nint device, int doNotWait);
 
         [LibraryImport(Alsa)]
         private static partial int snd_pcm_set_params(

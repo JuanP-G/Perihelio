@@ -49,7 +49,8 @@ Al minuto sin tocar nada vuelve a la hora.
   del centro de esa ciudad.
 - Fondo según el tiempo, de día y de noche: sol, nubes, niebla, llovizna, lluvia, nieve y tormenta.
   Con la habitación a oscuras, rojo sobre negro y quieto.
-- Brillo según la luz de la habitación, o a mano: mover la barra quita el automático.
+- Brillo según la luz de la habitación, o a mano. Con el automático puesto, mover la barra lo deja un poco más alto o más bajo
+  y sigue ajustándose solo.
   A mano se recuerdan dos niveles, el de día y el de noche. De noche nunca pasa del 20 %, o de lo que se elija
   en Ajustes, y la barra llena es ese máximo. El color rojo entra cuando
   la habitación está a oscuras y, si el sensor de luz no responde, de 23:00 a 7:00.
@@ -60,10 +61,11 @@ Al minuto sin tocar nada vuelve a la hora.
   directamente con la emisora, sin pasar por el directorio. Las direcciones cambian sin avisar, así que alguna dejará
   de ir. Algunas ponen un anuncio al conectar.
 - Alarmas de una vez o por días, que se pueden posponer 9 minutos. También con los botones: volumen
-  pospone, silencio para. El sonido se genera en el propio reloj, así que no necesita internet, y va subiendo.
-  Tiene su propio volumen, que no baja del 20 %, y corta la radio.
+  pospone, silencio para. Cada una suena con uno de los siete tonos o con una emisora; si la radio no va, suena el tono.
+  Los tonos se generan en el propio reloj, así que no necesitan internet, y van subiendo. Tiene su propio volumen, que no
+  baja del 20 %, y corta la radio.
 - Los botones, si no suena ninguna alarma: el volumen es el volumen, y silencio para la radio.
-- Ajustes: pantalla, volumen de la alarma, ciudad, actualizaciones y qué sale a internet.
+- Ajustes: pantalla, wifi, volumen de la alarma, ciudad, actualizaciones y qué sale a internet.
 - Actualizaciones por wifi: mira en este repositorio si hay una versión nueva, comprueba la firma, la instala de
   madrugada y vuelve a la anterior si no arranca. Cómo funciona y cómo se publica una:
   [Actualizaciones](docs/actualizaciones.md).
@@ -81,11 +83,9 @@ Al minuto sin tocar nada vuelve a la hora.
 
 ## Qué falta en lo demás
 
-- **Encenderlo en el reloj.** El [programa que arranca en el aparato](docs/programa.md) está hecho, pero todavía no se ha
-  probado en uno.
-- **Wifi.** Los ajustes solo enseñan a qué red está conectado. Para cambiarla falta que el teclado del buscador tenga minúsculas y símbolos.
-- **El sensor de luz.** Este modelo lo lleva (un EM30719), pero hasta leerlo en el reloj no se sabe si funciona.
-- **El botón de silencio.** Falta averiguar cómo lo ve Linux.
+- **Las actualizaciones en el reloj.** El [sistema completo](docs/sistema.md) ya funciona en uno de verdad, con wifi y radio, pero
+  todavía se graba por cable.
+- **El brillo automático.** El sensor de luz funciona; falta ver en el reloj el ajuste nuevo.
 
 ## Cómo está organizado
 
@@ -96,9 +96,13 @@ Al minuto sin tocar nada vuelve a la hora.
 | `src/Perihelio.Desktop` | El simulador para el PC. |
 | `src/Perihelio.Device` | El [programa del reloj](docs/programa.md), para Linux. |
 | `tools/Perihelio.Publish` | Prepara y firma las versiones. |
-| `dispositivo` | El guion que arranca el reloj y vuelve atrás si una versión falla. |
+| `tools/copia` | El asistente de la [copia de seguridad](docs/copia.md) del reloj, para Windows. |
+| `tools/prueba` | Monta la [primera prueba](docs/prueba.md), y graba en el reloj tanto la prueba como el sistema. |
+| `tools/sistema` | Monta el [sistema del reloj](docs/sistema.md): núcleo original, Linux mínimo y Perihelio. |
+| `dispositivo` | Lo que arranca en el reloj antes que Perihelio, el programa de la primera prueba y el guion que vuelve atrás si una versión falla. |
 | `actualizacion` | El archivo firmado que miran los relojes. Aparece al preparar la primera versión. |
 | `tests/Perihelio.Tests` | Pruebas. También guardan capturas de cada pantalla en `bin/Debug/net10.0/capturas`. |
+| `tests/sistema` | Arranca el sistema completo en un ARM imitado con QEMU. |
 | `tests/linux` | Arranca el programa del reloj en un Linux cualquiera, con el aparato imitado. |
 
 La interfaz del reloj está solo en español, para que ocupe lo menos posible. La documentación también está en inglés.
@@ -143,6 +147,9 @@ el PC queda en `capturas/coste-movimientos.txt`. Si en el reloj van a tirones, h
 ## Siguientes pasos
 
 1. [Copia de seguridad del reloj](docs/copia.md), que solo lee.
-2. [Cómo se instalará](docs/instalacion.md): por cable la primera vez, por wifi después.
+2. [Cómo es por dentro](docs/aparato.md): piezas, arranque y lo que queda por saber.
+3. [La primera prueba](docs/prueba.md), que ya funcionó en el reloj.
+4. [Perihelio en el reloj](docs/sistema.md), sin estrenar.
+5. [Cómo se instalará](docs/instalacion.md): por cable la primera vez, por wifi después.
 
 Este proyecto no tiene relación con Xiaomi.

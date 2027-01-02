@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.AlarmSoundView"
+             x:DataType="vm:AlarmSoundViewModel" Classes="page">
+  <UserControl.Resources>
+    <ItemsPanelTemplate x:Key="TwoColumns">
+      <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="12" />
+    </ItemsPanelTemplate>
+    <DataTemplate x:Key="Sound" DataType="vm:SoundRow">
+      <Button Classes="quiet" Classes.main="{Binding IsChosen}" Command="{Binding Choose}" CornerRadius="24" MinHeight="72"
+              HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" FontWeight="Normal" Content="{Binding Name}" />
+    </DataTemplate>
+  </UserControl.Resources>
+  <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,Auto,*" Margin="36,20,36,16">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="Suena con" Margin="20,0" />
+      <TextBlock Grid.Column="2" Classes="note" Text="{Binding Hint}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+    </Grid>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+      <StackPanel Spacing="28" Margin="36,8,36,32">
+        <StackPanel>
+          <TextBlock Classes="head" Text="Tonos" />
+          <ItemsControl ItemsSource="{Binding Tones}" ItemsPanel="{StaticResource TwoColumns}" ItemTemplate="{StaticResource Sound}" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="head" Text="Radio" Margin="24,0,0,0" />
+          <ItemsControl ItemsSource="{Binding Stations}" ItemsPanel="{StaticResource TwoColumns}" ItemTemplate="{StaticResource Sound}"
+                        IsVisible="{Binding Stations.Count}" />
+          <Button Classes="quiet" Command="{Binding SearchCommand}" Content="Buscar emisora" CornerRadius="24" MinHeight="72"
+                  HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -12,11 +12,18 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
     /// <summary>Con la barra al mínimo la pantalla se tiene que seguir viendo para poder subirla.</summary>
     private const double Dimmest = 0.02;
 
+    /// <summary>
+    /// Lo elegido con la barra en automático vale tal cual mientras la habitación no cambie esto. Después solo queda la preferencia,
+    /// y con un tope: si no, subirla una vez a tope era quedarse a tope para siempre.
+    /// </summary>
+    private const double AnotherLight = 0.12;
+
     private readonly RoomLight _room = new();
+    private (double Level, double Room)? _held;
     private (bool IsNight, bool RedAtNight) _byItself;
     private bool? _chosen;
 
-    public bool HasSensor => hardware.Lux is not null;
+    public bool HasSensor => hardware.Light is not null;
 
     public bool IsAutomatic => HasSensor && preferences.Current.AutoBrightness;
 
@@ -33,9 +40,14 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
 
     public void Tick()
     {
-        if (hardware.Lux is { } lux)
+        if (hardware.Light is { } light)
         {
-            _room.Update(lux);
+            _room.Update(light, time.GetElapsedTime(0));
+        }
+
+        if (_held is { } held && Math.Abs(_room.Brightness - held.Room) > AnotherLight)
+        {
+            _held = null;
         }
 
         var byItself = (HasSensor ? _room.IsDark : IsNightTime(), preferences.Current.RedAtNight);
@@ -46,26 +58,40 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
             _chosen = null;
         }
 
-        var manual = IsNightLevel ? preferences.Current.NightBrightness : preferences.Current.Brightness;
-        Brightness = Math.Min(Maximum, IsAutomatic ? _room.Brightness : Math.Max(Dimmest, manual));
+        // De noche todas las habitaciones son iguales: vale siempre el brillo de noche.
+        var wanted = IsNightLevel ? preferences.Current.NightBrightness
+            : IsAutomatic ? _held?.Level ?? _room.Brightness + preferences.Current.BrightnessShift
+            : preferences.Current.Brightness;
+        Brightness = Math.Clamp(wanted, Dimmest, Maximum);
     }
 
     public void ToggleNight() => _chosen = !IsNight;
 
-    /// <summary>Elegir un brillo es decir «lo quiero así»: deja de ajustarse solo.</summary>
-    public void SetBrightness(double level) => preferences.Change(settings => IsNightLevel
-        ? settings with { NightBrightness = level, AutoBrightness = false }
-        : settings with { Brightness = level, AutoBrightness = false });
+    /// <summary>En automático, elegir un brillo es decir «con esta luz lo quiero así»: lo afina, no lo quita.</summary>
+    public void SetBrightness(double level)
+    {
+        if (IsAutomatic && !IsNightLevel)
+        {
+            _held = (level, _room.Brightness);
+        }
+
+        preferences.Change(settings => IsNightLevel ? settings with { NightBrightness = level }
+            : IsAutomatic ? settings with { BrightnessShift = Math.Clamp(level - _room.Brightness, -ClockSettings.LargestShift, ClockSettings.LargestShift) }
+            : settings with { Brightness = level });
+    }
 
     public void SetAutomatic(bool isAutomatic)
     {
+        _held = null;
         if (isAutomatic)
         {
-            preferences.Change(settings => settings with { AutoBrightness = true });
+            // Volver a encenderlo es también la manera de olvidar lo afinado.
+            preferences.Change(settings => settings with { AutoBrightness = true, BrightnessShift = 0 });
         }
         else if (IsAutomatic)
         {
             // Se queda como estaba, para que la pantalla no dé un salto.
+            preferences.Change(settings => settings with { AutoBrightness = false });
             SetBrightness(Brightness);
         }
     }

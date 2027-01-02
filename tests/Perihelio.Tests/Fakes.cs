@@ -1,5 +1,6 @@
 using Perihelio.Core.Alarms;
 using Perihelio.Core.Audio;
+using Perihelio.Core.Network;
 using Perihelio.Core.Radio;
 using Perihelio.Core.Settings;
 using Perihelio.Core.Weather;
@@ -96,6 +97,48 @@ internal sealed class MemorySettings : ISettingsStore
     public void Save(ClockSettings settings) => (Saved, Saves) = (settings, Saves + 1);
 }
 
+/// <summary>Un wifi que cambia de estado cuando la prueba lo dice.</summary>
+internal sealed class FakeWifi : IWifi
+{
+    public event EventHandler? Changed;
+
+    public WifiState State { get; private set; }
+
+    public string? Name { get; private set; }
+
+    public IReadOnlyList<WifiNetwork> Networks { get; private set; } = [];
+
+    public bool IsSearching { get; private set; }
+
+    public (string Name, string Password)? Asked { get; private set; }
+
+    public void Search()
+    {
+        IsSearching = true;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void Find(params WifiNetwork[] networks)
+    {
+        (Networks, IsSearching) = (networks, false);
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void Connect(WifiNetwork network, string password)
+    {
+        Asked = (network.Name, password);
+        Become(WifiState.Connecting, network.Name);
+    }
+
+    public void Forget() => Become(WifiState.Disconnected, null);
+
+    public void Become(WifiState state, string? name)
+    {
+        (State, Name) = (state, name);
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+}
+
 /// <summary>Una radio que no se conecta a nada: cambia de estado cuando la prueba lo dice.</summary>
 internal sealed class FakeRadio : IRadio
 {
@@ -144,9 +187,12 @@ internal sealed class SilentSpeaker : ISpeaker
     /// <summary>Cuántas veces falla al abrirse antes de ir bien.</summary>
     public int Failures { get; set; }
 
+    /// <summary>Como el del reloj: mientras lo tiene uno, los demás no pueden abrirlo.</summary>
+    public bool IsExclusive { get; set; }
+
     ISpeakerStream ISpeaker.Open()
     {
-        if (Failures-- > 0)
+        if (Failures-- > 0 || (IsExclusive && Open > 0))
         {
             throw new SoundException("No hay altavoz");
         }

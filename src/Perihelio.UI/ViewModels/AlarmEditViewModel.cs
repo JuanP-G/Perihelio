@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Perihelio.Core.Alarms;
+using Perihelio.Core.Audio;
 
 namespace Perihelio.UI.ViewModels;
 
@@ -8,13 +9,25 @@ public sealed partial class AlarmEditViewModel : ObservableObject, IPage
 {
     private readonly AlarmEngine _engine;
     private readonly Action _back;
+    private readonly Action<AlarmEditViewModel> _chooseSound;
     private readonly Guid _id;
     private TimeOnly _time;
 
-    public AlarmEditViewModel(AlarmEngine engine, Alarm? alarm, TimeOnly now, Action back)
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Sound))]
+    private string? _tone;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Sound))]
+    private string? _station;
+
+    public AlarmEditViewModel(
+        AlarmEngine engine, Alarm? alarm, TimeOnly now, Action<AlarmEditViewModel> chooseSound, Action back)
     {
         _engine = engine;
+        _chooseSound = chooseSound;
         _back = back;
+        (_tone, _station) = (alarm?.Tone, alarm?.Station);
         _id = alarm?.Id ?? Guid.NewGuid();
         _time = alarm?.Time ?? new TimeOnly(now.Hour, 0).AddHours(1);
         IsNew = alarm is null;
@@ -50,13 +63,18 @@ public sealed partial class AlarmEditViewModel : ObservableObject, IPage
         ? Texts.Days(Selected)
         : "Cada semana";
 
+    public string Sound => Station ?? AlarmTone.Find(Tone).Name;
+
     private WeekDays Selected =>
         Days.Where(day => day.IsOn).Aggregate(WeekDays.None, (all, day) => all | day.Day);
 
     [RelayCommand]
+    private void ChooseSound() => _chooseSound(this);
+
+    [RelayCommand]
     private void Save()
     {
-        _engine.Save(new Alarm(_id, _time, Selected, Enabled: true));
+        _engine.Save(new Alarm(_id, _time, Selected, Enabled: true) { Tone = Tone, Station = Station });
         _back();
     }
 

@@ -41,6 +41,7 @@ public sealed partial class ClockScreen : UserControl
         _clock = clock;
         ApplyPalette();
         InitializeComponent();
+        Startup.Paint(clock.Palette, clock.Version);
         if (Glide.IsEnabled)
         {
             Styles.Add(new Transitions());
@@ -84,7 +85,8 @@ public sealed partial class ClockScreen : UserControl
         }
         else if (Startup.IsVisible)
         {
-            Startup.Play(_clock.Palette, _clock.Version);
+            Startup.Paint(_clock.Palette, _clock.Version);
+            Startup.Play();
         }
     }
 
@@ -131,10 +133,12 @@ public sealed partial class ClockScreen : UserControl
         // De izquierda a derecha: las alarmas, la hora y todo lo demás, cada vez más adentro.
         static double Place(object page) => page switch
         {
-            AlarmListViewModel => -2,
-            AlarmEditViewModel => -1,
+            AlarmListViewModel => -3,
+            AlarmEditViewModel => -2,
+            AlarmSoundViewModel => -1,
             HomeViewModel => 0,
             RadioViewModel or SettingsViewModel => 1,
+            WifiPasswordViewModel => 3,
             _ => 2,
         };
     }

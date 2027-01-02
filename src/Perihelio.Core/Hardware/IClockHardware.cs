@@ -1,3 +1,5 @@
+using Perihelio.Core.Audio;
+
 namespace Perihelio.Core.Hardware;
 
 public enum HardwareButton
@@ -13,17 +15,14 @@ public enum HardwareButton
 /// </summary>
 public interface IClockHardware
 {
-    /// <summary>Luz de la habitación, en lux, o null si el sensor no responde.</summary>
-    double? Lux { get; }
+    /// <summary>Luz de la habitación en los números del sensor (<see cref="RoomLight"/>), o null si no responde.</summary>
+    double? Light { get; }
 
     /// <summary>
     /// Si la hora ya se ha comprobado por internet. El reloj no tiene batería: tras un corte de luz, la
     /// hora puede estar mal hasta que se conecte.
     /// </summary>
     bool IsTimeSynced { get; }
-
-    /// <summary>La red wifi a la que está conectado, o null.</summary>
-    string? WifiName { get; }
 
     event EventHandler? SensorsChanged;
 
@@ -32,5 +31,8 @@ public interface IClockHardware
     /// <summary>Brillo de la pantalla, de 0 a 1.</summary>
     void SetBrightness(double level);
 
-    void SetAlarmSound(bool playing, double volume);
+    /// <summary>Hace sonar un tono hasta que se pare. Si ya sonaba otro, lo cambia.</summary>
+    void StartAlarm(AlarmTone tone, double volume);
+
+    void StopAlarm();
 }

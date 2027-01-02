@@ -5,7 +5,7 @@ const string help = """
     Prepara las versiones que se bajan los relojes. No sube nada.
 
       clave                             Crea la clave con la que se firman. Solo la primera vez.
-      preparar <carpeta> [plataforma]   Empaqueta y firma lo que ha dejado «dotnet publish» (linux-arm64).
+      preparar <carpeta> [plataforma]   Empaqueta y firma lo que ha dejado «dotnet publish» (linux-musl-arm).
       comprobar [plataforma]            Baja lo publicado y lo comprueba, igual que un reloj.
     """;
 
@@ -36,7 +36,7 @@ try
             return 0;
 
         case ["preparar", var folder, .. var platform] when platform.Length <= 1:
-            var package = publisher.Prepare(folder, platform.FirstOrDefault() ?? "linux-arm64", AskPassword("Contraseña de la clave: "));
+            var package = publisher.Prepare(folder, platform.FirstOrDefault() ?? "linux-musl-arm", AskPassword("Contraseña de la clave: "));
             Console.WriteLine($"""
                 Preparado: {package}
                 Firmado:   {ReleaseFeed.FilePath}
@@ -45,7 +45,7 @@ try
             return 0;
 
         case ["comprobar", .. var platform] when platform.Length <= 1:
-            await Verify(platform.FirstOrDefault() ?? "linux-arm64");
+            await Verify(platform.FirstOrDefault() ?? "linux-musl-arm");
             return 0;
 
         default:

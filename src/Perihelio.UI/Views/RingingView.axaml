@@ -8,6 +8,7 @@
   <Grid RowDefinitions="*,Auto" Margin="36,24,36,36">
     <TextBlock Classes="digits" Text="{Binding Time}" FontSize="227" LetterSpacing="-7"
                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-40" />
+    <TextBlock Classes="text" Text="{Binding Source}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,12" />
     <!-- Posponer ocupa el doble: es lo que se busca a tientas. Parar queda aparte para no darle sin querer. -->
     <Grid Grid.Row="1" ColumnDefinitions="2*,*" ColumnSpacing="16" Height="148">
       <Button Classes="main" Command="{Binding SnoozeCommand}" Content="{Binding SnoozeText}" FontSize="36" CornerRadius="24"

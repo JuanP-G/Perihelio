@@ -12,6 +12,11 @@ public sealed class DeviceFiles(string root)
 
     public string Inputs => Path.Combine(root, "dev", "input");
 
+    /// <summary>Por donde wpa_supplicant atiende a la tarjeta de red, y por donde le contesta a Perihelio.</summary>
+    public string WifiControl => Path.Combine(root, "run", "wpa_supplicant", "red");
+
+    public string WifiAnswers => Path.Combine(root, "run", "perihelio-wifi");
+
     /// <summary>Alarmas, ciudad y ajustes. Fuera de la carpeta del programa, que se cambia al actualizar.</summary>
     public string Data => Path.Combine(root, "var", "lib", "perihelio");
 
@@ -33,6 +38,10 @@ public sealed class DeviceFiles(string root)
         }
     }
 
+    /// <summary>Una carpeta de /sys, o null si no tiene ese archivo.</summary>
+    public string? Folder(string path, string file) =>
+        Path.Combine(root, "sys", path) is var folder && File.Exists(Path.Combine(folder, file)) ? folder : null;
+
     public static string? ReadFile(string path)
     {
         try
@@ -42,6 +51,15 @@ public sealed class DeviceFiles(string root)
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
             return null;
+        }
+    }
+
+    /// <summary>Escribir en un archivo que no existe lo crearía, y en /sys eso no se puede.</summary>
+    public static void WriteIfExists(string path, string value)
+    {
+        if (File.Exists(path))
+        {
+            Write(path, value);
         }
     }
 

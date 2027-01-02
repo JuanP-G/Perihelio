@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Perihelio.UI.Controls"
+             xmlns:ui="using:Perihelio.UI"
+             xmlns:vm="using:Perihelio.UI.ViewModels"
+             x:Class="Perihelio.UI.Views.WifiView"
+             x:DataType="vm:WifiViewModel" Classes="page">
+  <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+      <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
+        <Path Data="{x:Static ui:Icons.Back}" />
+      </Button>
+      <TextBlock Grid.Column="1" Classes="title" Text="Wifi" Margin="20,0" />
+      <Button Grid.Column="2" Classes="quiet" Command="{Binding ForgetCommand}" Content="Olvidar" IsVisible="{Binding CanForget}"
+              Margin="0,0,12,0" />
+      <Button Grid.Column="3" Classes="quiet" Command="{Binding SearchCommand}" Content="{Binding SearchText}" IsEnabled="{Binding CanSearch}" />
+    </Grid>
+    <TextBlock Grid.Row="1" Classes="note" Text="{Binding Empty}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,60" />
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+      <ItemsControl ItemsSource="{Binding Rows}" Margin="36,0,36,12">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:WifiRow">
+            <Border Classes="card" Margin="0,0,0,12">
+              <Button Classes="row" Command="{Binding Choose}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <Path Data="{x:Static ui:Icons.Wifi}" Margin="0,0,20,0" />
+                  <TextBlock Grid.Column="1" Classes="text" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="note" Text="{Binding Note}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                </Grid>
+              </Button>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -77,7 +77,7 @@ public sealed class SoundTests
     {
         _speaker.Failures = 1;
         using var alarm = new AlarmSound(_speaker);
-        alarm.Start(1);
+        alarm.Start(AlarmTone.Default, 1);
         Until(() => _speaker.Loudest > 1000);
         Assert.True(_speaker.Loudest < short.MaxValue / 2);
         alarm.Stop();
@@ -85,12 +85,60 @@ public sealed class SoundTests
     }
 
     [Fact]
-    public void Alarm_melody_repeats_without_a_click()
+    public void Every_tone_is_loud_and_repeats_without_a_click() => Assert.All(AlarmTone.All, tone =>
     {
-        var melody = AlarmSound.CreateMelody();
-        Assert.InRange(Math.Abs((int)melody[^1]), 0, 50);
-        Assert.InRange(Math.Abs((int)melody[0]), 0, 50);
-        Assert.InRange(melody.Max(), 25000, short.MaxValue);
+        Assert.InRange(Math.Abs((int)tone.Samples[^1]), 0, 50);
+        Assert.InRange(Math.Abs((int)tone.Samples[0]), 0, 50);
+        Assert.InRange(tone.Samples.Max(sample => Math.Abs((int)sample)), 25000, short.MaxValue);
+
+        // En ningún momento se queda callado más de un segundo y medio.
+        var silence = 0;
+        foreach (var sample in tone.Samples)
+        {
+            silence = Math.Abs((int)sample) > 300 ? 0 : silence + 1;
+            Assert.True(silence < ISpeaker.SampleRate * 1.5);
+        }
+    });
+
+    [Fact]
+    public void Changing_the_tone_does_not_leave_two_sounding()
+    {
+        using var alarm = new AlarmSound(_speaker);
+        foreach (var tone in AlarmTone.All)
+        {
+            alarm.Start(tone, 1);
+        }
+
+        Until(() => _speaker.Loudest > 0 && _speaker.Open == 1);
+        alarm.Stop();
+        Until(() => _speaker.Open == 0);
+    }
+
+    /// <summary>Lo que pasó en el reloj de verdad: al cambiar deprisa de emisora decía que no había altavoz.</summary>
+    [Fact]
+    public void Changing_station_waits_for_the_speaker()
+    {
+        _speaker.IsExclusive = true;
+        var states = new List<RadioState>();
+        using var radio = Radio(new Decoder(() => new Tone(endless: true)));
+        radio.Changed += (_, _) => states.Add(radio.State);
+        foreach (var station in Station.All.Take(8))
+        {
+            radio.Play(station);
+            Thread.Sleep(15);
+        }
+
+        Until(() => radio.State == RadioState.Playing && _speaker.Open == 1);
+        Post(() => Assert.DoesNotContain(RadioState.Failed, states));
+        radio.Stop();
+        Until(() => _speaker.Open == 0);
+    }
+
+    [Fact]
+    public void Unknown_tone_is_the_usual_one()
+    {
+        Assert.Same(AlarmTone.Default, AlarmTone.Find("Uno que ya no existe"));
+        Assert.Equal(AlarmTone.All.Count, AlarmTone.All.Select(tone => tone.Name).Distinct().Count());
     }
 
     [Fact]
@@ -151,9 +199,10 @@ public sealed class SoundTests
             Assert.Equal(["Rock FM"], loaded.Favorites);
             Assert.Equal((0.5, "Radio 3"), (loaded.AlarmVolume, loaded.LastStation));
 
-            File.WriteAllText(file, """{"AlarmVolume":0,"Brightness":7,"Favorites":null}""");
+            File.WriteAllText(file, """{"AlarmVolume":0,"Brightness":7,"BrightnessShift":0.43,"Favorites":null}""");
             loaded = store.Load();
             Assert.Equal((ClockSettings.MinimumAlarmVolume, 1), (loaded.AlarmVolume, loaded.Brightness));
+            Assert.Equal(ClockSettings.LargestShift, loaded.BrightnessShift);
             Assert.Empty(loaded.Favorites);
 
             File.WriteAllText(file, "{mal");

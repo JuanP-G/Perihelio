@@ -33,6 +33,9 @@ public sealed class AlarmEngine
 
     public bool IsRinging { get; private set; }
 
+    /// <summary>La que suena o está pospuesta. Sigue siendo ella aunque mientras se cambie o se borre.</summary>
+    public Alarm? Current { get; private set; }
+
     public DateTimeOffset? SnoozedUntil { get; private set; }
 
     /// <summary>Lo próximo que va a sonar, contando una alarma pospuesta.</summary>
@@ -70,6 +73,7 @@ public sealed class AlarmEngine
             }
 
             ring = true;
+            Current = _alarms[i];
             if (_alarms[i].IsOneShot)
             {
                 _alarms[i] = _alarms[i] with { Enabled = false };
@@ -117,6 +121,7 @@ public sealed class AlarmEngine
     {
         IsRinging = false;
         SnoozedUntil = null;
+        Current = null;
         Changed?.Invoke(this, EventArgs.Empty);
     }
 

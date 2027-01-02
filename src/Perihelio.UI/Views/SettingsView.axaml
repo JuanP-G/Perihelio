@@ -58,13 +58,14 @@
           <TextBlock Classes="head" Text="Conexión" />
           <Border Classes="card">
             <StackPanel>
-              <Border Padding="24,0" MinHeight="84">
+              <Button Classes="row" Command="{Binding OpenWifiCommand}">
                 <Grid ColumnDefinitions="Auto,*,Auto,Auto">
                   <Path Data="{x:Static ui:Icons.Wifi}" Margin="0,0,20,0" />
                   <TextBlock Grid.Column="1" Classes="text" Text="Wifi" VerticalAlignment="Center" />
                   <TextBlock Grid.Column="2" Classes="note" Text="{Binding Wifi}" VerticalAlignment="Center" />
+                  <Path Grid.Column="3" Data="{x:Static ui:Icons.Next}" Margin="8,0,-8,0" />
                 </Grid>
-              </Border>
+              </Button>
               <Border Classes="divider" />
               <Button Classes="row" Command="{Binding OpenCitiesCommand}">
                 <Grid ColumnDefinitions="Auto,*,Auto,Auto">

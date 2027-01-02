@@ -9,6 +9,9 @@ public sealed record ClockSettings
     /// <summary>La alarma nunca baja de aquí: un despertador en silencio no sirve.</summary>
     public const double MinimumAlarmVolume = 0.2;
 
+    /// <summary>Con más, el automático se quedaría a tope o al mínimo con cualquier luz.</summary>
+    public const double LargestShift = 0.25;
+
     /// <summary>Entre qué se puede elegir <see cref="NightMaximum"/>.</summary>
     public const double LowestNightMaximum = 0.05;
     public const double HighestNightMaximum = 0.5;
@@ -23,6 +26,9 @@ public sealed record ClockSettings
     public double NightMaximum { get; init; } = 0.2;
 
     public bool AutoBrightness { get; init; } = true;
+
+    /// <summary>Cuánto más o menos brillo que el automático se quiere, hasta <see cref="LargestShift"/>.</summary>
+    public double BrightnessShift { get; init; }
 
     public bool RedAtNight { get; init; } = true;
 
@@ -41,6 +47,7 @@ public sealed record ClockSettings
     {
         Brightness = Math.Clamp(Brightness, 0, 1),
         NightBrightness = Math.Clamp(NightBrightness, 0, 1),
+        BrightnessShift = Math.Clamp(BrightnessShift, -LargestShift, LargestShift),
         NightMaximum = Math.Clamp(NightMaximum, LowestNightMaximum, HighestNightMaximum),
         Volume = Math.Clamp(Volume, 0, 1),
         AlarmVolume = Math.Clamp(AlarmVolume, MinimumAlarmVolume, 1),
