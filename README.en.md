@@ -51,13 +51,14 @@ After a minute without touching anything it goes back to the time.
 - The weather of a city chosen from a list of 52. Tapping the temperature shows the next 16 hours and 7 days. It comes from
   [open-meteo.com](https://open-meteo.com), free for personal use and without an account. It only receives the
   coordinates of the centre of that city.
-- A background that follows the weather, by day and by night: sun, clouds, fog, drizzle, rain, snow and storm. With the
-  room in the dark, red on black and still.
+- A background that follows the weather, by day and by night: sun, clouds, fog, drizzle, rain, snow and storm. At
+  night, red on black and still.
 - Brightness that follows the light in the room, or set by hand. With automatic on, moving the bar makes it a bit brighter
-  or dimmer and it keeps adjusting itself. By hand it
+  or dimmer and it keeps adjusting itself. A change of light counts once it lasts 8 seconds: a hand or a car's headlights do
+  not move it. By hand it
   remembers two levels, one for day and one for night. At night it never goes above 20 %, or whatever is chosen in
-  Settings, and a full bar means that maximum. The red colour comes on when the room is dark and, if the light sensor
-  does not answer, from 23:00 to 7:00.
+  Settings, and a full bar means that maximum. Night goes by the hours, from 23:00 to 7:00 unless they are
+  changed, whatever the light.
 - Radio: more than 900 Spanish stations by style and by region, with search, favourites and "Apagar más tarde" (turn
   off later) to fall asleep to it (from 15 minutes to 2 hours). The list is in `src/Perihelio.Core/Radio/emisoras.txt`, one
   per line. It comes from the public directory [radio-browser.info](https://www.radio-browser.info), and every station
@@ -87,8 +88,8 @@ After a minute without touching anything it goes back to the time.
 
 ## What else is missing
 
-- **Updates over wifi.** They are in the [system](docs/sistema.en.md) now and work on an imitated clock; they have yet to be used on
-  the real one.
+- **Always starting Perihelio**, also when the power comes back. It is in the [system](docs/sistema.en.md) now and works on an
+  imitated clock; it has yet to be used on the real one.
 - **A calendar** of the month and, later on, with Google Calendar's events.
 
 ## How it is organised

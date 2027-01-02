@@ -27,15 +27,39 @@
                 <ToggleButton Grid.Column="2" Theme="{StaticResource Switch}" IsChecked="{Binding AutoBrightness}" IsEnabled="{Binding HasSensor}" VerticalAlignment="Center"
                               AutomationProperties.Name="Brillo automático" />
               </Grid>
-              <Border Classes="divider" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="head" Text="Noche" />
+          <Border Classes="card">
+            <StackPanel>
               <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="84">
                 <Path Data="{x:Static ui:Icons.Moon}" Margin="24,0,20,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                   <TextBlock Classes="text" Text="Rojo de noche" />
-                  <TextBlock Classes="note" Text="{Binding RedAtNightHint}" />
+                  <TextBlock Classes="note" Text="Sin él, de noche solo baja el brillo" />
                 </StackPanel>
                 <ToggleButton Grid.Column="2" Theme="{StaticResource Switch}" IsChecked="{Binding RedAtNight}" VerticalAlignment="Center"
                               AutomationProperties.Name="Rojo de noche" />
+              </Grid>
+              <Border Classes="divider" />
+              <Grid ColumnDefinitions="*,Auto,Auto,Auto" MinHeight="100" Margin="24,0,16,0">
+                <TextBlock Classes="text" Text="Empieza" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="round" Background="{DynamicResource Line}" Content="−" FontSize="34" Command="{Binding MoveNightFromCommand}"
+                        CommandParameter="-30" AutomationProperties.Name="Empieza antes" />
+                <TextBlock Grid.Column="2" Classes="text" Text="{Binding NightFrom}" FontSize="32" Width="124" TextAlignment="Center" VerticalAlignment="Center" />
+                <Button Grid.Column="3" Classes="round" Background="{DynamicResource Line}" Content="+" FontSize="34" Command="{Binding MoveNightFromCommand}"
+                        CommandParameter="30" AutomationProperties.Name="Empieza después" />
+              </Grid>
+              <Border Classes="divider" />
+              <Grid ColumnDefinitions="*,Auto,Auto,Auto" MinHeight="100" Margin="24,0,16,0">
+                <TextBlock Classes="text" Text="Termina" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="round" Background="{DynamicResource Line}" Content="−" FontSize="34" Command="{Binding MoveNightUntilCommand}"
+                        CommandParameter="-30" AutomationProperties.Name="Termina antes" />
+                <TextBlock Grid.Column="2" Classes="text" Text="{Binding NightUntil}" FontSize="32" Width="124" TextAlignment="Center" VerticalAlignment="Center" />
+                <Button Grid.Column="3" Classes="round" Background="{DynamicResource Line}" Content="+" FontSize="34" Command="{Binding MoveNightUntilCommand}"
+                        CommandParameter="30" AutomationProperties.Name="Termina después" />
               </Grid>
             </StackPanel>
           </Border>

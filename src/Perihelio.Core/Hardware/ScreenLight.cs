@@ -2,13 +2,9 @@ using Perihelio.Core.Settings;
 
 namespace Perihelio.Core.Hardware;
 
-/// <summary>Decide el brillo y cuándo se pone la pantalla en rojo, con el sensor o sin él.</summary>
+/// <summary>Decide el brillo, con el sensor o sin él, y cuándo se pone la pantalla en rojo, que va por horas.</summary>
 public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Preferences preferences)
 {
-    /// <summary>Sin sensor, la noche va por horario.</summary>
-    public static readonly TimeOnly NightStarts = new(23, 0);
-    public static readonly TimeOnly NightEnds = new(7, 0);
-
     /// <summary>Con la barra al mínimo la pantalla se tiene que seguir viendo para poder subirla.</summary>
     private const double Dimmest = 0.02;
 
@@ -50,7 +46,7 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
             _held = null;
         }
 
-        var byItself = (HasSensor ? _room.IsDark : IsNightTime(), preferences.Current.RedAtNight);
+        var byItself = (IsNightTime(), preferences.Current.RedAtNight);
         if (byItself != _byItself)
         {
             // Lo elegido a mano dura hasta que la noche o el día llegan por sí solos.
@@ -96,5 +92,6 @@ public sealed class ScreenLight(TimeProvider time, IClockHardware hardware, Pref
         }
     }
 
-    private bool IsNightTime() => TimeOnly.FromDateTime(time.GetLocalNow().DateTime).IsBetween(NightStarts, NightEnds);
+    private bool IsNightTime() => TimeOnly.FromDateTime(time.GetLocalNow().DateTime)
+        .IsBetween(preferences.Current.NightFrom, preferences.Current.NightUntil);
 }

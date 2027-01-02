@@ -24,6 +24,8 @@ public sealed class FfmpegDecoder : IStreamDecoder
             // Solo red: una lista de emisión no puede pedirle que abra archivos del aparato.
             "-protocol_whitelist", "http,https,tls,tcp,crypto",
             "-rw_timeout", "15000000",
+            // Empieza dos trozos antes del final, y no tres: diez segundos menos de retraso, y aún queda uno de margen.
+            .. stream.IsInPieces() ? ["-live_start_index", "-2"] : Array.Empty<string>(),
             "-i", stream.AbsoluteUri,
             "-vn", "-f", "s16le", "-ac", "1", "-ar", ISpeaker.SampleRate.ToString(), "-",
         ];

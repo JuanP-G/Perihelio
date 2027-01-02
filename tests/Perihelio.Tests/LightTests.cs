@@ -9,40 +9,36 @@ public sealed class LightTests
     private readonly RoomLight _room = new();
     private TimeSpan _now;
 
-    /// <summary>Lo que pasó en el reloj de verdad: se tapó un momento y la habitación, que daba 6, ya no lo sacó del rojo.</summary>
+    /// <summary>Una mano, los faros de un coche: si no dura, como si nada.</summary>
     [Fact]
-    public void A_dim_room_is_not_night()
+    public void A_change_that_does_not_last_is_ignored()
     {
-        For(1, 6);
-        Assert.False(_room.IsDark);
-        For(20, 1);
-        Assert.True(_room.IsDark);
-        For(1, 5);
-        Assert.False(_room.IsDark);
-    }
-
-    [Fact]
-    public void A_hand_over_the_sensor_is_not_night()
-    {
-        For(5, 12);
-        For(4, 1);
-        Assert.False(_room.IsDark);
-        For(1, 12);
-        For(4, 1);
-        Assert.False(_room.IsDark);
-        For(2, 1);
-        Assert.True(_room.IsDark);
-    }
-
-    [Fact]
-    public void The_same_light_does_not_flicker()
-    {
-        For(5, 6);
+        For(20, 6);
         var still = _room.Brightness;
-        foreach (var light in new[] { 5, 6, 7, 6, 5, 7, 6, 6 })
+        foreach (var moment in new[] { 1, 26, 1 })
         {
-            For(1, light);
-            Assert.InRange(_room.Brightness, still - 0.05, still + 0.05);
+            For(6, moment);
+            Assert.Equal(still, _room.Brightness);
+            For(1, 6);
+            Assert.Equal(still, _room.Brightness);
+        }
+    }
+
+    /// <summary>Lo que pasó en el reloj de verdad: con poca luz el sensor baila entre dos números y la pantalla no paraba de cambiar.</summary>
+    [Theory]
+    [InlineData(2, 3)]
+    [InlineData(3, 4)]
+    [InlineData(4, 6)]
+    public void The_same_light_does_not_flicker(int low, int high)
+    {
+        For(20, low);
+        For(20, high);
+        var still = _room.Brightness;
+        for (var i = 0; i < 100; i++)
+        {
+            For(1 + (i % 5), low);
+            For(1 + (i % 3), high);
+            Assert.Equal(still, _room.Brightness, 0.001);
         }
     }
 
@@ -52,6 +48,8 @@ public sealed class LightTests
         For(1, 6);
         var dim = _room.Brightness;
         Assert.InRange(dim, 0.4, 0.55);
+        For(8, 26);
+        Assert.Equal(dim, _room.Brightness);
         For(1, 26);
         Assert.InRange(_room.Brightness, dim + 0.05, 0.85);
         For(30, 26);
@@ -96,6 +94,39 @@ public sealed class LightTests
                 time.Now += TimeSpan.FromSeconds(1);
                 light.Tick();
             }
+        }
+    }
+
+    /// <summary>La noche es de tal hora a tal hora, haya la luz que haya.</summary>
+    [Fact]
+    public void Night_goes_by_the_hours_chosen()
+    {
+        var time = ManualTime.At(2027, 1, 2, 21, 0);
+        var hardware = new Clock { Light = 1 };
+        var preferences = new Preferences(time, new MemorySettings());
+        preferences.Change(settings => settings with { NightFrom = new(0, 30), NightUntil = new(6, 0) });
+        var light = new ScreenLight(time, hardware, preferences);
+        Assert.False(IsNightAt(23, 59));
+        Assert.True(IsNightAt(0, 30));
+        hardware.Light = 26;
+        Assert.True(IsNightAt(5, 59));
+        Assert.Equal(0.15, light.Brightness);
+        hardware.Light = 1;
+        Assert.False(IsNightAt(6, 0));
+
+        // La misma hora en los dos sitios es no tener noche.
+        preferences.Change(settings => settings with { NightUntil = settings.NightFrom });
+        Assert.False(IsNightAt(0, 30));
+
+        bool IsNightAt(int hour, int minute)
+        {
+            do
+            {
+                time.Now += TimeSpan.FromMinutes(1);
+            }
+            while (time.GetLocalNow() is var now && (now.Hour, now.Minute) != (hour, minute));
+            light.Tick();
+            return light.IsNight;
         }
     }
 

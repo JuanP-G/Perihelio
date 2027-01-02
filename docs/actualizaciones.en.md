@@ -6,7 +6,7 @@ The clock reads one file from this repository's `main` branch. If it announces a
 signature is good, the clock downloads it, installs it and restarts. If the new version does not work, it goes back to
 the previous one.
 
-> This is tested on a PC, with the complete system on an imitated clock. Not on the real one yet.
+> This is tested on a PC, with the complete system on an imitated clock. On the real one, 0.5.0 was installed this way.
 
 ## What the clock does
 

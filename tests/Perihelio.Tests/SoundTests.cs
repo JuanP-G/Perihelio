@@ -95,6 +95,45 @@ public sealed class SoundTests
         Assert.NotNull(await next.WaitAsync(Soon));
     }
 
+    /// <summary>La SER manda 30 segundos de golpe al conectar: oírlos era ir 30 segundos por detrás del partido.</summary>
+    [Fact]
+    public async Task Old_sound_is_skipped_to_be_near_the_live()
+    {
+        var second = ISpeaker.SampleRate / SoundAhead.BlockLength;
+        using var source = new Pieces();
+        using var sound = new SoundAhead(source, skipsOld: true);
+        source.Give(30 * second);
+        Until(() => source.Taken == 30 * second);
+
+        // Después sigue a su ritmo, y con eso se sabe que lo de golpe ya ha pasado.
+        var played = 0;
+        var playing = Task.Run(() =>
+        {
+            while (sound.Next() is not null)
+            {
+                Interlocked.Increment(ref played);
+            }
+        });
+        for (var i = 0; i < 10; i++)
+        {
+            await Task.Delay(100);
+            source.Give(2);
+        }
+
+        // Cinco segundos, más lo que ha llegado mientras.
+        Until(() => Volatile.Read(ref played) >= 5 * second);
+        await Task.Delay(100);
+        Assert.InRange(Volatile.Read(ref played), 5 * second, (5 * second) + 25);
+        sound.Dispose();
+        await playing.WaitAsync(Soon);
+    }
+
+    [Theory]
+    [InlineData("https://ejemplo.es/vivo/lista.m3u8?a=b", true)]
+    [InlineData("https://ejemplo.es/vivo.mp3", false)]
+    public void Stations_in_pieces_are_known(string address, bool isInPieces) =>
+        Assert.Equal(isInPieces, new Uri(address).IsInPieces());
+
     [Fact]
     public void Missing_program_is_told_and_not_retried()
     {

@@ -5,7 +5,7 @@
 El reloj mira un archivo de la rama `main` de este repositorio. Si anuncia una versión más nueva que la suya y la firma
 es buena, la baja, la instala y se reinicia. Si la nueva no funciona, vuelve a la anterior.
 
-> Está probado en el PC, con el sistema completo en un reloj imitado. En el reloj de verdad, todavía no.
+> Está probado en el PC, con el sistema completo en un reloj imitado. En el reloj de verdad se instaló así la 0.5.0.
 
 ## Qué hace el reloj
 

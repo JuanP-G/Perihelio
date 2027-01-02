@@ -48,12 +48,12 @@ Al minuto sin tocar nada vuelve a la hora.
   [open-meteo.com](https://open-meteo.com), gratis para uso personal y sin cuenta. Solo recibe las coordenadas
   del centro de esa ciudad.
 - Fondo según el tiempo, de día y de noche: sol, nubes, niebla, llovizna, lluvia, nieve y tormenta.
-  Con la habitación a oscuras, rojo sobre negro y quieto.
+  De noche, rojo sobre negro y quieto.
 - Brillo según la luz de la habitación, o a mano. Con el automático puesto, mover la barra lo deja un poco más alto o más bajo
-  y sigue ajustándose solo.
+  y sigue ajustándose solo. Un cambio de luz cuenta si dura 8 segundos: una mano o unos faros no lo mueven.
   A mano se recuerdan dos niveles, el de día y el de noche. De noche nunca pasa del 20 %, o de lo que se elija
-  en Ajustes, y la barra llena es ese máximo. El color rojo entra cuando
-  la habitación está a oscuras y, si el sensor de luz no responde, de 23:00 a 7:00.
+  en Ajustes, y la barra llena es ese máximo. La noche va
+  por horas, de 23:00 a 7:00 si no se cambian, haya la luz que haya.
 - Radio: más de 900 emisoras españolas por estilos y por comunidad autónoma, con buscador, favoritas y
   «Apagar más tarde» para dormirse con ella puesta (de 15 minutos a 2 horas). La lista está en
   `src/Perihelio.Core/Radio/emisoras.txt`, una por línea. Sale del directorio público
@@ -83,8 +83,8 @@ Al minuto sin tocar nada vuelve a la hora.
 
 ## Qué falta en lo demás
 
-- **Las actualizaciones por wifi.** Ya van en el [sistema](docs/sistema.md) y funcionan en un reloj imitado; falta estrenarlas en el
-  de verdad.
+- **Arrancar siempre Perihelio**, también al volver la luz. Ya está en el [sistema](docs/sistema.md) y funciona en un reloj imitado;
+  falta estrenarlo en el de verdad.
 - **Un calendario** del mes y, más adelante, con las citas de Google Calendar.
 
 ## Cómo está organizado

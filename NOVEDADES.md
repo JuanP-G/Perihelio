@@ -8,6 +8,9 @@ Lo que se lee en el reloj antes de instalar cada versión. La primera es la más
 - Botón para reiniciar en cuanto se instala una versión
 - Si espera por la radio o por una alarma, te lo dice
 - Busca versiones nuevas cada 6 horas y avisa en el panel
+- La radio va más cerca del directo: la SER, de 30 segundos a 5
+- El brillo ya no baila con poca luz: espera a que el cambio dure
+- La noche va por horas, y las eliges tú en Ajustes
 
 ## 0.5.0
 

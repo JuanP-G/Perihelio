@@ -1,3 +1,4 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Perihelio.Core.Hardware;
@@ -42,9 +43,9 @@ public sealed partial class SettingsViewModel(
         set => Change(settings => settings with { RedAtNight = value });
     }
 
-    public string RedAtNightHint => HasSensor
-        ? "Cuando la habitación está a oscuras"
-        : $"De {Texts.Time(ScreenLight.NightStarts)} a {Texts.Time(ScreenLight.NightEnds)}";
+    public string NightFrom => Texts.Time(preferences.Current.NightFrom);
+
+    public string NightUntil => Texts.Time(preferences.Current.NightUntil);
 
     public double NightMaximum
     {
@@ -86,6 +87,12 @@ public sealed partial class SettingsViewModel(
     }
 
     [RelayCommand]
+    private void MoveNightFrom(string minutes) => ChangeNight(settings => settings with { NightFrom = Move(settings.NightFrom, minutes) });
+
+    [RelayCommand]
+    private void MoveNightUntil(string minutes) => ChangeNight(settings => settings with { NightUntil = Move(settings.NightUntil, minutes) });
+
+    [RelayCommand]
     private void OpenWifi() => actions.ShowWifi();
 
     [RelayCommand]
@@ -99,6 +106,15 @@ public sealed partial class SettingsViewModel(
 
     [RelayCommand]
     private void Back() => actions.Back();
+
+    private static TimeOnly Move(TimeOnly time, string minutes) => time.AddMinutes(int.Parse(minutes, CultureInfo.InvariantCulture));
+
+    private void ChangeNight(Func<ClockSettings, ClockSettings> change)
+    {
+        Change(change);
+        OnPropertyChanged(nameof(NightFrom));
+        OnPropertyChanged(nameof(NightUntil));
+    }
 
     private void Change(Func<ClockSettings, ClockSettings> change)
     {

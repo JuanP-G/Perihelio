@@ -121,7 +121,7 @@ public sealed class RadioPlayer(
     /// <returns>Si ha llegado a sonar.</returns>
     private bool Listen(Station station, CancellationToken stop)
     {
-        using var sound = new SoundAhead(decoder.Open(station.Stream));
+        using var sound = new SoundAhead(decoder.Open(station.Stream), skipsOld: !station.Stream.IsInPieces());
         using var closing = stop.Register(sound.Dispose);
         using var output = OpenSpeaker(stop);
         var played = false;

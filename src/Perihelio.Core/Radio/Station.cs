@@ -11,6 +11,12 @@ public enum StationKind
     Area,
 }
 
+public static class StreamAddress
+{
+    /// <summary>Si es una lista de trozos de varios segundos, y no una emisión seguida.</summary>
+    public static bool IsInPieces(this Uri stream) => stream.AbsolutePath.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase);
+}
+
 public sealed class Station(string name, string about, StationKind kind, string section, string address)
 {
     private const string Local = "Local";

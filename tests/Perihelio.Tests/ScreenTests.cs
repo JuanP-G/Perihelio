@@ -330,7 +330,8 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         window.Show();
         var before = Shown();
         Press("ToNight");
-        await Wait(() => updater.State == UpdateState.Available);
+        // «Disponible» puede durar un instante: si justo toca el segundo siguiente, ya la está bajando.
+        await Wait(() => updater.State is UpdateState.Available or UpdateState.Downloading or UpdateState.Installing or UpdateState.Installed);
         Press("ShowUpdates");
         await Save(window, "simulador-actualizacion");
         Press("AddMinutes"); // Igual que esperar al segundo siguiente.
@@ -1053,10 +1054,25 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         screen.Tap(knob.X, knob.Y);
         Assert.False(screen.Preferences.Current.AutoBrightness);
 
-        // Se baja empezando encima de una barra, que no se tiene que mover.
+        // La noche, por horas. Se baja empezando encima de un botón, que no se tiene que pulsar.
+        var later = screen.Center(screen.Find<Button>("Empieza después"));
+        screen.Drag(later.X, later.Y, later.X, later.Y - 230);
+        Assert.Equal(new TimeOnly(23, 0), screen.Preferences.Current.NightFrom);
+        await screen.Capture("ajustes-noche");
+        foreach (var name in new[] { "Empieza después", "Empieza después", "Termina antes" })
+        {
+            var button = screen.Center(screen.Find<Button>(name));
+            screen.Tap(button.X, button.Y);
+        }
+
+        Assert.Equal((new TimeOnly(0, 0), new TimeOnly(6, 30)), (screen.Preferences.Current.NightFrom, screen.Preferences.Current.NightUntil));
+        Assert.Contains("00:00", screen.Texts());
+
+        // Y encima de una barra, que no se tiene que mover.
         var bar = screen.Center(screen.Find<LevelSlider>("Brillo máximo de noche"));
+        var offset = screen.Find<ScrollViewer>().Offset.Y;
         screen.Drag(bar.X, bar.Y, bar.X + 10, bar.Y - 200);
-        Assert.True(screen.Find<ScrollViewer>().Offset.Y > 150);
+        Assert.True(screen.Find<ScrollViewer>().Offset.Y > offset + 150);
         Assert.Equal(0.2, screen.Preferences.Current.NightMaximum);
         bar = screen.Center(screen.Find<LevelSlider>("Brillo máximo de noche"));
         screen.Tap(bar.X, bar.Y);
