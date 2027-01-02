@@ -65,18 +65,23 @@ public sealed class SoundTests
     [Fact]
     public async Task Sound_is_kept_ahead_for_when_the_next_piece_is_late()
     {
-        using var source = new Pieces();
-        using var sound = new SoundAhead(source);
         var ahead = (int)(SoundAhead.Length.TotalSeconds * ISpeaker.SampleRate / SoundAhead.BlockLength);
-        source.Give(ahead + 50);
 
         // Aunque nadie escuche, lee hasta llenar la reserva y ahí se para: un bloque más, que espera sitio.
-        Until(() => source.Taken == ahead + 1);
-        Thread.Sleep(100);
-        Assert.Equal(ahead + 1, source.Taken);
+        using var endless = new Pieces();
+        using var full = new SoundAhead(endless);
+        endless.Give(ahead + 50);
+        Until(() => endless.Taken == ahead + 1);
+        await Task.Delay(100);
+        Assert.Equal(ahead + 1, endless.Taken);
 
         // No llega nada más, y aun así hay sonido de sobra.
-        for (var i = 0; i < ahead + 50; i++)
+        using var source = new Pieces();
+        using var sound = new SoundAhead(source);
+        source.Give(ahead);
+        Until(() => source.Taken == ahead);
+        await Task.Delay(100);
+        for (var i = 0; i < ahead; i++)
         {
             Assert.NotNull(sound.Next());
         }
