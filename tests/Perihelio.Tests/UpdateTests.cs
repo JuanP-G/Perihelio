@@ -20,7 +20,7 @@ public sealed class UpdateTests : IDisposable
 {
     private const string Password = "una contraseña larga";
     private const string Old = "0.2.0";
-    private const string New = "0.3.0";
+    private static readonly string New = AppVersion.Current;
 
     /// <summary>Sigue en marcha hasta que la prueba borra su carpeta.</summary>
     private const string Runs = "while [ -d \"$PERIHELIO_PRUEBA/perihelio\" ]; do sleep 1; done";
@@ -71,6 +71,30 @@ public sealed class UpdateTests : IDisposable
         var again = Updater();
         await Finish(again, again.Check);
         Assert.Equal(UpdateState.Discarded, again.State);
+    }
+
+    /// <summary>Un paquete que se ha estropeado después de instalarlo cuenta como uno que no funciona.</summary>
+    [Fact]
+    public async Task Package_that_cannot_be_opened_is_left_for_the_previous_one()
+    {
+        Publish(Runs);
+        var updater = Installed();
+        await Finish(updater, updater.Check);
+        await Finish(updater, updater.Install);
+        File.WriteAllText(Path.Combine(Clock, "versiones", New + ".zip"), "roto");
+
+        using var clock = StartClock(wait: 1);
+        await Until(() => Starts().Length > 0);
+        Assert.Equal([Old], Starts());
+        Assert.Equal($"actual={Old}\nprueba=\nintentos=0\ndescartada={New}\n", State());
+    }
+
+    [Fact]
+    public void Another_server_can_have_the_versions()
+    {
+        var release = new Release(New, "linux-arm", [], 1, "");
+        Assert.Equal("http://10.0.2.2:80/version.txt", ReleaseFeed.FileAddress("http://10.0.2.2:80").OriginalString);
+        Assert.Equal($"http://10.0.2.2:80/{release.PackageName}", ReleaseFeed.PackageAddress("http://10.0.2.2:80", release).OriginalString);
     }
 
     /// <summary>Sin sitio en el disco: ni se queda sin arrancar ni prueba la nueva sin fin.</summary>
@@ -149,8 +173,8 @@ public sealed class UpdateTests : IDisposable
 
         // Restos de un apagón a media instalación: la siguiente los quita.
         var updater = Installed();
-        Directory.CreateDirectory(Path.Combine(Clock, "versiones", New + ".nueva", "resto"));
-        Directory.CreateDirectory(Path.Combine(Clock, "versiones", New));
+        File.WriteAllText(Path.Combine(Clock, "versiones", New + ".zip.nueva"), "resto");
+        File.WriteAllText(Path.Combine(Clock, "versiones", New + ".zip"), "resto");
         _github.Package = good;
         await Finish(updater, updater.Check);
         await Finish(updater, updater.Install);
@@ -166,7 +190,6 @@ public sealed class UpdateTests : IDisposable
             Assert.Equal((UpdateState.InstallFailed, problem), (updater.State, updater.Problem));
             Assert.Equal([Old], Versions());
             Assert.StartsWith($"actual={Old}\nprueba=\n", State(), StringComparison.Ordinal);
-            Assert.False(File.Exists(Path.Combine(Clock, "descarga.zip")));
         }
     }
 
@@ -192,8 +215,9 @@ public sealed class UpdateTests : IDisposable
     public void Folders_are_only_found_when_the_clock_has_been_installed()
     {
         Installed();
-        Assert.NotNull(VersionFolders.Find(Path.Combine(Clock, "versiones", Old) + Path.DirectorySeparatorChar));
+        Assert.NotNull(VersionFolders.Find(Clock));
         Assert.Null(VersionFolders.Find(AppContext.BaseDirectory));
+        Assert.Null(VersionFolders.Find(null));
     }
 
     [Fact]
@@ -357,12 +381,9 @@ public sealed class UpdateTests : IDisposable
         }
 
         new VersionFolders(Clock).Start(version);
-        var folder = Path.Combine(Clock, "versiones", version);
+        var folder = Directory.CreateDirectory(Path.Combine(_root, "primera")).FullName;
         WriteProgram(folder, version, Runs);
-        if (!OperatingSystem.IsWindows())
-        {
-            File.SetUnixFileMode(Path.Combine(folder, VersionFolders.Program), (UnixFileMode)0b111_101_101);
-        }
+        ZipFile.CreateFromDirectory(folder, Path.Combine(Clock, "versiones", version + ".zip"));
 
         return Updater(version, platform);
     }
@@ -374,7 +395,7 @@ public sealed class UpdateTests : IDisposable
     private string State() => File.ReadAllText(Path.Combine(Clock, "estado"));
 
     private string[] Versions() =>
-        [.. Directory.GetDirectories(Path.Combine(Clock, "versiones")).Select(folder => Path.GetFileName(folder)!).Order()];
+        [.. Directory.GetFiles(Path.Combine(Clock, "versiones")).Select(file => Path.GetFileNameWithoutExtension(file)).Order()];
 
     private string[] Starts()
     {
@@ -406,7 +427,7 @@ public sealed class UpdateTests : IDisposable
 
     private Shell StartClock(int wait) => new(_root, Clock, wait);
 
-    /// <summary>arranque.sh de verdad. En Windows, con el sh que trae Git.</summary>
+    /// <summary>arranque.sh de verdad, lanzado otra vez cada vez que termina. En Windows, con el sh que trae Git.</summary>
     private sealed class Shell : IDisposable
     {
         private readonly Process _process;
@@ -416,7 +437,12 @@ public sealed class UpdateTests : IDisposable
             var git = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Git", "bin", "sh.exe");
             var start = new ProcessStartInfo(OperatingSystem.IsWindows() ? git : "/bin/sh")
             {
-                ArgumentList = { Path.Combine(AppContext.BaseDirectory, "arranque.sh"), clock.Replace('\\', '/') },
+                ArgumentList =
+                {
+                    "-c", "while [ -d \"$1\" ]; do sh \"$0\" \"$1\" \"$2\"; sleep 0.2; done",
+                    Path.Combine(AppContext.BaseDirectory, "arranque.sh").Replace('\\', '/'), clock.Replace('\\', '/'),
+                    Path.Combine(folder, "memoria").Replace('\\', '/'),
+                },
                 CreateNoWindow = true,
             };
             start.Environment["PERIHELIO_ESPERA"] = $"{wait}";

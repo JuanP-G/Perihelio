@@ -26,6 +26,26 @@ public sealed class WeatherTests
         Assert.Equal(new WeatherReport(8, Sky.Rain, true, _time.Now), report);
     }
 
+    [Fact]
+    public void Forecast_is_understood_and_a_gap_only_loses_that_hour()
+    {
+        // Respuesta de open-meteo.com del 2 de enero de 2027, recortada y con un hueco puesto a mano.
+        const string json = """
+            {"utc_offset_seconds":3600,
+             "current":{"temperature_2m":11.7,"weather_code":3,"is_day":1},
+             "hourly":{"time":["2027-01-02T16:00","2027-01-02T17:00","2027-01-02T18:00"],"temperature_2m":[11.7,null,11.1],
+              "weather_code":[2,3,61],"is_day":[1,1,0],"precipitation_probability":[0,38,70]},
+             "daily":{"time":["2027-01-02"],"temperature_2m_min":[5.9],"temperature_2m_max":[11.9],"weather_code":[61],
+              "precipitation_probability_max":[null]}}
+            """;
+        var forecast = OpenMeteo.Parse(Encoding.UTF8.GetBytes(json), _time.Now).Forecast!;
+        var hour = TimeSpan.FromHours(1);
+        Assert.Equal(
+            [new(new(2027, 1, 2, 16, 0, 0, hour), 11.7, Sky.PartlyCloudy, true, 0), new(new(2027, 1, 2, 18, 0, 0, hour), 11.1, Sky.Rain, false, 70)],
+            forecast.Hours);
+        Assert.Equal([new DayForecast(new(2027, 1, 2), 5.9, 11.9, Sky.Rain, 0)], forecast.Days);
+    }
+
     [Theory]
     [InlineData("{}")]
     [InlineData("{\"current\":{\"temperature_2m\":8.0}}")]

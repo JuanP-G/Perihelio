@@ -6,6 +6,8 @@ namespace Perihelio.UI.ViewModels;
 /// <summary>La radio con lo que se recuerda de ella: la última emisora, las favoritas y el temporizador.</summary>
 public sealed class RadioControl(IRadio player, SleepTimer sleep, Preferences preferences)
 {
+    private Station? _paused;
+
     public IRadio Player => player;
 
     public SleepTimer Sleep => sleep;
@@ -20,8 +22,39 @@ public sealed class RadioControl(IRadio player, SleepTimer sleep, Preferences pr
 
     public bool IsFavorite(Station station) => preferences.Current.Favorites.Contains(station.Name);
 
+    public void Tick()
+    {
+        // Callada un momento no es apagada: el temporizador para dormirse sigue contando.
+        if (_paused is null)
+        {
+            sleep.Tick();
+        }
+    }
+
+    /// <summary>La calla un momento: el altavoz solo puede usarlo uno.</summary>
+    public void Pause()
+    {
+        if (IsOn)
+        {
+            _paused = player.Station;
+            player.Stop();
+        }
+    }
+
+    /// <summary>Después de <see cref="Pause"/>, la vuelve a poner o la deja apagada.</summary>
+    public void Resume(bool plays)
+    {
+        var station = _paused;
+        _paused = null;
+        if (plays && station is not null)
+        {
+            player.Play(station);
+        }
+    }
+
     public void Play(Station station)
     {
+        _paused = null;
         preferences.Change(settings => settings with { LastStation = station.Name });
         player.Play(station);
     }

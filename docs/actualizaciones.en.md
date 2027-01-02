@@ -6,7 +6,7 @@ The clock reads one file from this repository's `main` branch. If it announces a
 signature is good, the clock downloads it, installs it and restarts. If the new version does not work, it goes back to
 the previous one.
 
-> This is built and tested on a PC, not on the clock yet.
+> This is tested on a PC, with the complete system on an imitated clock. Not on the real one yet.
 
 ## What the clock does
 
@@ -15,22 +15,25 @@ the previous one.
 2. **It verifies the signature** with the keys in `src/Perihelio.Core/Updates/claves.txt`. Without a good signature it goes
    no further. It also refuses a version that is the same or older, or that is for another device.
 3. **It downloads the package** from that version's release and checks its hash.
-4. **It installs it in a separate folder.** The working version is not touched, so a power cut cannot break it.
+4. **It stores it separately.** The working version is not touched, so a power cut cannot break it. It is unpacked into memory
+   when the clock starts.
 5. **It restarts**, but never with the radio on, while an alarm is ringing or within 15 minutes of one: it waits. At
    night it does not even begin if the next alarm is less than an hour away.
 6. **It tries it out.** If the new version runs for a minute, it stays. If it closes or hangs three times, the start
    script goes back to the previous one and never installs that version again: it waits for the next.
 
-Alarms and settings are stored outside those folders. GitHub sees the clock's internet address, as it does when anyone
+Alarms and settings are stored separately. GitHub sees the clock's internet address, as it does when anyone
 opens a page; the clock sends nothing else.
 
 This is how it looks on the clock:
 
 ```text
-/opt/perihelio/arranque.sh             start script, not updated over wifi
-/opt/perihelio/estado                  which version is in use and which one is on trial
-/opt/perihelio/versiones/0.3.0/Perihelio   the program
+/datos/programa/estado                 which version is in use and which one is on trial
+/datos/programa/versiones/0.3.0.zip    each version's package
 ```
+
+Only Perihelio changes over wifi. The [system](sistema.en.md) below it (the kernel, the wifi, `ffmpeg` and the start script) is
+flashed by cable, which also puts on the version of Perihelio it carries.
 
 ## Creating the key
 
@@ -56,11 +59,11 @@ has it, sign with the new key and remove the old one.
 
 1. Raise `Version` in `Directory.Build.props` and say what is new in `NOVEDADES.md`. That text is shown on the clock:
    up to 8 sentences of 70 characters at most.
-2. With the key already created, run the tests and [build the clock's program](programa.en.md#building-it).
-3. Package and sign it. `<folder>` is the one the previous step produced:
+2. With the key already created, run the tests and [build the system](sistema.en.md#the-steps), which also builds the program.
+3. Package and sign it:
 
    ```powershell
-   dotnet run --project tools/Perihelio.Publish -- preparar <folder>
+   dotnet run --project tools/Perihelio.Publish -- preparar copias/sistema/programa
    ```
 
 4. Create the release `v0.3.0` (with your number) and upload the `.zip` from `paquetes/` to it.

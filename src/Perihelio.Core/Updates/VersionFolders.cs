@@ -3,8 +3,8 @@ using System.IO.Compression;
 namespace Perihelio.Core.Updates;
 
 /// <summary>
-/// Las versiones instaladas, cada una en su carpeta, y el archivo «estado», que dice cuál se usa y cuál está a
-/// prueba. Lo comparte con dispositivo/arranque.sh, que es quien arranca una u otra y quien vuelve atrás. Una
+/// Las versiones instaladas, cada una en su paquete, y el archivo «estado», que dice cuál se usa y cuál está a
+/// prueba. Lo comparte con dispositivo/arranque.sh, que es quien abre una u otra en la memoria y quien vuelve atrás. Una
 /// versión nueva nunca pisa la que funciona, así que un apagón en cualquier momento deja esa.
 /// </summary>
 /// <remarks>Las alarmas y los ajustes no están aquí: se guardan fuera de esta carpeta.</remarks>
@@ -13,29 +13,24 @@ public sealed class VersionFolders(string root)
     /// <summary>El programa que se arranca dentro de cada versión.</summary>
     public const string Program = "Perihelio";
 
+    /// <summary>Con esta variable, arranque.sh le dice al programa dónde están.</summary>
+    public const string RootVariable = "PERIHELIO_VERSIONES";
+
     private const string Folder = "versiones";
 
     private string StatePath => Path.Combine(root, "estado");
 
-    private string DownloadPath => Path.Combine(root, "descarga.zip");
-
     /// <summary>La última que se probó y no arrancó.</summary>
     public string? Discarded => Read().Discarded;
 
-    /// <summary>La instalación a la que pertenece un programa, o null si no lo ha arrancado arranque.sh.</summary>
-    /// <param name="programFolder">La carpeta en la que está.</param>
-    public static VersionFolders? Find(string programFolder)
-    {
-        var parent = Directory.GetParent(Path.TrimEndingDirectorySeparator(programFolder));
-        return parent is { Name: Folder, Parent: { } root } && File.Exists(Path.Combine(root.FullName, "estado"))
-            ? new VersionFolders(root.FullName)
-            : null;
-    }
+    /// <summary>La instalación de la que sale este programa, o null si no lo ha arrancado arranque.sh.</summary>
+    public static VersionFolders? Find(string? root) =>
+        !string.IsNullOrEmpty(root) && File.Exists(Path.Combine(root, "estado")) ? new VersionFolders(root) : null;
 
     /// <summary>Deja puesta la primera versión, sin prueba.</summary>
     public void Start(string version)
     {
-        Directory.CreateDirectory(PathOf(version));
+        Directory.CreateDirectory(Path.Combine(root, Folder));
         Write(new Installed(version, null, null));
     }
 
@@ -48,17 +43,17 @@ public sealed class VersionFolders(string root)
         var draft = PathOf(release.Version) + ".nueva";
         try
         {
-            await download(DownloadPath);
+            await download(draft);
             downloaded();
-            await Task.Run(() => Extract(DownloadPath, draft, cancel), cancel);
-            Directory.Move(draft, PathOf(release.Version));
+            await Task.Run(() => Check(draft), cancel);
+            File.Move(draft, PathOf(release.Version));
             Write(installed with { OnTrial = release.Version, Discarded = null });
         }
-        finally
+        catch
         {
             // Si se queda algo, lo quita la siguiente instalación.
-            Try(() => File.Delete(DownloadPath));
-            Try(() => Directory.Delete(draft, recursive: true));
+            Try(() => File.Delete(draft));
+            throw;
         }
     }
 
@@ -72,52 +67,31 @@ public sealed class VersionFolders(string root)
         }
     }
 
-    private static void Extract(string package, string target, CancellationToken cancel)
+    /// <summary>Que traiga el programa, que nada se salga de su carpeta al abrirlo y que esté de verdad en el disco.</summary>
+    private static void Check(string package)
     {
-        var inside = Path.GetFullPath(target) + Path.DirectorySeparatorChar;
-        using var zip = ZipFile.OpenRead(package);
-        foreach (var entry in zip.Entries)
+        using var file = new FileStream(package, FileMode.Open, FileAccess.ReadWrite);
+        file.Flush(flushToDisk: true);
+        using var zip = new ZipArchive(file, ZipArchiveMode.Read);
+        if (zip.Entries.FirstOrDefault(entry => entry.FullName.Split('/', '\\').Contains("..") || entry.FullName.StartsWith('/') || entry.FullName.StartsWith('\\')) is { } outside)
         {
-            cancel.ThrowIfCancellationRequested();
-            var path = Path.GetFullPath(Path.Combine(inside, entry.FullName));
-            if (!path.StartsWith(inside, StringComparison.Ordinal))
-            {
-                throw new InvalidDataException($"{entry.FullName} se sale de su carpeta.");
-            }
-
-            if (entry.Name.Length == 0)
-            {
-                continue;
-            }
-
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            using var source = entry.Open();
-            using var file = File.Create(path);
-            source.CopyTo(file);
-            file.Flush(flushToDisk: true);
+            throw new InvalidDataException($"{outside.FullName} se sale de su carpeta.");
         }
 
-        var program = Path.Combine(target, Program);
-        if (!File.Exists(program))
+        if (zip.GetEntry(Program) is null)
         {
             throw new InvalidDataException($"El paquete no trae {Program}.");
-        }
-
-        // Los paquetes hechos en Windows no dicen qué se puede ejecutar.
-        if (!OperatingSystem.IsWindows())
-        {
-            File.SetUnixFileMode(program, File.GetUnixFileMode(program) | UnixFileMode.UserExecute);
         }
     }
 
     /// <summary>Quita lo que no es la versión en uso: la anterior y los restos de una instalación a medias.</summary>
     private void Clean(Installed installed)
     {
-        foreach (var folder in Directory.EnumerateDirectories(Path.Combine(root, Folder)))
+        foreach (var package in Directory.EnumerateFiles(Path.Combine(root, Folder)))
         {
-            if (Path.GetFileName(folder) != installed.Current)
+            if (package != PathOf(installed.Current))
             {
-                Directory.Delete(folder, recursive: true);
+                File.Delete(package);
             }
         }
     }
@@ -133,7 +107,7 @@ public sealed class VersionFolders(string root)
         }
     }
 
-    private string PathOf(string version) => Path.Combine(root, Folder, version);
+    private string PathOf(string version) => Path.Combine(root, Folder, version + ".zip");
 
     private Installed Read()
     {

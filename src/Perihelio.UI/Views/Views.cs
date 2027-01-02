@@ -17,6 +17,11 @@ public sealed partial class PanelView : UserControl
     public PanelView() => InitializeComponent();
 }
 
+public sealed partial class WeatherView : UserControl
+{
+    public WeatherView() => InitializeComponent();
+}
+
 public sealed partial class CityListView : UserControl
 {
     public CityListView() => InitializeComponent();

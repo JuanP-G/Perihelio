@@ -11,7 +11,7 @@ public static partial class AppVersion
     public static string Current { get; } =
         Core.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
 
-    /// <summary>El repositorio de GitHub, «usuario/nombre». Se cambia en Directory.Build.props.</summary>
+    /// <summary>El repositorio de GitHub, «usuario/nombre», o la dirección de un servidor. Se cambia en Directory.Build.props.</summary>
     public static string Repository { get; } =
         Core.GetCustomAttributes<AssemblyMetadataAttribute>().Single(item => item.Key == "UpdateRepository").Value ?? "";
 

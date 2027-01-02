@@ -43,6 +43,16 @@ public sealed class DeviceClock : IDisposable
         _hardware = new DeviceHardware(files, input, _alarm, Post);
         _wifi = new DeviceWifi(new WpaControl(files.WifiControl, files.WifiAnswers).Ask, TimeProvider.System, Post);
         _updater = OnlineUpdater.Create(close);
+        var update = _updater.State;
+        _updater.Changed += (_, _) =>
+        {
+            // Mientras baja avisa de cada poco que llega.
+            if (update != _updater.State)
+            {
+                update = _updater.State;
+                Console.WriteLine($"Actualización: {update} {_updater.NewVersion} {(_updater.Problem == UpdateProblem.None ? "" : _updater.Problem)}".TrimEnd());
+            }
+        };
         Screen = new ClockScreen(new ClockViewModel(new ClockParts(
             time,
             new AlarmEngine(time, new JsonAlarmStore(Path.Combine(files.Data, "alarmas.json"))),

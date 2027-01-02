@@ -149,6 +149,8 @@ class FlasherTests(unittest.TestCase):
         self.assertIn("REGISTRO SACADO", self.act("collect"))
         self.assertEqual("== Wifi\n", (self.work / "wifi.txt").read_bytes().decode())
 
+        # El reloj ha usado el sitio de detrás de nuestra imagen para bajarse otra versión.
+        self.put("cache", self.get("cache")[:-4096] + b"version nueva".ljust(4096, b"\0"))
         self.assertIn("REPUESTA", self.act("restore"))
         self.assertEqual(latest, self.get("cache"))
         self.assertEqual(RECOVERY, self.get("recovery"))

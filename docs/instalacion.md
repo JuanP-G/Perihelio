@@ -47,8 +47,7 @@ nuestro, sin Android.
   `NAMESPACES`) y solo deja usar la red a root y a los grupos de Android.
 - Hay que adaptar el [programa](programa.md): compilarlo para 32 bits, y leer de otro sitio el sensor de luz, el brillo y el
   tamaño de la pantalla, porque MediaTek no usa los habituales de Linux.
-- Sin probar: **no consta que nadie haya arrancado en este reloj un sistema propio sobre ese núcleo**. Cuando adamk324 cargó el
-  arranque original con `fastboot boot`, el reloj se reinició a los 6,5 segundos.
+- Probado: [Perihelio](sistema.md) ya funciona así en un reloj de verdad, arrancado desde la recuperación.
 
 **Linux propio con un núcleo moderno**, la meta. La interfaz es la misma; cambia la parte que habla con las piezas, que ya está
 escrita para este.

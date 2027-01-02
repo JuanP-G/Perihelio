@@ -137,7 +137,7 @@ public sealed partial class ClockScreen : UserControl
             AlarmEditViewModel => -2,
             AlarmSoundViewModel => -1,
             HomeViewModel => 0,
-            RadioViewModel or SettingsViewModel => 1,
+            RadioViewModel or SettingsViewModel or WeatherViewModel => 1,
             WifiPasswordViewModel => 3,
             _ => 2,
         };

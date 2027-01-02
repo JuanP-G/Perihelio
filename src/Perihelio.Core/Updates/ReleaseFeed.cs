@@ -18,10 +18,14 @@ public sealed class ReleaseFeed(HttpClient http, string repository, string platf
 
     public static HttpClient CreateClient() => new() { Timeout = Silence };
 
-    public static Uri FileAddress(string repository) => new($"https://raw.githubusercontent.com/{repository}/main/{FilePath}");
+    /// <param name="repository">«usuario/nombre» en GitHub, o la dirección de otro servidor que tenga los dos archivos juntos.</param>
+    public static Uri FileAddress(string repository) => new(IsServer(repository)
+        ? $"{repository}/version.txt" : $"https://raw.githubusercontent.com/{repository}/main/{FilePath}");
 
     public static Uri PackageAddress(string repository, Release release) =>
-        new($"https://github.com/{repository}/releases/download/v{release.Version}/{release.PackageName}");
+        new(IsServer(repository)
+            ? $"{repository}/{release.PackageName}"
+            : $"https://github.com/{repository}/releases/download/v{release.Version}/{release.PackageName}");
 
     /// <exception cref="UpdateException">No se ha podido leer, o no es de fiar.</exception>
     public async Task<Release> GetLatestAsync(CancellationToken cancel)
@@ -50,6 +54,8 @@ public sealed class ReleaseFeed(HttpClient http, string repository, string platf
             }
         }
     }
+
+    private static bool IsServer(string repository) => repository.Contains("://", StringComparison.Ordinal);
 
     private async Task FetchAsync(Uri address, Stream target, long limit, IProgress<double>? progress, CancellationToken cancel)
     {

@@ -46,8 +46,7 @@ without Android.
   `NAMESPACES`), and only root and Android's groups may use the network.
 - The [program](programa.en.md) has to be adapted: built for 32 bits, and reading the light sensor, the brightness and the
   screen size from other places, because MediaTek does not use the usual Linux ones.
-- Not tried: **there is no record of anyone starting their own system on that kernel on this clock**. When adamk324 loaded the
-  original boot image with `fastboot boot`, the clock restarted after 6.5 seconds.
+- Tried: [Perihelio](sistema.en.md) already runs this way on a real clock, started from the recovery.
 
 **Our own Linux on a modern kernel**, the goal. The interface is the same; what changes is the part that talks to the hardware,
 which is already written for this one.

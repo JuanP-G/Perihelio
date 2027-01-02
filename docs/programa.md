@@ -46,18 +46,16 @@ empaquetar una actualización del reloj, con `-r linux-musl-arm`):
 dotnet publish src/Perihelio.Device -c Release -r linux-arm64 -o publicado
 ```
 
-Lo que deja en `publicado` va en el reloj en `/opt/perihelio/versiones/0.3.0` (con su número), junto a
-[`arranque.sh`](../dispositivo/arranque.sh) y a un archivo `estado` que diga cuál se usa:
+Lo que deja en `publicado` se mete en un `.zip`, sin carpeta por fuera, junto a un archivo `estado` que diga cuál se usa:
 
 ```text
-/opt/perihelio/arranque.sh
-/opt/perihelio/estado                      actual=0.3.0
-/opt/perihelio/versiones/0.3.0/Perihelio   con permiso de ejecución
+/datos/programa/estado                 actual=0.3.0
+/datos/programa/versiones/0.3.0.zip    lo que había en publicado
 ```
 
-El sistema tiene que ejecutar `arranque.sh` al encenderse. A partir de ahí se [actualiza solo](actualizaciones.md). El sistema del
-reloj todavía no lo usa, así que de momento no se actualiza. Las alarmas,
-la ciudad y los ajustes se guardan en `/var/lib/perihelio`.
+Al encenderse, el sistema tiene que ejecutar [`arranque.sh`](../dispositivo/arranque.sh), y otra vez cada vez que termine:
+`arranque.sh /datos/programa /opt/perihelio/versiones`. Lo segundo es dónde abrir el paquete, mejor en la memoria. A partir de
+ahí se [actualiza solo](actualizaciones.md). Las alarmas, la ciudad y los ajustes se guardan en `/var/lib/perihelio`.
 
 ## Probarlo sin el reloj
 

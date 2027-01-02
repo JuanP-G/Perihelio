@@ -298,8 +298,8 @@ class Flasher:
         before = self.cache_before.read_bytes() if self.cache_before.exists() else b""
         if len(before) != SIZES["cache"] or ext4.label(before) == CACHE_LABEL:
             before = self.read_original(self.originals, "cache")
-        # Nuestra imagen mide menos, y detrás de ella no se ha escrito nada.
-        return {"cache": before[:self.system_images["cache"].stat().st_size if self.system_images["cache"].exists() else None]}
+        # Entera: detrás de nuestra imagen, el reloj deja las versiones que se baja.
+        return {"cache": before}
 
     def write_back(self, zones):
         self.cache_unfinished.touch()

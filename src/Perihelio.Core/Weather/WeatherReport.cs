@@ -16,6 +16,9 @@ public enum Sky
 /// <param name="ReceivedAt">Cuándo se consiguió, para no enseñar un dato viejo como si fuera de ahora.</param>
 public sealed record WeatherReport(double Temperature, Sky Sky, bool IsDay, DateTimeOffset ReceivedAt)
 {
+    /// <summary>Lo que se espera después, o null si no ha llegado.</summary>
+    public Forecast? Forecast { get; init; }
+
     /// <summary>Convierte el código de la Organización Meteorológica Mundial (tabla WMO 4677, como la usa Open-Meteo).</summary>
     public static Sky SkyFromCode(int code) => code switch
     {
@@ -30,3 +33,12 @@ public sealed record WeatherReport(double Temperature, Sky Sky, bool IsDay, Date
         _ => Sky.Cloudy,
     };
 }
+
+/// <param name="Offset">Lo que se adelanta la hora de esa ciudad a la universal.</param>
+public sealed record Forecast(TimeSpan Offset, IReadOnlyList<HourForecast> Hours, IReadOnlyList<DayForecast> Days);
+
+/// <param name="Rain">Probabilidad de lluvia, de 0 a 100.</param>
+public sealed record HourForecast(DateTimeOffset Start, double Temperature, Sky Sky, bool IsDay, int Rain);
+
+/// <param name="Rain">Probabilidad de lluvia, de 0 a 100.</param>
+public sealed record DayForecast(DateOnly Date, double Lowest, double Highest, Sky Sky, int Rain);

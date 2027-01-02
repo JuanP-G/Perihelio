@@ -3,7 +3,8 @@
 # Las líneas que empiezan por @ salen también en la pantalla.
 #
 # El sistema va comprimido en la partición cache, con su huella, y se abre en la memoria. Así un corte de luz no puede
-# dejarlo a medias. En cache solo se escriben los datos: alarmas, ajustes, el wifi, la última hora y el azar.
+# dejarlo a medias. En cache solo se escriben los datos (alarmas, ajustes, el wifi, la última hora y el azar) y las versiones
+# nuevas de Perihelio que llegan por wifi, sin tocar la que funciona.
 export PATH=/bin
 /busybox mkdir -p /bin /datos /sistema
 /busybox --install -s /bin
@@ -60,6 +61,14 @@ if [ ! -e /preparado ]; then
         tar -x -f /datos/guardado.tar -C /datos && echo "Se conservan las alarmas y los ajustes"
     fi
     mkdir -p /datos/perihelio
+    # Recién grabada, la primera versión viene suelta. El estado, al final: si se corta antes, se empieza otra vez.
+    if [ ! -s /datos/programa/estado ]; then
+        paquete=$(ls /datos/perihelio-*.zip) && version=${paquete#/datos/perihelio-} && version=${version%.zip} || fallar "Falta el programa."
+        mkdir -p /datos/programa/versiones && ln -f "$paquete" "/datos/programa/versiones/$version.zip" &&
+            echo "actual=$version" > /datos/programa/estado.nuevo && sync &&
+            mv /datos/programa/estado.nuevo /datos/programa/estado && sync || fallar "No se puede preparar el programa."
+    fi
+    rm -f /datos/perihelio-*.zip
     dd if=/dev/zero of=/datos/wifi.txt bs=4k count=$(($(wc -c < /datos/wifi.txt) / 4096)) conv=notrunc 2> /dev/null
     ip link set lo up
 
@@ -91,4 +100,4 @@ echo "@Abriendo Perihelio"
 echo "@@"
 exec chroot /sistema /usr/bin/env -i \
     PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/datos/perihelio LANG=C.UTF-8 DOTNET_gcServer=0 DOTNET_TieredPGO=0 \
-    /opt/perihelio/Perihelio
+    sh /opt/perihelio/arranque.sh /datos/programa /opt/perihelio/versiones

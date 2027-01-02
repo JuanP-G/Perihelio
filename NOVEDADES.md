@@ -2,6 +2,15 @@
 
 Lo que se lee en el reloj antes de instalar cada versión. La primera es la más nueva. Una frase corta por línea.
 
+## 0.4.0
+
+- Toca los grados: el tiempo por horas y de los próximos días
+- Wifi desde Ajustes, y la hora se pone sola
+- Siete tonos para las alarmas, o la emisora que elijas
+- Los tonos se pueden probar con la radio puesta
+- El brillo automático sigue la luz de la habitación
+- Las versiones nuevas llegan por wifi, sin cable
+
 ## 0.3.0
 
 - Más de 900 emisoras españolas, con buscador

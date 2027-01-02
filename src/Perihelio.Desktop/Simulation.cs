@@ -33,7 +33,7 @@ public sealed class SimulatedWeather : IWeather
 
     public void Force(Sky? sky, bool isDay)
     {
-        _forced = sky is { } value ? new WeatherReport(12, value, isDay, DateTimeOffset.UtcNow) : null;
+        _forced = sky is { } value ? new WeatherReport(12, value, isDay, DateTimeOffset.UtcNow) { Forecast = _real.Report?.Forecast } : null;
         Changed?.Invoke(this, EventArgs.Empty);
     }
 

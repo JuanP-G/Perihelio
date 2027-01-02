@@ -5,7 +5,7 @@
 Hace dos imágenes en copias/sistema:
 
     recovery-perihelio.bin   La recuperación original con dispositivo/inicio.c y arranque.sh en lugar de Android.
-    cache-perihelio.bin      El sistema comprimido, para la partición cache.
+    cache-perihelio.bin      El sistema comprimido y Perihelio, para la partición cache.
 
 Necesita la copia del reloj, las piezas de Alpine (bajar.py), el NDK y mke2fs, que vienen con el SDK de Android, y .NET.
 No toca el reloj. La guía está en docs/sistema.md.
@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "prueba"))
@@ -32,9 +33,8 @@ DEVICE = PROJECT / "dispositivo"
 OUTPUT = PROJECT / "copias" / "sistema"
 RUNTIME = "linux-musl-arm"
 LABEL = "perihelio"  # Con este nombre se sabe que la partición cache es nuestra.
-# Siempre el mismo tamaño: es lo que se lee y se escribe por cable, así que no conviene que sobre mucho.
-CACHE_MB = 80
-FREE_MB = 8  # Lo menos que tiene que quedar para los datos.
+CACHE_MB = 128  # Lo que mide la partición. Por cable solo se escribe lo ocupado, que va todo al principio.
+FREE_MB = 8  # Lo menos que tiene que quedar, para los datos, aun con otra versión recién bajada.
 NOTES_SIZE = 256 * 1024
 KEPT_SIZE = 128 * 1024
 
@@ -75,9 +75,8 @@ class Tar:
         return archive.getvalue()
 
 
-def publish():
+def publish(folder=OUTPUT / "programa", *options):
     """Solo si ha cambiado algo desde la última vez: tarda casi un minuto."""
-    folder = OUTPUT / "programa"
     sources = [PROJECT / "Directory.Build.props", *(path for path in (PROJECT / "src").rglob("*")
                if path.is_file() and not {"bin", "obj"} & set(path.parts))]
     done = folder / "Perihelio.dll"
@@ -86,11 +85,24 @@ def publish():
     for old in folder.glob("*"):
         old.unlink()
     subprocess.run(["dotnet", "publish", str(PROJECT / "src" / "Perihelio.Device"), "-c", "Release", "-r", RUNTIME,
-                    "-o", str(folder), "-v", "q", "-nologo"], check=True)
+                    "-o", str(folder), "-v", "q", "-nologo", *options], check=True)
+    for file in folder.iterdir():
+        # Solo sirven para buscar fallos desde un PC.
+        if file.suffix in (".pdb", ".dbg") or file.name.startswith(("libmscordaccore", "libmscordbi", "libcoreclrtraceptprovider")):
+            file.unlink()
     return folder
 
 
-def build_system(program):
+def pack_program(program):
+    """Igual que los que se bajan por wifi."""
+    package = io.BytesIO()
+    with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for file in sorted(program.iterdir()):
+            archive.writestr(zipfile.ZipInfo(file.name), file.read_bytes(), zipfile.ZIP_DEFLATED, 9)
+    return package.getvalue()
+
+
+def build_system():
     tar = Tar()
     for _, data in bajar.packages("reloj"):
         tar.add_package(data)
@@ -98,9 +110,7 @@ def build_system(program):
     for path in applets:
         if path not in tar.entries:
             tar.add(path, kind=tarfile.SYMTYPE, mode=0o777, link="/bin/busybox")
-    for file in sorted(program.iterdir()):
-        if file.suffix not in (".pdb", ".dbg") and not file.name.startswith(("libmscordaccore", "libmscordbi", "libcoreclrtraceptprovider")):
-            tar.add(f"opt/perihelio/{file.name}", file.read_bytes(), 0o755 if file.name == "Perihelio" else 0o644)
+    tar.add("opt/perihelio/arranque.sh", read_script(DEVICE / "arranque.sh"), 0o755)
     tar.add("var/lib/perihelio", kind=tarfile.SYMTYPE, mode=0o777, link="/datos/perihelio")
     tar.add("etc/passwd", b"root:x:0:0:root:/datos/perihelio:/bin/sh\n")
     tar.add("etc/group", b"root:x:0:\naudio:x:29:\n")
@@ -162,11 +172,10 @@ def find_mke2fs():
     raise base.Problem("falta mke2fs, que viene con las platform-tools del SDK de Android")
 
 
-def build_cache(files):
+def build_cache(files, program, target=OUTPUT / "cache-perihelio.bin"):
     """Un ext4 normal con esos archivos: si arranca Android, lo encuentra como espera."""
-    if sum(map(len, files.values())) > (CACHE_MB - FREE_MB - 6) * 2**20:
-        raise base.Problem("el sistema ya no cabe en la partición cache")
-    target = OUTPUT / "cache-perihelio.bin"
+    if sum(map(len, files.values())) + len(program) > (CACHE_MB - FREE_MB - 6) * 2**20:
+        raise base.Problem("el sistema y dos versiones del programa ya no caben en la partición cache")
     target.unlink(missing_ok=True)
     tool = find_mke2fs()
     # Lo que no entendería el núcleo del reloj, que es de 2017, se deja fuera.
@@ -176,18 +185,13 @@ def build_cache(files):
                    check=True, env={**os.environ, "MKE2FS_CONFIG": str(tool.with_name("mke2fs.conf"))})
     image = bytearray(target.read_bytes())
     ext4.add_files(image, files, int(time.time()))
-    target.write_bytes(image)
+    target.write_bytes(ext4.without_free_end(image))
     return target
 
 
-def main():
-    if not base.ORIGINAL.exists():
-        raise base.Problem("falta la copia del reloj. Se hace con tools/copia/copia.py")
-    version = re.search("<Version>(.+)</Version>", (PROJECT / "Directory.Build.props").read_text(encoding="utf-8"))[1]
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    archive = build_system(publish())
-    system = gzip.compress(archive, 9, mtime=0)
-    cache = build_cache({
+def cache_files(system, version, program):
+    """Lo que lleva cache recién grabada."""
+    return {
         "sistema.tar.gz": system,
         "sistema.sha256": f"{hashlib.sha256(system).hexdigest()}  sistema.tar.gz\n".encode(),
         "hora": f"{int(time.time())}\n".encode(),
@@ -196,14 +200,26 @@ def main():
         "wifi.txt": bytes(NOTES_SIZE),
         # Aquí deja el reloj lo del usuario, y grabar.py lo pasa de una versión a la siguiente.
         "guardado.tar": bytes(KEPT_SIZE),
-    })
+        # La primera versión. Las siguientes llegan por wifi.
+        f"perihelio-{version}.zip": program,
+    }
+
+
+def main():
+    if not base.ORIGINAL.exists():
+        raise base.Problem("falta la copia del reloj. Se hace con tools/copia/copia.py")
+    version = re.search("<Version>(.+)</Version>", (PROJECT / "Directory.Build.props").read_text(encoding="utf-8"))[1]
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    archive = build_system()
+    system = gzip.compress(archive, 9, mtime=0)
+    cache = build_cache(cache_files(system, version, program := pack_program(publish())), program)
     start = base.compile_program(OUTPUT / "obra", source=DEVICE / "inicio.c", version=version)
     busybox = next(bajar.open_apk(data).extractfile("bin/busybox.static").read() for _, data in bajar.packages("arranque"))
     image = base.build_image(base.ORIGINAL.read_bytes(), start,
                              {"busybox": busybox, "arranque.sh": read_script(DEVICE / "sistema" / "arranque.sh")})
     recovery = OUTPUT / "recovery-perihelio.bin"
     recovery.write_bytes(image)
-    print(f"Sistema: {len(archive) / 2**20:.0f} MB abierto, {len(system) / 2**20:.0f} MB comprimido")
+    print(f"Sistema: {len(archive) / 2**20:.0f} MB abierto, {len(system) / 2**20:.0f} MB comprimido. Perihelio: {len(program) / 2**20:.0f} MB")
     for path in (recovery, cache):
         print(f"{path.name}: {path.stat().st_size / 2**20:.0f} MB  {hashlib.sha256(path.read_bytes()).hexdigest()}")
 

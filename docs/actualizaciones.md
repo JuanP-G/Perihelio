@@ -5,7 +5,7 @@
 El reloj mira un archivo de la rama `main` de este repositorio. Si anuncia una versión más nueva que la suya y la firma
 es buena, la baja, la instala y se reinicia. Si la nueva no funciona, vuelve a la anterior.
 
-> Está hecho y probado en el PC, todavía no en el reloj.
+> Está probado en el PC, con el sistema completo en un reloj imitado. En el reloj de verdad, todavía no.
 
 ## Qué hace el reloj
 
@@ -14,22 +14,24 @@ es buena, la baja, la instala y se reinicia. Si la nueva no funciona, vuelve a l
 2. **Comprueba la firma** con las claves de `src/Perihelio.Core/Updates/claves.txt`. Sin una firma buena no hace nada más.
    Tampoco acepta una versión igual o más antigua, ni la de otro aparato.
 3. **Baja el paquete** de la release de esa versión y comprueba su huella.
-4. **Lo instala en una carpeta aparte.** La versión que funciona no se toca, así que un apagón no la estropea.
+4. **Lo guarda aparte.** La versión que funciona no se toca, así que un apagón no la estropea. Al arrancar se abre en la memoria.
 5. **Se reinicia**, pero nunca con la radio puesta, con una alarma sonando o a menos de 15 minutos de una: espera. De
    madrugada ni siquiera empieza si queda menos de una hora hasta la próxima alarma.
 6. **La prueba.** Si aguanta un minuto en marcha, se queda. Si se cierra o se cuelga tres veces, el arranque vuelve a la
    anterior y esa versión no se instala más: se espera a la siguiente.
 
-Las alarmas y los ajustes se guardan fuera de esas carpetas. GitHub ve la dirección de internet del reloj, como al
+Las alarmas y los ajustes se guardan aparte. GitHub ve la dirección de internet del reloj, como al
 abrir cualquier página; el reloj no manda nada más.
 
 En el reloj queda así:
 
 ```text
-/opt/perihelio/arranque.sh             no se actualiza por wifi
-/opt/perihelio/estado                  qué versión se usa y cuál está a prueba
-/opt/perihelio/versiones/0.3.0/Perihelio   el programa
+/datos/programa/estado                 qué versión se usa y cuál está a prueba
+/datos/programa/versiones/0.3.0.zip    el paquete de cada versión
 ```
+
+Por wifi solo cambia Perihelio. El [sistema](sistema.md) de debajo (el núcleo, el wifi, `ffmpeg` y el propio arranque) se graba por
+cable, y al hacerlo se pone también la versión de Perihelio que lleve dentro.
 
 ## Crear la clave
 
@@ -56,11 +58,11 @@ los relojes la tengan, firma con la nueva y quita la vieja.
 
 1. Sube `Version` en `Directory.Build.props` y cuenta qué trae en `NOVEDADES.md`. Es lo que se lee en el reloj: hasta
    8 frases de 70 letras como mucho.
-2. Con la clave ya creada, pasa las pruebas y [prepara el programa del reloj](programa.md#prepararlo).
-3. Prepara y firma. `<carpeta>` es la que ha dejado el paso anterior:
+2. Con la clave ya creada, pasa las pruebas y [monta el sistema](sistema.md#los-pasos), que compila también el programa.
+3. Prepara y firma:
 
    ```powershell
-   dotnet run --project tools/Perihelio.Publish -- preparar <carpeta>
+   dotnet run --project tools/Perihelio.Publish -- preparar copias/sistema/programa
    ```
 
 4. Crea la release `v0.3.0` (con su número) y sube a ella el `.zip` de `paquetes/`.

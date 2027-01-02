@@ -48,7 +48,7 @@ After a minute without touching anything it goes back to the time.
 
 - Time, date and next alarm. The sizes, the colours and the movement of "Partly cloudy" were measured from a photo and a
   video of the original clock; the other skies follow the same style.
-- The weather of a city chosen from a list of 52, by tapping the temperature. It comes from
+- The weather of a city chosen from a list of 52. Tapping the temperature shows the next 16 hours and 7 days. It comes from
   [open-meteo.com](https://open-meteo.com), free for personal use and without an account. It only receives the
   coordinates of the centre of that city.
 - A background that follows the weather, by day and by night: sun, clouds, fog, drizzle, rain, snow and storm. With the
@@ -65,7 +65,8 @@ After a minute without touching anything it goes back to the time.
   change without notice, so some will stop working. Some play an advert when you connect.
 - One-off alarms or alarms by day of the week, which can be snoozed for 9 minutes. With the buttons too: volume snoozes,
   mute stops. Each one rings with one of seven tones or with a radio station; if the radio does not work, the tone rings.
-  Tones are generated on the clock, so they do not need internet, and they get louder gradually. It has its own volume,
+  Tones are generated on the clock, so they do not need internet, and they get louder gradually. They can be tried with the radio on, which goes
+  quiet for a moment. It has its own volume,
   never below 20 %, and it stops the radio.
 - The buttons, when no alarm is ringing: volume is volume, and mute stops the radio.
 - Settings: screen, wifi, alarm volume, city, updates and what goes out to the internet.
@@ -86,9 +87,9 @@ After a minute without touching anything it goes back to the time.
 
 ## What else is missing
 
-- **Updates on the clock.** The [complete system](docs/sistema.en.md) already works on a real one, with wifi and radio, but it is
-  still flashed by cable.
-- **Automatic brightness.** The light sensor works; the new adjustment has yet to be seen on the clock.
+- **Updates over wifi.** They are in the [system](docs/sistema.en.md) now and work on an imitated clock; they have yet to be used on
+  the real one.
+- **A calendar** of the month and, later on, with Google Calendar's events.
 
 ## How it is organised
 
@@ -150,7 +151,7 @@ written to `capturas/coste-movimientos.txt`. If they stutter on the clock, some 
 1. [Backing up the clock](docs/copia.en.md), which only reads.
 2. [What is inside](docs/aparato.en.md): parts, booting and what is still unknown.
 3. [The first test](docs/prueba.en.md), which already worked on the clock.
-4. [Perihelio on the clock](docs/sistema.en.md), not yet tried.
+4. [Perihelio on the clock](docs/sistema.en.md), already working in tests.
 5. [How it will be installed](docs/instalacion.en.md): by cable the first time, over wifi afterwards.
 
 This project is not affiliated with Xiaomi.

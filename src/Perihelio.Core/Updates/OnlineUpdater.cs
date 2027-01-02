@@ -32,7 +32,7 @@ public sealed class OnlineUpdater(ReleaseFeed feed, VersionFolders? folders, str
     /// <summary>El de verdad: con el repositorio y las claves con los que se compiló.</summary>
     public static OnlineUpdater Create(Action restart) => new(
         new ReleaseFeed(ReleaseFeed.CreateClient(), AppVersion.Repository, RuntimeInformation.RuntimeIdentifier, ReleaseFile.TrustedKeys),
-        VersionFolders.Find(AppContext.BaseDirectory),
+        VersionFolders.Find(Environment.GetEnvironmentVariable(VersionFolders.RootVariable)),
         AppVersion.Current,
         restart);
 

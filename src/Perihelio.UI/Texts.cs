@@ -30,7 +30,9 @@ public static class Texts
 
     public static string Time(TimeOnly time) => time.ToString("HH:mm", CultureInfo.InvariantCulture);
 
-    public static string WeekDay(DateTimeOffset date) => WeekDayNames[(int)date.DayOfWeek];
+    public static string WeekDay(DateTimeOffset date) => WeekDay(date.DayOfWeek);
+
+    public static string WeekDay(DayOfWeek day) => WeekDayNames[(int)day];
 
     public static string Date(DateTimeOffset date) => $"{date.Day} de {MonthNames[date.Month - 1]}";
 

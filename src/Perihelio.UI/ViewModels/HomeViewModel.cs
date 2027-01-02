@@ -6,7 +6,7 @@ using Perihelio.Core.Weather;
 
 namespace Perihelio.UI.ViewModels;
 
-public sealed partial class HomeViewModel(Action showAlarms, Action showCities, Action showRadio) : ObservableObject
+public sealed partial class HomeViewModel(Action showAlarms, Action showWeather, Action showRadio) : ObservableObject
 {
     [ObservableProperty]
     private string _time = "";
@@ -28,7 +28,7 @@ public sealed partial class HomeViewModel(Action showAlarms, Action showCities, 
     [ObservableProperty]
     private Geometry? _weatherIcon;
 
-    /// <summary>La línea de debajo de la hora: cómo está el cielo, o un aviso más importante.</summary>
+    /// <summary>Un aviso debajo de la hora, o nada: cómo está el cielo ya lo dicen el fondo y el icono.</summary>
     [ObservableProperty]
     private string _status = "";
 
@@ -59,15 +59,14 @@ public sealed partial class HomeViewModel(Action showAlarms, Action showCities, 
 
         Status = !isTimeSynced ? "Hora sin comprobar"
             : engine.SnoozedUntil is not null ? "Alarma pospuesta"
-            : report is not null ? Texts.SkyName(report.Sky, report.IsDay)
-            : weather.City is not null ? "Sin datos del tiempo" : "";
+            : report is null && weather.City is not null ? "Sin datos del tiempo" : "";
     }
 
     [RelayCommand]
     private void OpenAlarms() => showAlarms();
 
     [RelayCommand]
-    private void OpenCities() => showCities();
+    private void OpenWeather() => showWeather();
 
     [RelayCommand]
     private void OpenRadio() => showRadio();

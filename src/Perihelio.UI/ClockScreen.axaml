@@ -21,6 +21,9 @@
           <DataTemplate DataType="vm:HomeViewModel">
             <views:HomeView />
           </DataTemplate>
+          <DataTemplate DataType="vm:WeatherViewModel">
+            <views:WeatherView />
+          </DataTemplate>
           <DataTemplate DataType="vm:CityListViewModel">
             <views:CityListView />
           </DataTemplate>

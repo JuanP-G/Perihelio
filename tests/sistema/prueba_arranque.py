@@ -40,7 +40,10 @@ def wait_for_clock(clock, name, seconds=110):
 
 
 def images():
-    return {name: path.read_bytes() for name, path in IMAGES.items()}
+    data = {name: path.read_bytes() for name, path in IMAGES.items()}
+    # Detrás de la imagen queda lo que hubiera en la partición, y tiene que dar igual.
+    data["cache"] = data["cache"].ljust(sistema.CACHE_MB * 2**20, b"\xa5")
+    return data
 
 
 def normal_use():
@@ -148,6 +151,8 @@ def network():
         for expected, seconds in (("Se conservan las alarmas y los ajustes", 90), ("Wifi: Connected", 120),
                                   ("Red: direcciones 1, servidores de nombres 1", 60), ("En hora por internet", 180)):
             assert clock.wait_for(expected, seconds), f"falta «{expected}» en:\n{clock.notes()}"
+        wait_for_clock(clock, "0-hora.png", 120)
+        time.sleep(3)
         # De la hora a la radio, y la primera favorita. Es la emisora de verdad: si no emite, esto falla.
         clock.touch(*((x, 250) for x in range(700, 250, -50)))
         time.sleep(4)

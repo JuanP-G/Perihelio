@@ -68,13 +68,17 @@ public sealed partial class ClockViewModel : ObservableObject
         _ringer = new AlarmRinger(parts.Time, parts.Hardware, parts.Radio, parts.Preferences);
         _updates = new UpdateSchedule(
             parts.Time, parts.Updater, parts.Preferences, parts.Alarms, parts.Radio, parts.Hardware);
-        _home = new HomeViewModel(ShowAlarms, ShowCities, ShowRadio);
+        _home = new HomeViewModel(ShowAlarms, ShowWeather, ShowRadio);
         Panel = new PanelViewModel(_light, parts.Preferences, _radio, Refresh, LeavePanel);
         _page = _home;
         _lastTouch = parts.Time.GetTimestamp();
 
         parts.Alarms.Changed += (_, _) => OnAlarmsChanged();
-        parts.Weather.Changed += (_, _) => UpdateScreen();
+        parts.Weather.Changed += (_, _) =>
+        {
+            (Page as WeatherViewModel)?.Update();
+            UpdateScreen();
+        };
         parts.Radio.Changed += (_, _) =>
         {
             _ringer.Tick();
@@ -106,7 +110,7 @@ public sealed partial class ClockViewModel : ObservableObject
         _parts.Alarms.Tick();
         _parts.Weather.Tick();
         _parts.Preferences.Tick();
-        _radio.Sleep.Tick();
+        _radio.Tick();
         _ringer.Tick();
         _updates.Tick();
         _light.Tick();
@@ -206,7 +210,7 @@ public sealed partial class ClockViewModel : ObservableObject
     {
         if (_parts.Alarms.IsRinging && Page is not RingingViewModel)
         {
-            StopTest();
+            StopTest(resumesRadio: false);
             _parts.Radio.Stop();
             IsPanelOpen = false;
             Page = new RingingViewModel(_parts.Alarms, _parts.Time.GetLocalNow());
@@ -287,7 +291,10 @@ public sealed partial class ClockViewModel : ObservableObject
         ShowRadio();
     }
 
-    private void ShowCities() => Show(new CityListViewModel(_parts.Weather, ShowHome));
+    /// <summary>Sin ciudad no hay tiempo que enseñar: primero se elige.</summary>
+    private void ShowWeather() => Show(_parts.Weather.City is null
+        ? new CityListViewModel(_parts.Weather, ShowHome)
+        : new WeatherViewModel(_parts.Weather, _parts.Time, ShowHome, () => Show(new CityListViewModel(_parts.Weather, ShowWeather))));
 
     private void ShowEditor(Alarm? alarm) => Show(new AlarmEditViewModel(
         _parts.Alarms, alarm, TimeOnly.FromDateTime(_parts.Time.GetLocalNow().DateTime), ShowSounds, ShowAlarms));
@@ -360,10 +367,11 @@ public sealed partial class ClockViewModel : ObservableObject
     private void StartTest(AlarmTone tone)
     {
         _testStartedAt = _parts.Time.GetTimestamp();
+        _radio.Pause();
         _parts.Hardware.StartAlarm(tone, _parts.Preferences.Current.AlarmVolume);
     }
 
-    private void StopTest()
+    private void StopTest(bool resumesRadio = true)
     {
         if (_testStartedAt is null)
         {
@@ -372,6 +380,7 @@ public sealed partial class ClockViewModel : ObservableObject
 
         _testStartedAt = null;
         _parts.Hardware.StopAlarm();
+        _radio.Resume(resumesRadio);
         if (Page is SettingsViewModel settings)
         {
             settings.IsTesting = false;

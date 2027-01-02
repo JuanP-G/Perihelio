@@ -72,6 +72,16 @@ def find_file(image, name):
     return None
 
 
+def without_free_end(image):
+    """Lo mismo sin lo que queda libre al final, que no hace falta escribir."""
+    blocks, = struct.unpack_from("<I", image, SUPER + 4)
+    used = Bits(image, struct.unpack_from("<I", image, BLOCK)[0])
+    end = next(block for block in range(blocks, 0, -1) if used.is_used(block - 1))
+    if any(image[end * BLOCK:]):
+        raise ValueError("hay algo escrito en lo que debería estar libre")
+    return image[:end * BLOCK]
+
+
 def add_files(image, files, when):
     """Cambia la imagen, que tiene que ser un bytearray."""
     blocks, free_blocks, free_inodes, first_block, block_size = (

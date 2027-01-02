@@ -73,7 +73,7 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         await screen.Capture($"cielo-{(int)sky}-{sky}-{(isDay ? "dia" : "noche")}");
 
         Assert.Contains("12°", screen.Texts());
-        Assert.Contains(Texts.SkyName(sky, isDay), screen.Texts());
+        Assert.DoesNotContain(Texts.SkyName(sky, isDay), screen.Texts());
         Assert.Equal(SkyView.FramesPerSecond(sky) > 0, screen.Sky.IsMoving);
     });
 
@@ -119,6 +119,87 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         Assert.Equal("Almería", screen.Weather.City?.Name);
         Assert.IsType<HomeViewModel>(screen.Clock.Page);
     });
+
+    [Fact]
+    public Task Forecast_opens_from_the_temperature() => Run(async () =>
+    {
+        var screen = new Screen(ManualTime.At(2027, 1, 2, 16, 20), 60, []);
+        screen.Weather.Choose(City.All.First(city => city.Name == "Madrid"));
+        var start = new DateTimeOffset(2027, 1, 2, 15, 0, 0, TimeSpan.FromHours(1));
+        var skies = Enum.GetValues<Sky>();
+        screen.Weather.Set(new WeatherReport(11.7, Sky.Cloudy, true, screen.Time.Now)
+        {
+            Forecast = new Forecast(
+                TimeSpan.FromHours(1),
+                [.. Enumerable.Range(0, 20).Select(i => new HourForecast(start.AddHours(i), 12 - i, skies[i % 8], i is < 3 or > 17, i * 5))],
+                [.. Enumerable.Range(0, 7).Select(i => new DayForecast(new DateOnly(2027, 1, 2).AddDays(i), i - 3, 9 + i, skies[i], i * 15))]),
+        });
+        screen.TapText("12°");
+        await screen.Capture("tiempo");
+        var page = Assert.IsType<WeatherViewModel>(screen.Clock.Page);
+        Assert.Equal(("Ahora", "17:00", 16), (page.Hours[0].Time, page.Hours[1].Time, page.Hours.Count));
+        Assert.Equal(["Hoy", "Mañana", "Lunes"], page.Days.Take(3).Select(day => day.Name));
+        screen.Drag(400, 420, 400, 60);
+        await screen.Capture("tiempo-dias");
+
+        // Mientras llega el de otra ciudad, lo dice. Y se vuelve deslizando.
+        page.ChooseCityCommand.Execute(null);
+        screen.TapText("Almería");
+        screen.Weather.Set(null);
+        await screen.Capture("tiempo-sin-datos");
+        Assert.Contains("Sin datos del tiempo", screen.Texts());
+        screen.Drag(200, 300, 600, 300);
+        Assert.IsType<HomeViewModel>(screen.Clock.Page);
+    });
+
+    /// <summary>El altavoz del reloj solo puede usarlo uno: la radio se calla un momento y vuelve sola.</summary>
+    [Fact]
+    public Task Tone_is_heard_with_the_radio_on() => Run(() =>
+    {
+        var screen = new Screen(ManualTime.At(2027, 1, 4, 7, 29), 60, [Make.Alarm(7, 30, WeekDays.All)]);
+        screen.Radio.Play(Station.All[0]);
+        screen.Radio.Become(RadioState.Playing);
+        screen.OpenAlarms();
+        screen.TapText("Nueva");
+        screen.TapText("Marimba");
+        screen.TapText("Arpa");
+        screen.TapText("Marimba");
+        Assert.True(screen.Hardware.IsAlarmSoundOn);
+        Assert.Equal(RadioState.Stopped, screen.Radio.State);
+        screen.Time.Now += TimeSpan.FromSeconds(7);
+        screen.Clock.Refresh();
+        Assert.False(screen.Hardware.IsAlarmSoundOn);
+        Assert.Equal((RadioState.Connecting, Station.All[0]), (screen.Radio.State, screen.Radio.Station));
+
+        // Si salta una alarma a media prueba, la radio ya no vuelve.
+        screen.TapText("Arpa");
+        screen.Time.Now += TimeSpan.FromSeconds(55);
+        screen.Clock.Refresh();
+        Assert.IsType<RingingViewModel>(screen.Clock.Page);
+        Assert.Equal((RadioState.Stopped, true), (screen.Radio.State, screen.Hardware.IsAlarmSoundOn));
+        screen.Hardware.Press(HardwareButton.Mute);
+        screen.Clock.Refresh();
+        Assert.Equal((RadioState.Stopped, false), (screen.Radio.State, screen.Hardware.IsAlarmSoundOn));
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public void Trying_a_tone_does_not_forget_when_the_radio_goes_off()
+    {
+        var time = ManualTime.At(2027, 1, 4, 23, 0);
+        var radio = new FakeRadio();
+        var control = new RadioControl(radio, new SleepTimer(time, radio), new Preferences(time, new MemorySettings()));
+        control.Play(Station.All[0]);
+        control.Sleep.Set(30);
+        control.Pause();
+        control.Tick();
+        control.Resume(plays: true);
+        control.Tick();
+        Assert.True(control.IsOn);
+        time.Now += TimeSpan.FromMinutes(30);
+        control.Tick();
+        Assert.False(control.IsOn);
+    }
 
     /// <summary>
     /// Cuánto cuesta un fotograma, dibujando con el procesador como en el reloj. No comprueba nada: deja los
@@ -258,7 +339,7 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         await Wait(() => Shown() is { } now && now != before);
         Assert.False(window.FindControl<Viewbox>("Off")!.IsVisible);
         await Wait(() => updater.State == UpdateState.UpToDate); // Recién arrancado vuelve a buscar, y ya no hay nada.
-        Assert.Equal("0.3.0", updater.Version);
+        Assert.Equal(AppVersion.Current, updater.Version);
         Assert.Equal((int)UpdateScenario.None, window.FindControl<ComboBox>("UpdateChoice")!.SelectedIndex);
 
         var clock = (ClockViewModel)Shown()!.DataContext!;
@@ -1073,8 +1154,9 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         Assert.Contains("Buscando…", screen.Texts());
         screen.Settle(() => screen.Updater.State == UpdateState.Available);
         await screen.Capture("actualizaciones-lista");
-        Assert.Contains("Versión 0.3.0 lista", screen.Texts());
-        Assert.Contains("Más de 900 emisoras españolas, con buscador", screen.Texts());
+        Assert.Contains($"Versión {AppVersion.Current} lista", screen.Texts());
+        Assert.NotEmpty(screen.Updater.News);
+        Assert.All(screen.Updater.News, line => Assert.Contains(line, screen.Texts()));
         screen.Drag(300, 290, 300, 200);
         Assert.True(screen.Find<ScrollViewer>().Offset.Y > 0);
         await screen.Capture("actualizaciones-lista-abajo");
@@ -1089,18 +1171,20 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         screen.Clock.Refresh();
         Assert.Equal(1, restarts);
         screen.Clock.ShowUpdates();
-        Assert.Contains("Tienes la 0.3.0", screen.Texts());
+        Assert.Contains($"Tienes la {AppVersion.Current}", screen.Texts());
     });
 
     [Theory]
-    [InlineData(UpdateScenario.InstallFails, "No se ha podido instalar", "0.2.0")]
-    [InlineData(UpdateScenario.NoWifi, "No se ha podido buscar", "0.2.0")]
-    [InlineData(UpdateScenario.NotSigned, "No se ha podido buscar", "0.2.0")]
-    [InlineData(UpdateScenario.None, "Al día", "0.3.0")]
-    public Task Updates_that_do_not_go_through_keep_the_version(UpdateScenario scenario, string message, string version) => Run(async () =>
+    [InlineData(UpdateScenario.InstallFails, "No se ha podido instalar")]
+    [InlineData(UpdateScenario.NoWifi, "No se ha podido buscar")]
+    [InlineData(UpdateScenario.NotSigned, "No se ha podido buscar")]
+    [InlineData(UpdateScenario.None, "Al día")]
+    public Task Updates_that_do_not_go_through_keep_the_version(UpdateScenario scenario, string message) => Run(async () =>
     {
         var screen = new Screen(ManualTime.At(2026, 12, 31, 12, 40), 300, Samples);
         screen.Updater.Scenario = scenario;
+        var version = screen.Updater.Version;
+        Assert.Equal(scenario == UpdateScenario.None, version == AppVersion.Current);
         screen.Clock.ShowUpdates();
         screen.TapText("Buscar");
         screen.Settle(() => screen.Updater.State != UpdateState.Checking);

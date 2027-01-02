@@ -54,10 +54,10 @@ FIN
 
 reloj=$raiz/opt/perihelio
 mkdir -p "$reloj/versiones"
-cp -r "$publicado" "$reloj/versiones/0.0.1"
+(cd "$publicado" && python3 -m zipfile -c "$reloj/versiones/0.0.1.zip" *)
 printf 'actual=0.0.1\nprueba=\nintentos=0\ndescartada=\n' > "$reloj/estado"
 
-PERIHELIO_RAIZ=$raiz sh "$aqui/../../dispositivo/arranque.sh" "$reloj" > "$salida/programa.txt" 2>&1 &
+PERIHELIO_RAIZ=$raiz sh "$aqui/../../dispositivo/arranque.sh" "$reloj" "$raiz/memoria" > "$salida/programa.txt" 2>&1 &
 arranque=$!
 trap 'kill $arranque 2>/dev/null || true' EXIT
 
@@ -76,7 +76,7 @@ python3 "$aqui/dedo.py" "$raiz/dev/input/event0" boton 115
 sleep 0.7
 capturar 3-volumen
 
-programa=$(pgrep -f "$reloj/versiones/0.0.1/Perihelio")
+programa=$(pgrep -f "$raiz/memoria/0.0.1/Perihelio")
 echo "Memoria: $(($(awk '/VmRSS/ {print $2}' "/proc/$programa/status") / 1024)) MB"
 antes=$(awk '{print $14 + $15}' "/proc/$programa/stat"); sleep 10
 echo "Procesador en reposo: $((($(awk '{print $14 + $15}' "/proc/$programa/stat") - antes) / 10)) %"

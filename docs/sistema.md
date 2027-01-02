@@ -2,7 +2,7 @@
 
 [English](sistema.en.md)
 
-Un sistema propio completo: el núcleo original de Xiaomi, un Linux mínimo (Alpine, 134 MB abierto) y Perihelio. No queda nada de
+Un sistema propio completo: el núcleo original de Xiaomi, un Linux mínimo (Alpine, 81 MB abierto) y Perihelio. No queda nada de
 Android en marcha.
 
 > **En pruebas.** Ya arranca en un reloj de verdad, y allí se conecta al wifi, se pone en hora y suena la radio.
@@ -12,7 +12,7 @@ Android en marcha.
 | Zona | Qué lleva |
 |---|---|
 | `recovery`, 16 MB | El núcleo original, [`inicio.c`](../dispositivo/inicio.c), BusyBox y [`arranque.sh`](../dispositivo/sistema/arranque.sh) |
-| `cache`, 128 MB | El sistema comprimido con su huella, las alarmas, los ajustes, el wifi y la última hora. Android la usaba para descargas temporales |
+| `cache`, 128 MB | El sistema comprimido con su huella, Perihelio en su paquete, las alarmas, los ajustes, el wifi y la última hora. Android la usaba para descargas temporales |
 
 El sistema de Xiaomi sigue entero en sus zonas. **Esto es un ensayo**: Perihelio solo arranca con volumen + y volumen − pulsados al
 enchufar el cargador. Si se enchufa sin pulsar nada, o si se va la luz, arranca Xiaomi, que pone otra vez su recuperación. Ponerlo
@@ -23,12 +23,13 @@ para siempre será otro paso.
 1. El núcleo lanza `inicio.c`, que crea los archivos de `/dev`, enciende la pantalla y apunta lo que pasa.
 2. `arranque.sh` abre `cache`, comprueba la huella del sistema y lo descomprime en la memoria. Como nunca se escribe encima, un
    corte de luz no puede dejarlo a medias.
-3. Se abre Perihelio. Si se cierra, se vuelve a abrir. Si falla tres veces seguidas, descansa un minuto y enseña el motivo.
+3. Otro [`arranque.sh`](../dispositivo/arranque.sh) abre Perihelio, con la versión que toque: [Actualizaciones](actualizaciones.md). Si se cierra, se vuelve a abrir. Si falla tres veces seguidas, descansa un minuto y enseña el motivo.
 
 ## Qué falta
 
-- **Alarma.** El altavoz ya suena en el reloj, pero falta probar la alarma entera. **No lo uses todavía de despertador.**
-- **Actualizaciones por wifi.** De momento se graba por cable.
+- **Cortes de luz.** La alarma ya suena a su hora en el reloj, pero si se va la corriente se la salta. Mientras siga así,
+  **no lo uses como único despertador.**
+- **Actualizaciones por wifi.** Ya van dentro, pero falta estrenarlas en el reloj.
 
 Lo que sí lleva es una protección contra el **calor**: si pasa de 85 °C en tres lecturas seguidas, se apaga. El núcleo de Xiaomi también sabe hacerlo, pero los límites se
 los da un programa de Android que aquí no está.
@@ -75,5 +76,8 @@ sale la hora, que cambia sin que nadie lo toque, que el dedo baja el panel, que 
 que se conecta a una red de cable, pide dirección, se pone en hora, abre una emisora y conserva los ajustes, y que sin el chip del wifi el reloj sigue. También revisa que `cache` esté bien formateada.
 
 Usa el núcleo de Alpine, no el del reloj. **No dice nada del wifi, el altavoz, el brillo ni la fluidez**: eso solo lo dice el reloj.
+
+`tests/sistema/prueba_actualizar.py` lo actualiza por red desde el PC: descarta una versión que no funciona y se queda con una buena,
+también después de quitarle la corriente.
 
 Las piezas de Alpine están apuntadas con su versión y su huella en [`piezas.txt`](../tools/sistema/piezas.txt).

@@ -44,7 +44,7 @@ Al minuto sin tocar nada vuelve a la hora.
 
 - Hora, fecha y próxima alarma. Los tamaños, los colores y el movimiento de «Parcialmente soleado» están medidos
   en una foto y un vídeo del reloj original; los demás cielos siguen el mismo estilo.
-- El tiempo de la ciudad que se elija en una lista de 52, tocando los grados. Lo da
+- El tiempo de la ciudad que se elija en una lista de 52. Tocando los grados salen las próximas 16 horas y 7 días. Lo da
   [open-meteo.com](https://open-meteo.com), gratis para uso personal y sin cuenta. Solo recibe las coordenadas
   del centro de esa ciudad.
 - Fondo según el tiempo, de día y de noche: sol, nubes, niebla, llovizna, lluvia, nieve y tormenta.
@@ -62,7 +62,7 @@ Al minuto sin tocar nada vuelve a la hora.
   de ir. Algunas ponen un anuncio al conectar.
 - Alarmas de una vez o por días, que se pueden posponer 9 minutos. También con los botones: volumen
   pospone, silencio para. Cada una suena con uno de los siete tonos o con una emisora; si la radio no va, suena el tono.
-  Los tonos se generan en el propio reloj, así que no necesitan internet, y van subiendo. Tiene su propio volumen, que no
+  Los tonos se generan en el propio reloj, así que no necesitan internet, y van subiendo. Se pueden probar con la radio puesta, que se calla un momento. Tiene su propio volumen, que no
   baja del 20 %, y corta la radio.
 - Los botones, si no suena ninguna alarma: el volumen es el volumen, y silencio para la radio.
 - Ajustes: pantalla, wifi, volumen de la alarma, ciudad, actualizaciones y qué sale a internet.
@@ -83,9 +83,9 @@ Al minuto sin tocar nada vuelve a la hora.
 
 ## Qué falta en lo demás
 
-- **Las actualizaciones en el reloj.** El [sistema completo](docs/sistema.md) ya funciona en uno de verdad, con wifi y radio, pero
-  todavía se graba por cable.
-- **El brillo automático.** El sensor de luz funciona; falta ver en el reloj el ajuste nuevo.
+- **Las actualizaciones por wifi.** Ya van en el [sistema](docs/sistema.md) y funcionan en un reloj imitado; falta estrenarlas en el
+  de verdad.
+- **Un calendario** del mes y, más adelante, con las citas de Google Calendar.
 
 ## Cómo está organizado
 
@@ -149,7 +149,7 @@ el PC queda en `capturas/coste-movimientos.txt`. Si en el reloj van a tirones, h
 1. [Copia de seguridad del reloj](docs/copia.md), que solo lee.
 2. [Cómo es por dentro](docs/aparato.md): piezas, arranque y lo que queda por saber.
 3. [La primera prueba](docs/prueba.md), que ya funcionó en el reloj.
-4. [Perihelio en el reloj](docs/sistema.md), sin estrenar.
+4. [Perihelio en el reloj](docs/sistema.md), que ya funciona en pruebas.
 5. [Cómo se instalará](docs/instalacion.md): por cable la primera vez, por wifi después.
 
 Este proyecto no tiene relación con Xiaomi.

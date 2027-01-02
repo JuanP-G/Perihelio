@@ -43,8 +43,8 @@ public sealed class AlarmSound(ISpeaker speaker) : IDisposable
             }
             catch (SoundException)
             {
-                // Es la alarma: se sigue intentando mientras esté sonando.
-                stop.WaitHandle.WaitOne(TimeSpan.FromSeconds(1));
+                // Es la alarma: se sigue intentando mientras esté sonando. La radio tarda un momento en soltar el altavoz.
+                stop.WaitHandle.WaitOne(TimeSpan.FromMilliseconds(200));
             }
         }
     }

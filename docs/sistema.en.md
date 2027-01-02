@@ -2,7 +2,7 @@
 
 [Español](sistema.md)
 
-A complete system of its own: Xiaomi's original kernel, a minimal Linux (Alpine, 134 MB unpacked) and Perihelio. Nothing of Android is
+A complete system of its own: Xiaomi's original kernel, a minimal Linux (Alpine, 81 MB unpacked) and Perihelio. Nothing of Android is
 left running.
 
 > **Being tested.** It already boots on a real clock, where it joins the wifi, sets the time and plays the radio.
@@ -12,7 +12,7 @@ left running.
 | Area | What it holds |
 |---|---|
 | `recovery`, 16 MB | The original kernel, [`inicio.c`](../dispositivo/inicio.c), BusyBox and [`arranque.sh`](../dispositivo/sistema/arranque.sh) |
-| `cache`, 128 MB | The compressed system with its checksum, the alarms, the settings, the wifi and the last known time. Android used it for temporary downloads |
+| `cache`, 128 MB | The compressed system with its checksum, Perihelio in its package, the alarms, the settings, the wifi and the last known time. Android used it for temporary downloads |
 
 Xiaomi's system stays whole in its own areas. **This is a rehearsal**: Perihelio only starts with volume + and volume − held down while
 plugging in the charger. Plugged in without pressing anything, or after a power cut, Xiaomi starts and puts its recovery back. Making it
@@ -23,12 +23,13 @@ permanent will be another step.
 1. The kernel runs `inicio.c`, which creates the files in `/dev`, turns the screen on and writes down what happens.
 2. `arranque.sh` opens `cache`, checks the system's checksum and unpacks it into memory. It is never written over, so a power cut
    cannot leave it half done.
-3. Perihelio opens. If it closes, it is opened again. If it fails three times in a row, it rests for a minute and shows the reason.
+3. Another [`arranque.sh`](../dispositivo/arranque.sh) opens Perihelio, in whichever version is due: [Updates](actualizaciones.en.md). If it closes, it is opened again. If it fails three times in a row, it rests for a minute and shows the reason.
 
 ## What is missing
 
-- **Alarm.** The speaker already works on the clock, but the whole alarm is still untested. **Do not use it as an alarm clock yet.**
-- **Updates over wifi.** For now it is flashed by cable.
+- **Power cuts.** The alarm already rings on time on the clock, but it is missed if the power is out. Until that changes, **do not use
+  it as your only alarm clock.**
+- **Updates over wifi.** They are included now, but have yet to be used on the clock.
 
 It does protect itself from **heat**: above 85 °C in three readings in a row, it switches off. Xiaomi's kernel can do it too, but a program of Android sets the
 limits, and it is not here.
@@ -76,5 +77,8 @@ that it joins a wired network, gets an address, sets the time, opens a station a
 
 It uses Alpine's kernel, not the clock's. **It says nothing about the wifi, the speaker, the brightness or how smooth it is**: only the
 clock can tell.
+
+`tests/sistema/prueba_actualizar.py` updates it over the network from the PC: it discards a version that does not work and keeps a good
+one, also after a power cut.
 
 The Alpine packages are listed with their version and checksum in [`piezas.txt`](../tools/sistema/piezas.txt).

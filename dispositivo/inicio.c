@@ -297,11 +297,14 @@ static void Work(void)
             failures = now - startedAt < GOOD_START_SECONDS ? failures + 1 : 1;
             if (WIFSIGNALED(result)) Note("Se ha cerrado por la señal %d", WTERMSIG(result));
             else Note("Se ha cerrado (%d)", WEXITSTATUS(result));
+            // Así se cierra para estrenar una versión: no es un fallo, si no lo hace una y otra vez.
+            bool wanted = WIFEXITED(result) && WEXITSTATUS(result) == 0 && failures < TRIES_BEFORE_RESTING;
             bool rest = failures % TRIES_BEFORE_RESTING == 0;
-            startAt = now + (rest ? REST_SECONDS : 2);
-            snprintf(status, sizeof status, rest ? "No consigue abrirse. Se intenta otra vez en un minuto." : "Se ha cerrado. Se vuelve a abrir.");
+            startAt = now + (rest ? REST_SECONDS : wanted ? 0 : 2);
+            snprintf(status, sizeof status, wanted ? "Arrancando" : rest ? "No consigue abrirse. Se intenta otra vez en un minuto." : "Se ha cerrado. Se vuelve a abrir.");
             Note("%s", status);
-            failed = draw = true;
+            failed = !wanted;
+            draw = true;
             nextKernel = now; // En la próxima vuelta: guardarlo tarda, y antes hay que enseñar el aviso.
         }
 

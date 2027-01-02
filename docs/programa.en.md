@@ -46,18 +46,17 @@ For the clock, `tools/sistema/sistema.py` does everything: [Perihelio on the clo
 dotnet publish src/Perihelio.Device -c Release -r linux-arm64 -o publicado
 ```
 
-What it leaves in `publicado` goes on the clock in `/opt/perihelio/versiones/0.3.0` (with its number), next to
-[`arranque.sh`](../dispositivo/arranque.sh) and a file called `estado` that says which one is in use:
+What it leaves in `publicado` goes in a `.zip`, with no folder around it, next to a file called `estado` that says which one is
+in use:
 
 ```text
-/opt/perihelio/arranque.sh
-/opt/perihelio/estado                      actual=0.3.0
-/opt/perihelio/versiones/0.3.0/Perihelio   executable
+/datos/programa/estado                 actual=0.3.0
+/datos/programa/versiones/0.3.0.zip    what was in publicado
 ```
 
-The system has to run `arranque.sh` when it starts. From then on it [updates itself](actualizaciones.en.md). The clock's
-system does not use it yet, so for now it is not updated. Alarms, the city
-and settings are stored in `/var/lib/perihelio`.
+When it starts, the system has to run [`arranque.sh`](../dispositivo/arranque.sh), and again every time it ends:
+`arranque.sh /datos/programa /opt/perihelio/versiones`. The second folder is where the package is opened, ideally in memory. From
+then on it [updates itself](actualizaciones.en.md). Alarms, the city and settings are stored in `/var/lib/perihelio`.
 
 ## Trying it without the clock
 
