@@ -16,7 +16,7 @@
       <StackPanel Margin="18,8,0,0" VerticalAlignment="Top">
         <TextBlock Text="{Binding WeekDay}" FontSize="27" FontWeight="SemiBold" />
         <TextBlock Text="{Binding Date}" FontSize="22" Foreground="{DynamicResource Soft}" />
-        <Button Classes="bare" Command="{Binding OpenRadioCommand}" MinHeight="44" HorizontalAlignment="Left"
+        <Button Classes="bare" Command="{Binding OpenRadioCommand}" MinHeight="72" HorizontalAlignment="Left"
                 IsVisible="{Binding NowPlaying, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
           <StackPanel Orientation="Horizontal" Spacing="8" Margin="-6,0,12,0">
             <Path Data="{x:Static ui:Icons.Sound}" />
@@ -25,7 +25,7 @@
         </Button>
       </StackPanel>
 
-      <Button Grid.Column="1" Command="{Binding OpenWeatherCommand}" MinWidth="150" MinHeight="72" VerticalAlignment="Top">
+      <Button Grid.Column="1" Command="{Binding OpenWeatherCommand}" MinWidth="220" MinHeight="100" VerticalAlignment="Top" Margin="0,-14,0,0">
         <StackPanel Orientation="Horizontal" Spacing="20">
           <Path Classes="glyph" Data="{Binding WeatherIcon}"
                 IsVisible="{Binding WeatherIcon, Converter={x:Static ObjectConverters.IsNotNull}}" />
@@ -33,8 +33,8 @@
         </StackPanel>
       </Button>
 
-      <Button Grid.Column="2" Command="{Binding OpenAlarmsCommand}" HorizontalAlignment="Right" Padding="18,0" MinHeight="72"
-              VerticalAlignment="Top" AutomationProperties.Name="Alarmas">
+      <Button Grid.Column="2" Command="{Binding OpenAlarmsCommand}" HorizontalAlignment="Right" Padding="36,0" MinHeight="100"
+              VerticalAlignment="Top" Margin="0,-14,-18,0" AutomationProperties.Name="Alarmas">
         <StackPanel Orientation="Horizontal" Spacing="12">
           <TextBlock Classes="digits" Text="{Binding NextAlarm}" FontSize="27" FontWeight="SemiBold" VerticalAlignment="Center" />
           <Path Classes="glyph" Data="{x:Static ui:Icons.AlarmClock}" />

@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using Avalonia;
+using Avalonia.Automation.Peers;
+using Avalonia.Automation.Provider;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -25,6 +27,9 @@ public sealed partial class ClockScreen : UserControl
 
     /// <summary>Desde qué distancia entra una página.</summary>
     private const double Entrance = 90;
+
+    /// <summary>Casi 3 milímetros.</summary>
+    private const double NearEnough = 26;
 
     private const double SwipeDistance = 90;
     private const double SwipeSpeed = 500;
@@ -70,7 +75,7 @@ public sealed partial class ClockScreen : UserControl
         clock.PropertyChanged += OnClockChanged;
         AddHandler(PointerPressedEvent, (_, _) => clock.Touched(), RoutingStrategies.Tunnel, handledEventsToo: true);
         AddHandler(PointerReleasedEvent, (_, _) => clock.Touched(), RoutingStrategies.Tunnel, handledEventsToo: true);
-        new Swipes(Stage, Begin).Attach();
+        new Swipes(Stage, Begin, TapNearby).Attach();
 
         _timer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Normal, (_, _) => clock.Refresh());
     }
@@ -171,6 +176,59 @@ public sealed partial class ClockScreen : UserControl
         return pointer == PointerType.Mouse && source.FindAncestorOfType<ScrollViewer>(includeSelf: true) is { } list
             ? new ListDrag(list)
             : null;
+    }
+
+    /// <summary>
+    /// Un dedo no acierta como un ratón: si cae al lado de un botón, cuenta el más cercano. Con la alarma sonando no,
+    /// para no pararla sin querer.
+    /// </summary>
+    private void TapNearby(Point point, Visual source)
+    {
+        if (_clock.Page is RingingViewModel || Startup.IsVisible
+            || source.GetSelfAndVisualAncestors().Any(control => control is Button or IOwnsDrag))
+        {
+            return;
+        }
+
+        var near = (_clock.IsPanelOpen ? (Visual)Sheet : PageHost).GetVisualDescendants().OfType<Button>()
+            .Where(button => button.IsEffectivelyVisible && button.IsEffectivelyEnabled)
+            .Select(button => (Button: button, Distance: DistanceTo(button, point)))
+            .Where(found => found.Distance <= NearEnough)
+            .OrderBy(found => found.Distance)
+            .FirstOrDefault().Button;
+        if (near is null)
+        {
+            return;
+        }
+
+        switch (ControlAutomationPeer.CreatePeerForElement(near))
+        {
+            case IToggleProvider toggle:
+                toggle.Toggle();
+                break;
+            case IInvokeProvider button:
+                button.Invoke();
+                break;
+        }
+    }
+
+    /// <summary>Hasta lo que se ve del botón: en una lista puede estar medio escondido.</summary>
+    private double DistanceTo(Button button, Point point)
+    {
+        var place = PlaceOf(button);
+        if (button.FindAncestorOfType<ScrollViewer>() is { } list)
+        {
+            place = place.Intersect(PlaceOf(list));
+        }
+
+        return place.Width <= 0 || place.Height <= 0
+            ? double.PositiveInfinity
+            : Math.Max(
+                Math.Max(place.Left - point.X, point.X - place.Right),
+                Math.Max(place.Top - point.Y, point.Y - place.Bottom));
+
+        Rect PlaceOf(Visual control) =>
+            control.TransformToVisual(Stage) is { } matrix ? new Rect(control.Bounds.Size).TransformToAABB(matrix) : default;
     }
 
     private void ApplyPalette()

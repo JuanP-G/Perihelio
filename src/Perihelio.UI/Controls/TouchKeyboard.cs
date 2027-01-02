@@ -62,7 +62,7 @@ public sealed class TouchKeyboard : UniformGrid
         Rows = lines.Length;
         foreach (var line in lines)
         {
-            var keys = new Grid { ColumnSpacing = 8 };
+            var keys = new Grid { ColumnSpacing = 6 };
             var isLast = line == lines[^1];
             if (isLast && IsFull && !_hasSigns)
             {

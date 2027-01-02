@@ -5,7 +5,7 @@
              xmlns:vm="using:Perihelio.UI.ViewModels"
              x:Class="Perihelio.UI.Views.StationSearchView"
              x:DataType="vm:StationSearchViewModel" Classes="page">
-  <Grid RowDefinitions="Auto,*,240" Margin="36,20,36,16">
+  <Grid RowDefinitions="Auto,*,256" Margin="36,8,36,4">
     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
@@ -25,7 +25,7 @@
       </ItemsControl.ItemsPanel>
       <ItemsControl.ItemTemplate>
         <DataTemplate DataType="vm:StationRow">
-          <Button Classes="row" Command="{Binding Play}" MinHeight="58" CornerRadius="24" Padding="17,0">
+          <Button Classes="row" Command="{Binding Play}" MinHeight="64" CornerRadius="24" Padding="17,0">
             <StackPanel VerticalAlignment="Center">
               <TextBlock Classes="text" Text="{Binding Station.Name}" TextTrimming="CharacterEllipsis" />
               <TextBlock Classes="note" Text="{Binding Note}" TextTrimming="CharacterEllipsis" />
@@ -35,6 +35,6 @@
       </ItemsControl.ItemTemplate>
     </ItemsControl>
 
-    <c:TouchKeyboard Grid.Row="2" Command="{Binding PressCommand}" />
+    <c:TouchKeyboard Grid.Row="2" Margin="-28,0" Command="{Binding PressCommand}" />
   </Grid>
 </UserControl>

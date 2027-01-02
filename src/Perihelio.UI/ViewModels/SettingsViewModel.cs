@@ -169,6 +169,8 @@ public sealed partial class UpdatesViewModel(IUpdater updater, Preferences prefe
         UpdateState.Installing => "Instalando…",
         UpdateState.Installed => "Lista para reiniciar",
         UpdateState.Discarded => "La última no funcionó",
+        // Antes de la primera no falla nada: es que no hay otra.
+        UpdateState.Failed when updater.Problem == UpdateProblem.NothingPublished => "Al día",
         UpdateState.Failed => "No se ha podido buscar",
         UpdateState.InstallFailed => "No se ha podido instalar",
         _ => "Sin comprobar",

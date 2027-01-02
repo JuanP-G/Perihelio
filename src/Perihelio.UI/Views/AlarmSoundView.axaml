@@ -9,12 +9,12 @@
       <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="12" />
     </ItemsPanelTemplate>
     <DataTemplate x:Key="Sound" DataType="vm:SoundRow">
-      <Button Classes="quiet" Classes.main="{Binding IsChosen}" Command="{Binding Choose}" CornerRadius="24" MinHeight="72"
+      <Button Classes="quiet" Classes.main="{Binding IsChosen}" Command="{Binding Choose}" CornerRadius="24" MinHeight="84"
               HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" FontWeight="Normal" Content="{Binding Name}" />
     </DataTemplate>
   </UserControl.Resources>
   <Grid RowDefinitions="Auto,*">
-    <Grid ColumnDefinitions="Auto,Auto,*" Margin="36,20,36,16">
+    <Grid ColumnDefinitions="Auto,Auto,*" Margin="36,10,36,10">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
       </Button>
@@ -31,7 +31,7 @@
           <TextBlock Classes="head" Text="Radio" Margin="24,0,0,0" />
           <ItemsControl ItemsSource="{Binding Stations}" ItemsPanel="{StaticResource TwoColumns}" ItemTemplate="{StaticResource Sound}"
                         IsVisible="{Binding Stations.Count}" />
-          <Button Classes="quiet" Command="{Binding SearchCommand}" Content="Buscar emisora" CornerRadius="24" MinHeight="72"
+          <Button Classes="quiet" Command="{Binding SearchCommand}" Content="Buscar emisora" CornerRadius="24" MinHeight="84"
                   HorizontalAlignment="Stretch" />
         </StackPanel>
       </StackPanel>

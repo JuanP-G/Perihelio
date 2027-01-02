@@ -6,7 +6,7 @@
              x:Class="Perihelio.UI.Views.SettingsView"
              x:DataType="vm:SettingsViewModel" Classes="page">
   <Grid RowDefinitions="Auto,*">
-    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,10,36,10">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
       </Button>
@@ -50,8 +50,8 @@
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
             <c:LevelSlider Value="{Binding AlarmVolume}" Minimum="{Binding MinimumAlarmVolume}" Icon="{x:Static ui:Icons.AlarmClock}"
                            AutomationProperties.Name="Volumen de la alarma" />
-            <Button Grid.Column="1" Classes="quiet" Command="{Binding TestCommand}" Content="{Binding TestText}" Width="140"
-                    Height="76" CornerRadius="24" Padding="0" />
+            <Button Grid.Column="1" Classes="quiet" Command="{Binding TestCommand}" Content="{Binding TestText}" Width="160"
+                    Height="84" CornerRadius="24" Padding="0" />
           </Grid>
         </StackPanel>
         <StackPanel>

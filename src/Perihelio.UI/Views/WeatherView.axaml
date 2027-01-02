@@ -5,7 +5,7 @@
              x:Class="Perihelio.UI.Views.WeatherView"
              x:DataType="vm:WeatherViewModel" Classes="page">
   <Grid RowDefinitions="Auto,*">
-    <Grid ColumnDefinitions="Auto,*,Auto" Margin="36,20,36,16">
+    <Grid ColumnDefinitions="Auto,*,Auto" Margin="36,10,36,10">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
       </Button>

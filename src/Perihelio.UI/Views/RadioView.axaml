@@ -7,19 +7,18 @@
              x:Class="Perihelio.UI.Views.RadioView"
              x:DataType="vm:RadioViewModel" Classes="page">
   <Grid ColumnDefinitions="290,*">
-    <Grid RowDefinitions="Auto,*,Auto" Margin="36,20,0,36">
-      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="36,10,0,20">
+      <Grid ColumnDefinitions="Auto,*,Auto">
         <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
           <Path Data="{x:Static ui:Icons.Back}" />
         </Button>
-        <TextBlock Grid.Column="1" Classes="title" Text="Radio" />
         <Button Grid.Column="2" Classes="round" Command="{Binding SearchCommand}" AutomationProperties.Name="Buscar una emisora">
           <Path Data="{x:Static ui:Icons.Search}" />
         </Button>
       </Grid>
 
       <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="6">
-        <TextBlock Classes="note" Text="{Binding State}" MinHeight="26" TextWrapping="Wrap" />
+        <TextBlock Classes="note" Text="{Binding State}" MinHeight="24" TextWrapping="Wrap" />
         <TextBlock Classes="station" Classes.long="{Binding IsLongName}" Text="{Binding Name}"
                    t:Motion.Move="Fade" t:Motion.State="{Binding Name}" />
         <TextBlock Classes="note" Text="{Binding About}" TextWrapping="Wrap" MaxLines="2" />
@@ -27,7 +26,7 @@
 
       <StackPanel Grid.Row="2" Spacing="12" IsVisible="{Binding HasStation}">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-          <ToggleButton IsChecked="{Binding IsOn}" HorizontalAlignment="Stretch" Padding="0">
+          <ToggleButton IsChecked="{Binding IsOn}" MinHeight="80" HorizontalAlignment="Stretch" Padding="0">
             <StackPanel Orientation="Horizontal" Spacing="10">
               <Path Data="{x:Static ui:Icons.Power}" t:Motion.Move="Draw" t:Motion.State="{Binding IsOn}" />
               <TextBlock Text="{Binding Switch}" VerticalAlignment="Center" t:Motion.Move="Fade" t:Motion.State="{Binding IsOn}" />
@@ -39,7 +38,7 @@
                   t:Motion.Move="Beat" t:Motion.State="{Binding IsFavorite}" />
           </Button>
         </Grid>
-        <Button Classes="quiet timer" Classes.on="{Binding IsSleepOn}" Command="{Binding ChooseSleepCommand}" HorizontalAlignment="Stretch" Padding="0" FontSize="21">
+        <Button Classes="quiet timer" Classes.on="{Binding IsSleepOn}" Command="{Binding ChooseSleepCommand}" HorizontalAlignment="Stretch" Padding="0" MinHeight="80" FontSize="21">
           <StackPanel Orientation="Horizontal" Spacing="10">
             <Path Data="{x:Static ui:Icons.Timer}" IsVisible="{Binding !IsSleepOn}" />
             <TextBlock Text="{Binding Sleep}" VerticalAlignment="Center" t:Motion.Move="Fade" t:Motion.State="{Binding Sleep}" />
@@ -48,10 +47,10 @@
       </StackPanel>
     </Grid>
 
-    <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="20,20,0,0" IsVisible="{Binding !IsChoosingSleep}"
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="20,10,0,0" IsVisible="{Binding !IsChoosingSleep}"
           t:Motion.Enter="0,-40">
-      <c:TabPill Tabs="{Binding #Tabs}" Index="{Binding ShownGroup}" Fill="{DynamicResource Card}" Margin="0,6,0,18" />
-      <ItemsControl Name="Tabs" ItemsSource="{Binding Groups}" Margin="0,6,0,18">
+      <c:TabPill Tabs="{Binding #Tabs}" Index="{Binding ShownGroup}" Fill="{DynamicResource Card}" Margin="0,4,0,10" />
+      <ItemsControl Name="Tabs" ItemsSource="{Binding Groups}" Margin="0,4,0,10">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
             <StackPanel Orientation="Horizontal" />
@@ -81,7 +80,7 @@
               <TextBlock Classes="head" Text="{Binding Text}" Margin="17,14,0,8" />
             </DataTemplate>
             <DataTemplate DataType="vm:AreaRow">
-              <Button Classes="row station" Command="{Binding Open}" MinHeight="76" CornerRadius="24" Padding="17,0">
+              <Button Classes="row station" Command="{Binding Open}" MinHeight="84" CornerRadius="24" Padding="17,0">
                 <Grid ColumnDefinitions="*,Auto">
                   <StackPanel VerticalAlignment="Center">
                     <TextBlock Classes="text" Text="{Binding Name}" />
@@ -92,7 +91,7 @@
               </Button>
             </DataTemplate>
             <DataTemplate DataType="vm:AreaTitleRow">
-              <Button Classes="row" Command="{Binding Leave}" MinHeight="64" CornerRadius="24" Padding="9,0">
+              <Button Classes="row" Command="{Binding Leave}" MinHeight="80" CornerRadius="24" Padding="9,0">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                   <Path Data="{x:Static ui:Icons.Back}" />
                   <TextBlock Text="{Binding Name}" FontWeight="Medium" VerticalAlignment="Center" />
@@ -100,7 +99,7 @@
               </Button>
             </DataTemplate>
             <DataTemplate DataType="vm:StationRow">
-              <Button Classes="row station" Classes.on="{Binding IsPlaying}" Command="{Binding Play}" MinHeight="76" CornerRadius="24"
+              <Button Classes="row station" Classes.on="{Binding IsPlaying}" Command="{Binding Play}" MinHeight="84" CornerRadius="24"
                       Padding="17,0">
                 <Grid ColumnDefinitions="*,Auto">
                   <StackPanel VerticalAlignment="Center">
@@ -116,7 +115,7 @@
       </ScrollViewer>
     </Grid>
 
-    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="20,28,36,36" IsVisible="{Binding IsChoosingSleep}"
+    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="20,24,36,20" IsVisible="{Binding IsChoosingSleep}"
           t:Motion.Enter="0,40">
       <StackPanel Spacing="6">
         <TextBlock Classes="title" Text="¿Cuándo se apaga la radio?" />

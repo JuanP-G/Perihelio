@@ -28,9 +28,11 @@ public interface IDrag
 /// ahí el gesto se queda con el dedo, y el botón que hubiera debajo ya no se pulsa.
 /// </summary>
 /// <param name="begin">Decide qué arrastrar, o null si ese gesto no hace nada.</param>
-internal sealed class Swipes(Control stage, Func<Point, Vector, Visual, PointerType, IDrag?> begin)
+/// <param name="tap">Un toque que no ha acabado en arrastre: dónde y sobre qué.</param>
+internal sealed class Swipes(Control stage, Func<Point, Vector, Visual, PointerType, IDrag?> begin, Action<Point, Visual> tap)
 {
-    private const double Threshold = 14;
+    /// <summary>Casi 3 milímetros: la yema del dedo rueda un poco al pulsar, y eso no es deslizar.</summary>
+    private const double Threshold = 26;
 
     private readonly Stopwatch _watch = Stopwatch.StartNew();
     private Visual? _source;
@@ -101,9 +103,15 @@ internal sealed class Swipes(Control stage, Func<Point, Vector, Visual, PointerT
 
     private void OnReleased(object? sender, PointerReleasedEventArgs e)
     {
+        var source = _source;
         _source = null;
         if (_drag is null)
         {
+            if (source is not null)
+            {
+                tap(_start, source);
+            }
+
             return;
         }
 

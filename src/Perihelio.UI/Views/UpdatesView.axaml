@@ -6,7 +6,7 @@
              x:Class="Perihelio.UI.Views.UpdatesView"
              x:DataType="vm:UpdatesViewModel" Classes="page">
   <Grid RowDefinitions="Auto,*,Auto">
-    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,8">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,10,36,4">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
       </Button>
@@ -34,7 +34,7 @@
       <ProgressBar Grid.Row="2" Value="{Binding Progress, Mode=OneWay}" Maximum="1" IsVisible="{Binding IsWorking}" Margin="0,16,0,8" />
       <TextBlock Grid.Row="3" Classes="note" Text="{Binding Detail}" TextWrapping="Wrap" Margin="0,8,0,0" />
     </Grid>
-    <Border Grid.Row="2" Classes="card" Margin="36,0,36,36">
+    <Border Grid.Row="2" Classes="card" Margin="36,0,36,28">
       <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="84">
             <Path Data="{x:Static ui:Icons.Moon}" Margin="24,0,20,0" />
             <StackPanel Grid.Column="1" VerticalAlignment="Center">

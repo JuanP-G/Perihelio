@@ -6,7 +6,7 @@
              x:Class="Perihelio.UI.Views.AlarmEditView"
              x:DataType="vm:AlarmEditViewModel" Classes="page">
   <Grid RowDefinitions="Auto,*,Auto">
-    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,10,36,10">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
       </Button>
@@ -23,29 +23,29 @@
       <c:NumberWheel Value="{Binding Minute}" Count="60" Width="180" AutomationProperties.Name="Minutos" />
     </StackPanel>
 
-    <StackPanel Grid.Row="2" Spacing="12" Margin="36,12,36,24">
-      <Grid ColumnDefinitions="496,*" ColumnSpacing="24">
+    <StackPanel Grid.Row="2" Spacing="10" Margin="36,8,36,16">
+      <Grid ColumnDefinitions="540,*" ColumnSpacing="16">
         <TextBlock Classes="note" Text="{Binding Repeats}" HorizontalAlignment="Center" />
         <TextBlock Grid.Column="1" Classes="note" Text="Suena con" HorizontalAlignment="Center" />
       </Grid>
-      <Grid ColumnDefinitions="496,*" ColumnSpacing="24">
+      <Grid ColumnDefinitions="540,*" ColumnSpacing="16">
       <ItemsControl ItemsSource="{Binding Days}">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
-            <StackPanel Orientation="Horizontal" Spacing="8" />
+            <StackPanel Orientation="Horizontal" Spacing="6" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
           <DataTemplate DataType="vm:DayToggleViewModel">
-            <ToggleButton Content="{Binding Letter}" IsChecked="{Binding IsOn}" Width="64" Height="64" Padding="0" />
+            <ToggleButton Content="{Binding Letter}" IsChecked="{Binding IsOn}" Width="72" Height="84" Padding="0" CornerRadius="36" />
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <Button Grid.Column="1" Classes="quiet" Command="{Binding ChooseSoundCommand}" Height="64" CornerRadius="32" Padding="18,0"
+      <Button Grid.Column="1" Classes="quiet" Command="{Binding ChooseSoundCommand}" Height="84" Padding="10,0"
               HorizontalAlignment="Stretch" AutomationProperties.Name="Sonido de la alarma">
-        <StackPanel Orientation="Horizontal" Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="6">
           <Path Data="{x:Static ui:Icons.Speaker}" />
-          <TextBlock Text="{Binding Sound}" MaxWidth="126" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding Sound}" MaxWidth="114" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
         </StackPanel>
       </Button>
       </Grid>

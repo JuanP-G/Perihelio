@@ -6,7 +6,7 @@
              x:Class="Perihelio.UI.Views.CityListView"
              x:DataType="vm:CityListViewModel" Classes="page">
   <Grid RowDefinitions="Auto,*">
-    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,20,36,16">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="36,10,36,10">
       <Button Classes="round" Command="{Binding BackCommand}" AutomationProperties.Name="Volver">
         <Path Data="{x:Static ui:Icons.Back}" />
       </Button>
@@ -22,7 +22,7 @@
         <ItemsControl.ItemTemplate>
           <DataTemplate DataType="vm:CityRow">
             <Button Classes="quiet" Classes.main="{Binding IsChosen}" Command="{Binding Choose}" CornerRadius="24"
-                    MinHeight="72" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" FontWeight="Normal"
+                    MinHeight="84" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" FontWeight="Normal"
                     Content="{Binding Name}" />
           </DataTemplate>
         </ItemsControl.ItemTemplate>

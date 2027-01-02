@@ -2,6 +2,13 @@
 
 Lo que se lee en el reloj antes de instalar cada versión. La primera es la más nueva. Una frase corta por línea.
 
+## 0.5.0
+
+- Botones más grandes, pensados para el dedo
+- Si tocas justo al lado de un botón, también cuenta
+- Mover un poco el dedo al pulsar ya no cancela el toque
+- Teclado más ancho para el wifi y el buscador
+
 ## 0.4.0
 
 - Toca los grados: el tiempo por horas y de los próximos días

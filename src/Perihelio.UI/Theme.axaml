@@ -5,6 +5,7 @@
   <!--
     Las medidas de todo el reloj. Márgenes de 36 a los lados, separaciones múltiplos de 4 y dos radios:
     24 para tarjetas y barras, y redondo del todo para botones.
+    Botones de 84: la pantalla tiene 9 píxeles por milímetro y un dedo necesita unos 9 milímetros.
     Letra: 227 la hora, 44 lo que la acompaña, 30 títulos, 25 texto y 21 notas. Más pequeño no se lee
     desde la cama en una pantalla de 4 pulgadas.
     Iconos: dibujados sobre 32×32 con la misma línea de 2,6.
@@ -18,9 +19,9 @@
       <Setter Property="Foreground" Value="{DynamicResource Ink}" />
       <Setter Property="FontSize" Value="25" />
       <Setter Property="FontWeight" Value="Medium" />
-      <Setter Property="CornerRadius" Value="32" />
+      <Setter Property="CornerRadius" Value="42" />
       <Setter Property="Padding" Value="26,0" />
-      <Setter Property="MinHeight" Value="64" />
+      <Setter Property="MinHeight" Value="84" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="RenderTransform" Value="scale(1)" />
@@ -48,8 +49,8 @@
       </Style>
       <Style Selector="^.round">
         <Setter Property="Background" Value="{DynamicResource Card}" />
-        <Setter Property="Width" Value="64" />
-        <Setter Property="Height" Value="64" />
+        <Setter Property="Width" Value="84" />
+        <Setter Property="Height" Value="84" />
         <Setter Property="Padding" Value="0" />
       </Style>
       <Style Selector="^.row">
@@ -70,7 +71,7 @@
         <Setter Property="FontWeight" Value="Normal" />
       </Style>
       <Style Selector="^.tab">
-        <Setter Property="MinHeight" Value="52" />
+        <Setter Property="MinHeight" Value="76" />
         <Setter Property="Padding" Value="13,0" />
         <Setter Property="FontSize" Value="21" />
         <Setter Property="Foreground" Value="{DynamicResource Muted}" />
@@ -82,7 +83,7 @@
         <Setter Property="Background" Value="{DynamicResource Card}" />
         <Setter Property="CornerRadius" Value="16" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="Margin" Value="0,4" />
+        <Setter Property="Margin" Value="0,3" />
         <Setter Property="MinHeight" Value="0" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
@@ -106,9 +107,9 @@
       <Setter Property="Template">
         <ControlTemplate>
           <!-- El fondo transparente hace que cuente toda la zona, no solo el dibujo. -->
-          <Panel Background="Transparent" Width="112" Height="72">
-            <Border Name="Track" Width="72" Height="42" CornerRadius="21" Background="{DynamicResource Line}">
-              <Ellipse Name="Knob" Width="30" Height="30" Margin="6,0" HorizontalAlignment="Left" RenderTransform="translateX(0px)"
+          <Panel Background="Transparent" Width="128" Height="84">
+            <Border Name="Track" Width="84" Height="48" CornerRadius="24" Background="{DynamicResource Line}">
+              <Ellipse Name="Knob" Width="36" Height="36" Margin="6,0" HorizontalAlignment="Left" RenderTransform="translateX(0px)"
                        Fill="{DynamicResource Muted}" />
             </Border>
           </Panel>
@@ -118,7 +119,7 @@
         <Setter Property="Background" Value="{DynamicResource Accent}" />
       </Style>
       <Style Selector="^:checked /template/ Ellipse#Knob">
-        <Setter Property="RenderTransform" Value="translateX(30px)" />
+        <Setter Property="RenderTransform" Value="translateX(36px)" />
         <Setter Property="Fill" Value="{DynamicResource Surface}" />
       </Style>
       <Style Selector="^:disabled">
@@ -204,7 +205,7 @@
   </Style>
 
   <Style Selector="c|LevelSlider">
-    <Setter Property="Height" Value="76" />
+    <Setter Property="Height" Value="84" />
     <Setter Property="Track" Value="{DynamicResource Card}" />
     <Setter Property="Fill" Value="{DynamicResource Accent}" />
     <Setter Property="OnFill" Value="{DynamicResource Surface}" />
@@ -224,6 +225,10 @@
     <Setter Property="StrokeThickness" Value="2.6" />
     <Setter Property="StrokeLineCap" Value="Round" />
     <Setter Property="StrokeJoin" Value="Round" />
+  </Style>
+  <Style Selector="ui|ClockScreen Button.round Path">
+    <Setter Property="StrokeThickness" Value="2.1" />
+    <Setter Property="RenderTransform" Value="scale(1.25)" />
   </Style>
   <!-- Los de la pantalla principal y las casillas del panel son más grandes, con el mismo grueso de línea a la vista. -->
   <Style Selector="ui|ClockScreen Path.glyph">
