@@ -215,9 +215,12 @@ public sealed class SkyView : Control
         }
     });
 
-    private static RenderTargetBitmap PaintLights(Lights lights, bool isDay) => Paint(LoopWidth, H, context =>
+    private static RenderTargetBitmap PaintLights(Lights lights, Scene scene) => Paint(LoopWidth, H, context =>
     {
-        var color = Color.Parse(isDay ? "#7CCBFA" : "#6F93CC");
+        // Con claros, las luces son de cielo azul. Nublado o con niebla no queda azul por ningún lado.
+        var color = Color.Parse(scene.Sky == Sky.PartlyCloudy
+            ? scene.IsDay ? "#7CCBFA" : "#6F93CC"
+            : scene.IsDay ? "#C3C6C8" : "#7C828C");
         foreach (var light in lights.Spots)
         {
             // Lo que se sale por un lado entra por el otro: así la tira se repite sin que se note el corte.
@@ -286,7 +289,7 @@ public sealed class SkyView : Control
 
     private void DrawLights(DrawingContext context, Lights lights)
     {
-        _lights ??= PaintLights(lights, Scene!.IsDay);
+        _lights ??= PaintLights(lights, Scene!);
 
         // En píxeles enteros: es copiar una imagen, sin recalcular nada.
         var shift = Math.Floor(Wrap(Seconds * lights.Speed, LoopWidth));

@@ -24,16 +24,17 @@ public sealed record Palette(
         Line: Color.Parse("#3A120C"), Accent: Color.Parse("#DB4731"), Heart: Color.Parse("#DB4731"),
         Sun: Color.Parse("#DB4731"));
 
+    /// <summary>Azul, solo con sol. La pantalla del reloj tira a azul, y un gris azulado parece un cielo despejado.</summary>
     private static readonly Dictionary<Sky, Palette> Days = new()
     {
         [Sky.Clear] = OnSky("Soleado", "#2A62C4", "#1784BE"),
         [Sky.PartlyCloudy] = OnSky("Parcialmente soleado", "#2C5CC0", "#137BB8"),
-        [Sky.Cloudy] = OnSky("Nublado", "#445F85", "#54789A"),
-        [Sky.Fog] = OnSky("Niebla", "#56636C", "#65727A"),
-        [Sky.Drizzle] = OnSky("Llovizna", "#335784", "#437696"),
-        [Sky.Rain] = OnSky("Lluvia", "#264570", "#386585"),
-        [Sky.Snow] = OnSky("Nieve", "#426595", "#5682A6"),
-        [Sky.Storm] = OnSky("Tormenta", "#24293F", "#3D4661"),
+        [Sky.Cloudy] = OnSky("Nublado", "#54575B", "#6C7074"),
+        [Sky.Fog] = OnSky("Niebla", "#605F5B", "#72716C"),
+        [Sky.Drizzle] = OnSky("Llovizna", "#454E58", "#5D6872"),
+        [Sky.Rain] = OnSky("Lluvia", "#343D48", "#4A5663"),
+        [Sky.Snow] = OnSky("Nieve", "#5C656E", "#747E88"),
+        [Sky.Storm] = OnSky("Tormenta", "#22252D", "#393E49"),
     };
 
     private static readonly Dictionary<Sky, Palette> Nights = Days.ToDictionary(

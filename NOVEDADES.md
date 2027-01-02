@@ -8,6 +8,7 @@ Lo que se lee en el reloj antes de instalar cada versión. La primera es la más
 - Si tocas justo al lado de un botón, también cuenta
 - Mover un poco el dedo al pulsar ya no cancela el toque
 - Teclado más ancho para el wifi y el buscador
+- Nublado, con niebla o lloviendo, el cielo ya no se ve azul
 
 ## 0.4.0
 

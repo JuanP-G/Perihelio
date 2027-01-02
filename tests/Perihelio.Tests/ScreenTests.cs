@@ -1202,6 +1202,27 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         Assert.Contains("Buscar", screen.Texts());
     });
 
+    [Theory]
+    [InlineData(Sky.Cloudy)]
+    [InlineData(Sky.Fog)]
+    public Task Without_sun_the_sky_is_grey(Sky sky) => Run(() =>
+    {
+        var screen = new Screen(ManualTime.At(2026, 12, 30, 10, 9), 300, []);
+        screen.Weather.Set(new WeatherReport(12, sky, true, screen.Time.Now));
+        foreach (var seconds in new[] { 0, 20, 45 })
+        {
+            screen.Sky.Seconds = seconds;
+            using var frame = screen.Frame();
+            foreach (var x in new[] { 30, 250, 500, 770 })
+            {
+                var color = Brightest(frame, new PixelRect(x, 400, 20, 20));
+                Assert.InRange(Math.Max(color.R, Math.Max(color.G, color.B)) - Math.Min(color.R, Math.Min(color.G, color.B)), 0, 20);
+            }
+        }
+
+        return Task.CompletedTask;
+    });
+
     /// <summary>Un dedo cae al lado de los botones y se mueve un poco al pulsar.</summary>
     [Theory]
     [InlineData(false)]
