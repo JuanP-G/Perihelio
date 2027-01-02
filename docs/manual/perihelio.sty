@@ -1,0 +1,118 @@
+% Estilo común del manual técnico de Perihelio, en español y en inglés.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{perihelio}[2027/01/02 Manual tecnico de Perihelio]
+\PassOptionsToPackage{obeyspaces,spaces,hyphens}{url}
+
+% ---------- Letra y página ----------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{libertinus}
+\RequirePackage{inter}
+\RequirePackage[scaled=0.82]{beramono}
+\RequirePackage{microtype}
+\RequirePackage[a4paper,top=2.7cm,bottom=2.4cm,left=2.4cm,right=2.4cm,headheight=15pt]{geometry}
+\RequirePackage{parskip,graphicx,float,array,tabularx,booktabs,xltabular,enumitem,needspace}
+\RequirePackage[table]{xcolor}
+\RequirePackage{fancyhdr,lastpage,titlesec,caption,listings}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shadings}
+\RequirePackage[hidelinks,unicode]{hyperref}
+\RequirePackage[all]{hypcap}
+\RequirePackage{etoolbox}
+% Sitio en el índice para los números de dos cifras.
+\patchcmd{\l@chapter}{1.5em}{1.9em}{}{}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.9em}{2.7em}}
+
+\setlist{nosep,leftmargin=1.5em}
+\setlist[itemize,1]{label=\textcolor{cielo}{\textbullet}}
+\emergencystretch=3em
+\raggedbottom
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.75}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Colores: los del propio reloj ----------
+\definecolor{cielo}{HTML}{2C5CC0}
+\definecolor{cielodos}{HTML}{137BB8}
+\definecolor{noche}{HTML}{0C162D}
+\definecolor{sol}{HTML}{FFC652}
+\definecolor{claro}{HTML}{E8F0FA}
+\definecolor{gris}{HTML}{5B6470}
+\definecolor{grisclaro}{HTML}{F4F6F9}
+\definecolor{verde}{HTML}{2E7D4F}
+\definecolor{verdeclaro}{HTML}{DDF1E3}
+\definecolor{ambar}{HTML}{9A5B00}
+\definecolor{ambarclaro}{HTML}{FFF2D6}
+\definecolor{rojo}{HTML}{A8322A}
+\definecolor{rojoclaro}{HTML}{F8E0DD}
+
+% ---------- Títulos, cabecera y pie ----------
+\titleformat{\chapter}[hang]{\huge\bfseries\sffamily\color{noche}}{\textcolor{cielo}{\thechapter}}{0.6em}{}[{\color{cielo}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-14pt}{18pt}
+\titleformat{\section}{\Large\bfseries\sffamily\color{cielo}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{noche}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.5em}
+\captionsetup{font=small,labelfont={bf,sf,color=cielo},labelsep=period,skip=6pt}
+\newcommand{\doctitulo}{}\newcommand{\docversion}{}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\sffamily\color{gris}\doctitulo}
+\fancyhead[R]{\small\sffamily\color{gris}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\color{gris}\docversion}
+\fancyfoot[R]{\small\sffamily\color{gris}\thepage\,/\,\pageref*{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\small\sffamily\color{gris}\docversion}\fancyfoot[R]{\small\sffamily\color{gris}\thepage\,/\,\pageref*{LastPage}}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter. #1}{}}
+
+% Los apéndices son cortos y van seguidos.
+\newcommand{\apendices}{\appendix\clearpage\titleclass{\chapter}{straight}\titlespacing*{\chapter}{0pt}{26pt}{12pt}}
+
+% ---------- Texto ----------
+\DeclareUrlCommand\cod{\urlstyle{tt}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\cab}[1]{\textcolor{white}{\textbf{\sffamily\small #1}}}
+\newcommand{\filacab}{\rowcolor{noche}}
+\newcommand{\sello}[3]{{\setlength{\fboxsep}{2pt}\colorbox{#1}{\textcolor{#2}{\sffamily\bfseries\scriptsize #3}}}}
+\newcommand{\recuadro}[4]{\par\medskip\noindent{\setlength{\fboxsep}{7pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}%
+  \textbf{\sffamily\textcolor{#2}{#3}}\enspace #4\end{minipage}}}\par\medskip}
+\newcommand{\nota}[2]{\recuadro{claro}{cielo}{#1}{#2}}
+\newcommand{\aviso}[2]{\recuadro{ambarclaro}{ambar}{#1}{#2}}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{grisclaro},frame=single,rulecolor=\color{cielo!30},
+  columns=fullflexible,keepspaces=true,showstringspaces=false,xleftmargin=4pt,xrightmargin=4pt,aboveskip=9pt,belowskip=7pt,
+  breaklines=true,literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+\newcommand{\captura}[3]{\begin{minipage}[t]{#1}\centering\includegraphics[width=\linewidth]{#2}\par\smallskip{\small\sffamily\color{gris}#3}\end{minipage}}
+
+% ---------- Logo y portada ----------
+\newcommand{\logo}[1]{\begin{tikzpicture}[scale=#1]
+  \fill[noche,rounded corners=#1*15pt] (-0.96,-0.96) rectangle (0.96,0.96);
+  \begin{scope}[scale=0.015,rotate=40]
+    \draw[white,line width=#1*2.35pt,line cap=round] (17.34:41 and 35.5) arc[start angle=17.34,end angle=342.66,x radius=41,y radius=35.5];
+    \fill[sol] (20.5,0) circle (10); \fill[white] (41,0) circle (6.5);
+  \end{scope}\end{tikzpicture}}
+% \portada{título}{subtítulo}{datos}
+\newcommand{\portada}[3]{\begin{titlepage}
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[top color=cielo,bottom color=cielodos] (current page.north west) rectangle ($(current page.south east)+(0,11.2)$);
+    \node[anchor=north west,inner sep=0] at ($(current page.north west)+(2.4,-2.2)$) {\logo{1}};
+    \node[anchor=west,white,font=\sffamily\bfseries\LARGE] at ($(current page.north west)+(4.8,-3.15)$) {Perihelio};
+    \node[anchor=north west,white,align=left,font=\sffamily\bfseries\fontsize{34}{40}\selectfont] at ($(current page.north west)+(2.2,-5.6)$) {#1};
+    \node[anchor=north west,white,align=left,text width=15.5cm,execute at begin node={\hyphenpenalty10000\relax},font=\sffamily\Large] at ($(current page.north west)+(2.25,-7.6)$) {#2};
+    \node[inner sep=5pt,fill=noche,rounded corners=9pt] at ($(current page.south)+(0,12.6)$) {\includegraphics[width=12cm]{img/hora.png}};
+    \node[anchor=south west,align=left,font=\sffamily,text=noche] at ($(current page.south west)+(2.2,2.2)$) {#3};
+  \end{tikzpicture}\null\end{titlepage}}
+
+% ---------- Diagramas ----------
+\tikzset{
+  dia/.style={font=\sffamily\footnotesize,execute at begin node={\hyphenpenalty10000\exhyphenpenalty10000\relax},>={Stealth[length=5pt]}},
+  pieza/.style={draw=cielo!70,fill=claro,rounded corners=3pt,align=center,inner sep=5pt,minimum height=0.9cm},
+  ajena/.style={draw=gris!70,fill=grisclaro,rounded corners=3pt,align=center,inner sep=5pt,minimum height=0.9cm},
+  buena/.style={draw=verde,fill=verdeclaro,rounded corners=3pt,align=center,inner sep=5pt,minimum height=0.9cm},
+  ojo/.style={draw=ambar,fill=ambarclaro,rounded corners=3pt,align=center,inner sep=5pt,minimum height=0.9cm},
+  mala/.style={draw=rojo,fill=rojoclaro,rounded corners=3pt,align=center,inner sep=5pt,minimum height=0.9cm},
+  oscura/.style={draw=noche,fill=noche,text=white,rounded corners=3pt,align=center,inner sep=5pt,minimum height=0.9cm},
+  flecha/.style={->,draw=gris!90!black,line width=0.7pt},
+  depende/.style={->,draw=gris!90!black,densely dashed},
+  etq/.style={font=\sffamily\scriptsize,text=gris!80!black,fill=white,inner sep=1.5pt,align=center},
+}
+\endinput

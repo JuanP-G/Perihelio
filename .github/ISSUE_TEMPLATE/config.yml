@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Fallo de seguridad · Security flaw
+    url: https://github.com/JuanP-G/Perihelio/blob/main/SECURITY.md
+    about: Cómo avisar sin hacerlo público · How to report it privately

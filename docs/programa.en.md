@@ -6,7 +6,7 @@ It is `src/Perihelio.Device`: the same interface as the simulator, but drawn str
 desktop. It works with Xiaomi's original kernel, the one in [the clock's system](sistema.en.md), and with the modern kernel that
 [How it will be installed](instalacion.en.md) talks about.
 
-> It has not been started on the clock yet. What is said of the original kernel was measured with [the first test](prueba.en.md);
+> It works on a real clock with the original kernel, which was measured with [the first test](prueba.en.md);
 > what is said of the modern one comes from its description of the device.
 
 ## Where everything comes from

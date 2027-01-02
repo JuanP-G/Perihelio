@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper,openany]{report}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{perihelio}
+\renewcommand{\doctitulo}{Perihelio · Manual técnico}
+\renewcommand{\docversion}{Edición 1.0 · Perihelio 0.6.0}
+\hypersetup{pdftitle={Perihelio: manual técnico},pdfauthor={JuanP-G},pdfsubject={Sistema propio para el Xiaomi Mi Smart Clock X04G}}
+\newcommand{\real}{\sello{verdeclaro}{verde}{EN EL RELOJ}}
+\newcommand{\imitado}{\sello{claro}{cielo}{IMITADO}}
+\newcommand{\enpc}{\sello{grisclaro}{gris}{EN EL PC}}
+\newcommand{\pendiente}{\sello{ambarclaro}{ambar}{SIN ESTRENAR}}
+\begin{document}
+\portada{Manual técnico}{Cómo está hecho, cómo se monta y cómo se mantiene un sistema propio para el Xiaomi Mi Smart Clock}{%
+\begin{tabular}{@{}ll}
+\textbf{Edición} & 1.0, 2 de enero de 2027\\
+\textbf{Describe} & Perihelio 0.6.0, para el modelo X04G\\
+\textbf{Responsable} & JuanP-G\\
+\textbf{Código} & \href{https://github.com/JuanP-G/Perihelio}{github.com/JuanP-G/Perihelio}\\
+\textbf{Licencia} & MIT. Proyecto sin relación con Xiaomi\\
+\end{tabular}}
+
+\tableofcontents
+
+% =====================================================================
+\chapter*{Sobre este manual}
+\addcontentsline{toc}{chapter}{Sobre este manual}\markboth{Sobre este manual}{}
+
+Explica Perihelio entero: qué ocurre desde que se enchufa el reloj hasta que suena una alarma, por qué se hizo así y qué falta. El capítulo~\ref{cap:resumen} se entiende sin saber programar. Los demás van de abajo arriba: aparato, arranque, programa, actualizaciones y operación.
+
+Las guías con cada orden paso a paso están en la carpeta \cod{docs} del repositorio. Si este manual y el código no coinciden, manda el código.
+
+\section*{Hasta dónde está comprobado}
+
+Un sistema puede funcionar en un PC y fallar en el aparato. Por eso las afirmaciones importantes llevan una marca:
+
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\real & Se ha visto funcionar o se ha medido en un X04G de verdad.\\
+\imitado & Funciona en un procesador ARM imitado con QEMU, con las mismas imágenes que se graban, pero con otro núcleo.\\
+\enpc & Comprobado con pruebas automáticas o con el simulador.\\
+\pendiente & Está hecho y probado fuera del reloj, pero no consta todavía en uno de verdad.\\
+\end{tabularx}
+
+\section*{Cambios del documento}
+
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule\textbf{Edición} & \textbf{Fecha} & \textbf{Qué cambia}\\\midrule
+1.0 & 2 de enero de 2027 & Primera edición, con Perihelio 0.6.0.\\\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\chapter{Perihelio en pocas páginas}\label{cap:resumen}
+
+\section{Qué es}
+
+El Xiaomi Mi Smart Clock es un reloj de mesilla con pantalla táctil. De fábrica lleva Android 10 y la pantalla de Google Assistant. Perihelio lo sustituye por un sistema que hace lo que se le pide a un despertador: \textbf{hora, tiempo, alarmas y radio}. Sin cuentas, sin asistente y sin usar los micrófonos.
+
+El perihelio es el punto en el que la Tierra pasa más cerca del Sol, a primeros de enero. Es lo que dibuja el logo.
+
+\begin{figure}[H]\centering
+\captura{0.485\linewidth}{img/panel.png}{El panel: brillo, volumen y accesos}\hfill
+\captura{0.485\linewidth}{img/radio.png}{Más de 900 emisoras españolas}\par\medskip
+\captura{0.485\linewidth}{img/tiempo.png}{El tiempo por horas y por días}\hfill
+\captura{0.485\linewidth}{img/a-oscuras.png}{De noche, rojo sobre negro}
+\caption{Cuatro pantallas de Perihelio, sacadas de las pruebas}
+\end{figure}
+
+\section{De qué está hecho}
+
+Un sistema es una pila de capas, y cada una usa solo la de debajo (figura~\ref{fig:capas}). Solo una parte está escrita para este proyecto. Lo demás se aprovecha, porque rehacerlo no aportaría nada.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[dia,capa/.style={minimum width=10.6cm,text width=10.1cm,minimum height=1.15cm}]
+\node[pieza,capa] (ui) {\textbf{Perihelio}\\hora, tiempo, alarmas, radio, ajustes y actualizaciones · C\# y Avalonia};
+\node[pieza,capa,below=2mm of ui] (arr) {\textbf{El arranque propio}\\un programa en C y cinco guiones: abren el sistema, el wifi y el altavoz};
+\node[ajena,capa,below=2mm of arr] (alp) {\textbf{Alpine Linux}, lo mínimo\\órdenes básicas, sonido, wifi y \textsf{ffmpeg} para la radio};
+\node[ajena,capa,below=2mm of alp] (nuc) {\textbf{Núcleo de Xiaomi}, Linux 4.14\\sabe manejar la pantalla, el táctil, el sensor y el chip del wifi};
+\node[ajena,capa,below=2mm of nuc] (car) {\textbf{Cargador de MediaTek}\\lo primero que se ejecuta. No se toca nunca};
+\node[oscura,capa,below=2mm of car] (hw) {\textbf{El aparato}: X04G, procesador MediaTek MT8167};
+\node[anchor=west,align=left,text=cielo] at ($(ui.east)!0.5!(arr.east)+(0.25,0)$) {\textbf{Propio}};
+\node[anchor=west,align=left,text=gris] at ($(alp.east)+(0.25,0)$) {\textbf{Libre}};
+\node[anchor=west,align=left,text=gris] at ($(nuc.east)!0.5!(car.east)+(0.25,0)$) {\textbf{De fábrica}};
+\end{tikzpicture}
+\caption{Las capas del sistema}\label{fig:capas}
+\end{figure}
+
+\section{Qué pasa al enchufarlo}
+
+\begin{enumerate}
+\item El cargador de fábrica abre la zona de arranque, donde están el núcleo de Xiaomi y el arranque propio.
+\item El arranque comprueba que el sistema guardado está entero y lo abre \textbf{en la memoria}, no en el disco.
+\item Abre Perihelio. En el primer registro del reloj, a los 14~segundos de encender. \real
+\item Enciende el wifi, pide la hora por internet y el reloj queda listo.
+\end{enumerate}
+
+Trabajar en la memoria es la decisión que más se nota: como el sistema grabado no se modifica al usarlo, \textbf{un corte de luz no lo puede dejar a medias}. En el disco solo se escriben los datos y las versiones nuevas.
+
+\section{Las cifras}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{Y L{4.6cm} L{4.2cm}}
+\filacab\cab{Medida} & \cab{Valor} & \cab{Dónde}\\
+De encender a abrir Perihelio & 14 s & \real\ (0.3.0)\\
+Memoria libre con Perihelio en marcha & 723 a 746 MB de 1 GB & \real\ (0.3.0, 27 min)\\
+Temperatura del procesador en uso & 33 a 38 °C & \real\ (0.3.0, 27 min)\\
+Sistema Linux, sin Perihelio & 81 MB abierto, 42 MB comprimido & \enpc\\
+Paquete de Perihelio & 24 MB & \enpc\\
+Retraso añadido a la SER respecto al directo & de 31 a 5 s & \enpc\\
+Código del proyecto & unas 19\,000 líneas, 5\,800 de ellas de pruebas & \enpc\\
+\bottomrule
+\end{tabularx}
+\caption{Cifras principales. Las del reloj salen del único registro largo guardado, con la versión 0.3.0}
+\end{table}
+
+% =====================================================================
+\chapter{El aparato}
+
+\section{Piezas}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{3.6cm} Y}
+\filacab\cab{Pieza} & \cab{Cuál es}\\
+Procesador & MediaTek MT8167, 4 núcleos Cortex-A35 a 1,5 GHz\\
+Memoria & 1 GB de RAM y 3,7 GB de almacenamiento eMMC\\
+Pantalla & 4 pulgadas, 480×800 montada en vertical, controlador JD9161Z\\
+Táctil & TLSC6x, dos dedos. Da las coordenadas ya tumbadas\\
+Sensor de luz & EM3071x: 12 o 13 en una habitación, 1 o 2 tapado\\
+Sonido & Un altavoz con amplificador aparte y dos micrófonos, que no se usan\\
+Radio & Wifi de 2,4 GHz y Bluetooth, del propio procesador y con firmware cerrado\\
+Botones & Volumen + (código 115), volumen $-$ (114) y silencio (248)\\
+Conexión & Micro-USB, para la corriente y para los datos\\
+Batería & \textbf{No tiene}: sin corriente se apaga y pierde la hora\\
+\bottomrule
+\end{tabularx}
+\caption{Piezas del X04G. El origen de cada dato está en \texttt{docs/aparato.md}}
+\end{table}
+
+El sistema de Xiaomi sirve para ocho pantallas distintas, así que otra unidad puede llevar otra.
+
+\section{Lo que impone}
+
+\begin{itemize}
+\item \textbf{Sin batería.} Cualquier corte lo apaga de golpe. Todo lo que se guarda tiene que aguantarlo.
+\item \textbf{Sin gráfica utilizable.} El procesador dibuja cada punto, así que los fondos se mueven lo justo.
+\item \textbf{Núcleo de 32 bits, compilado en 2021.} No recibe parches y no trae algunas funciones que un Linux normal da por hechas.
+\item \textbf{Cargador bloqueado de fábrica.} Solo arranca sistemas de Xiaomi hasta que se desbloquea por cable.
+\end{itemize}
+
+\section{Las zonas del almacenamiento}
+
+El almacenamiento está partido en zonas con nombre. Perihelio ocupa tres de las que usaba Android y deja las demás como estaban (tabla~\ref{tab:zonas}).
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{3.5cm} r Y}
+\filacab\cab{Zona} & \cab{Tamaño} & \cab{Con Perihelio}\\
+\rowcolor{verdeclaro}\cod{boot} & 16 MB & Arranque normal: núcleo original y arranque propio\\
+\rowcolor{verdeclaro}\cod{recovery} & 16 MB & Lo mismo, de reserva: con volumen + y $-$ pulsados\\
+\rowcolor{verdeclaro}\cod{cache} & 128 MB & El sistema comprimido, Perihelio y los datos\\
+\rowcolor{ambarclaro}\cod{seccfg} & 256 KB & Solo cambia al desbloquear\\
+\rowcolor{grisclaro}\cod{super} & & El sistema de Xiaomi, entero. Se leen de él los controladores del wifi\\
+\rowcolor{rojoclaro}\cod{preloader}, \cod{lk}, \cod{tee} & & Arranque de MediaTek. \textbf{No se escribe nunca}\\
+\rowcolor{rojoclaro}\cod{nvram}, \cod{nvdata}, \cod{proinfo}, \cod{persist} & & Datos únicos de cada unidad. \textbf{No se escribe nunca}\\
+\bottomrule
+\end{tabularx}
+\caption{Zonas: en verde las que se usan, en ámbar la del desbloqueo, en gris la de solo lectura y en rojo las prohibidas}\label{tab:zonas}
+\end{table}
+
+% =====================================================================
+\chapter{El arranque}\label{cap:arranque}
+
+\section{La secuencia completa}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[dia,node distance=5mm,paso/.style={text width=8.2cm}]
+\node[ajena,paso] (lk) {\textbf{Cargador de MediaTek}\\elige \texttt{boot}, o \texttt{recovery} con los dos botones de volumen};
+\node[ajena,paso,below=of lk] (k) {\textbf{Núcleo}\\enciende las piezas y lanza el primer programa};
+\node[pieza,paso,below=of k] (i) {\textbf{\texttt{inicio.c}}\\crea \texttt{/dev}, enciende la pantalla y empieza a apuntar};
+\node[pieza,paso,below=of i] (a) {\textbf{\texttt{sistema/arranque.sh}}\\abre \texttt{cache}, comprueba la huella y descomprime en la memoria};
+\node[pieza,paso,below=of a] (b) {\textbf{\texttt{arranque.sh}}\\elige la versión de Perihelio y la vigila si está a prueba};
+\node[buena,paso,below=of b] (p) {\textbf{Perihelio}\\dibuja el logo y pasa a la hora};
+\node[pieza,right=1.1cm of a,text width=3.5cm] (w) {\textbf{\texttt{wifi.sh}}\\8 s después y aparte: si falla, el reloj sigue};
+\node[mala,right=1.1cm of i,text width=3.5cm] (m) {Aviso en pantalla con el motivo, y otro intento};
+\draw[flecha] (lk)--(k); \draw[flecha] (k)--(i); \draw[flecha] (i)--(a); \draw[flecha] (a)--(b); \draw[flecha] (b)--(p);
+\draw[flecha] (a)--(w);
+\draw[flecha,rojo] (p.west) -- ++(-0.55,0) |- node[etq,pos=0.25,rotate=90]{si se cierra, se abre otra vez} (i.west);
+\draw[flecha,rojo] (i)--(m);
+\end{tikzpicture}
+\caption{Del enchufe a la hora}
+\end{figure}
+
+\section{El primer programa}
+
+Linux necesita que su primer programa no termine nunca: si lo hace, el aparato se reinicia. El de Perihelio, \cod{dispositivo/inicio.c}, se divide por eso en dos. Un proceso padre no hace más que vigilar, y un hijo trabaja. Si el hijo falla, el padre lo cierra todo y empieza de nuevo a los 3~segundos.
+
+El hijo se encarga de:
+
+\begin{itemize}
+\item \textbf{Crear los archivos de \cod{/dev}.} Este núcleo no lo hace solo.
+\item \textbf{Lanzar el sistema y volver a lanzarlo} si se cierra. Tras tres fallos seguidos descansa un minuto y enseña el motivo.
+\item \textbf{Apuntar lo que pasa} en un hueco libre de la propia zona de arranque, que se lee por cable con \cod{grabar.py registro}.
+\item \textbf{Vigilar el calor.} Con 85~°C en tres lecturas seguidas, una cada 10~segundos, apaga el reloj. En Android los límites los ponía un programa que aquí no está.
+\end{itemize}
+
+\section{Abrir el sistema}
+
+El guion \cod{dispositivo/sistema/arranque.sh} hace, en orden:
+
+\begin{enumerate}
+\item Busca la zona \cod{cache} por su nombre y la monta.
+\item Comprueba la huella SHA-256 del sistema. Si no coincide, lo dice en la pantalla y no lo abre.
+\item Lo descomprime en una carpeta que vive en la memoria, de 400~MB como mucho.
+\item Recupera las alarmas y los ajustes si se acaba de grabar una versión por cable.
+\item Aprovecha el azar guardado la última vez. Recién encendido, el aparato no tiene suficiente para abrir conexiones seguras.
+\item Pone la última hora apuntada. Se queda corta, pero acerca más que el año 2020, hasta que llegue la de internet.
+\item Enciende el altavoz, deja el wifi para 8~segundos después y abre Perihelio.
+\end{enumerate}
+
+\section{El wifi}
+
+Los controladores del wifi son de Xiaomi y cerrados. Dos de los programas que lo encienden esperan encontrar Android, así que \cod{wifi.sh} les prepara lo justo: abre las zonas de Android \textbf{sin permiso para escribir} y les pone delante una biblioteca propia, \cod{propiedades.c}, que contesta lo que contestaría Android.
+
+Después, \cod{wpa_supplicant} lleva la conexión y \cod{red.sh} pide una dirección y la hora. Si dos arranques seguidos se cortan mientras se enciende el wifi, el siguiente lo deja apagado, por si es lo que reinicia el reloj.
+
+\section{Dos adaptaciones necesarias}
+
+\begin{description}[style=nextline,leftmargin=1.2em]
+\item[La biblioteca C.] En ARM de 32 bits, la de Alpine espera de 64 bits dos datos que Avalonia le pasa de 32. Sin arreglarlo, el programa no arranca, o arranca y deja de despertarse con la pantalla quieta: ni cambia la hora ni suena la alarma. \cod{llamadas.c} hace esas peticiones directamente al núcleo.
+\item[La zona de arranque normal.] El arranque propio no cabe en el hueco que deja el de Xiaomi en \cod{boot}. \cod{build_boot} recoloca lo que va detrás y corrige el índice y la huella interna de la imagen.
+\end{description}
+
+\nota{Estado.}{El arranque desde \texttt{recovery} funciona \real. El de \texttt{boot}, que es lo que hace que Perihelio salga solo al volver la luz, lleva el mismo núcleo y el mismo programa y funciona \imitado. En el reloj está \pendiente.}
+
+% =====================================================================
+\chapter{Los datos y los cortes de luz}
+
+\section{Qué hay en \texttt{cache}}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{4.6cm} Y}
+\filacab\cab{Archivo} & \cab{Qué guarda}\\
+\cod{sistema.tar.gz} y \cod{.sha256} & El sistema Linux comprimido y su huella. Solo cambia por cable\\
+\cod{programa/estado} & Qué versión se usa y cuál está a prueba\\
+\cod{programa/versiones/} & Un paquete por versión de Perihelio\\
+\cod{perihelio/alarmas.json} & Las alarmas\\
+\cod{perihelio/} & También los ajustes, la ciudad y el wifi\\
+\cod{hora} & La última hora buena, cada 5 minutos\\
+\cod{semilla} & Azar para las conexiones seguras del próximo arranque\\
+\cod{guardado.tar} & Copia de los datos del usuario, para no perderlos al grabar por cable\\
+\cod{wifi.txt} & Registro del encendido del wifi, sin nombres de redes ni direcciones\\
+\bottomrule
+\end{tabularx}
+\caption{Contenido de la zona \texttt{cache}}
+\end{table}
+
+\section{Las reglas}
+
+\begin{enumerate}
+\item \textbf{Nunca se escribe encima de algo que funciona.} Cada archivo se escribe aparte y se cambia por el antiguo de golpe. Si se va la luz, queda uno u otro, entero.
+\item \textbf{Un archivo dañado no para el reloj.} Se aparta con el final \cod{.roto} y se sigue con los valores de siempre.
+\item \textbf{Se escribe poco.} Los ajustes esperan 2~segundos quietos y la copia de los datos solo se renueva si algo ha cambiado: la memoria se gasta con cada escritura.
+\end{enumerate}
+
+\section{Qué pasa si se va la luz}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{5.1cm} Y}
+\filacab\cab{Situación} & \cab{Al volver}\\
+El reloj estaba en la hora & Arranca solo con sus alarmas y ajustes\\
+Una alarma tocaba hace menos de 10 min & Suena, en cuanto el reloj se pone en hora por internet\\
+Tocaba hace más de 10 min & No suena: a destiempo molestaría más que ayudar\\
+Estaba sonando y era de una sola vez & Se pierde\\
+Ya se había parado a mano & No vuelve a sonar\\
+Se estaba instalando una versión & Sigue la de antes\\
+\bottomrule
+\end{tabularx}
+\caption{Comportamiento tras un corte \imitado\ \enpc}
+\end{table}
+
+\aviso{Límite conocido.}{Sin wifi, el reloj no puede saber cuánto ha durado el corte: sigue desde la última hora apuntada y avisa de que está sin comprobar. Por eso no debe ser el único despertador.}
+
+% =====================================================================
+\chapter{El programa}
+
+\section{Cómo está repartido}
+
+Perihelio está escrito en C\# con .NET~10 y dibuja con Avalonia. Se divide en cuatro proyectos, y las dependencias van siempre hacia dentro: las reglas (Core) no saben qué es una pantalla, y la interfaz no sabe si está en un PC o en un reloj.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[dia]
+\node[pieza,text width=6cm] (dev) at (-3.6,0) {\textbf{Perihelio.Device}\\el reloj: pantalla, dedo, sensor, altavoz y wifi};
+\node[pieza,text width=6cm] (desk) at (3.6,0) {\textbf{Perihelio.Desktop}\\el simulador para el PC, con las piezas imitadas};
+\node[pieza,text width=8cm] (ui) at (0,-1.9) {\textbf{Perihelio.UI}\\páginas, gestos, animaciones y cielos};
+\node[oscura,text width=8cm] (core) at (0,-3.8) {\textbf{Perihelio.Core}\\alarmas, radio, tiempo, luz, ajustes y actualizaciones};
+\node[ajena,text width=3cm] (test) at (-6.3,-2.85) {\textbf{Perihelio.Tests}};
+\node[ajena,text width=3cm] (pub) at (6.3,-2.85) {\textbf{Perihelio.Publish}\\firma versiones};
+\draw[depende] (dev)--(ui); \draw[depende] (desk)--(ui); \draw[depende] (ui)--(core);
+\draw[depende] (test)--(ui); \draw[depende] (test)--(core); \draw[depende] (pub)--(core);
+\end{tikzpicture}
+\caption{Proyectos. Cada flecha significa «usa»}
+\end{figure}
+
+La unión está en unas pocas interfaces de \cod{Perihelio.Core}. El reloj y el simulador dan cada uno su versión y todo lo demás es el mismo código:
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{3.1cm} Y L{3.9cm}}
+\filacab\cab{Interfaz} & \cab{Qué se le pide} & \cab{En el reloj}\\
+\cod{IClockHardware} & Luz, brillo, botones, tono de alarma y si hay hora buena & \cod{DeviceHardware}\\
+\cod{ISpeaker} & Una salida de sonido & \cod{AlsaSpeaker}\\
+\cod{IWifi} & Buscar redes y conectarse & \cod{DeviceWifi}\\
+\cod{IStreamDecoder} & Convertir una emisora en sonido & \cod{FfmpegDecoder}\\
+\cod{IWeatherSource} & El tiempo de una ciudad & \cod{OpenMeteo}\\
+\cod{IUpdater} & Buscar e instalar versiones & \cod{OnlineUpdater}\\
+\bottomrule
+\end{tabularx}
+\caption{Las costuras entre el programa y el aparato}
+\end{table}
+
+\section{El latido}
+
+No hay un temporizador en cada pieza. La pantalla llama una vez por segundo a \cod{ClockViewModel.Refresh}, que avisa por turno a las alarmas, el tiempo, los ajustes, la radio, las actualizaciones y la luz. Cada una mira la hora y casi siempre no hace nada.
+
+Tiene dos ventajas: solo se redibuja cuando algo cambia, y las pruebas pueden adelantar el reloj diez horas en un instante, porque la hora también se les da desde fuera.
+
+Lo que tarda va aparte. La radio lee y suena en hilos propios, las descargas no bloquean y \cod{ffmpeg} es otro proceso: si una emisión lo rompe, el reloj sigue.
+
+\section{Dibujar sin tarjeta gráfica}
+
+La pantalla está montada en vertical y se mira tumbada. Avalonia solo sabe girar la imagen con una tarjeta gráfica, así que \cod{DeviceScreen} dibuja tumbado en la memoria y gira al copiar. Usa dos páginas: dibuja en la que no se ve y luego las cambia, para no enseñar nunca un dibujo a medias.
+
+Los cielos se mueven a 10, 15 o 20~fotogramas por segundo según el tiempo que haga. Se paran si está despejado, de noche, con el panel abierto o en otra página.
+
+% =====================================================================
+\chapter{Lo que hace, por dentro}
+
+\section{Alarmas}
+
+\cod{AlarmEngine} decide cuándo suenan. En cada latido mira si alguna alarma tocaba entre el latido anterior y ahora. Si la hora da un salto grande hacia delante, solo cuenta los últimos 10~minutos.
+
+\begin{itemize}
+\item Son de una vez o por días de la semana, y se posponen 9~minutos.
+\item Los siete tonos se calculan en el reloj: no hacen falta archivos ni internet.
+\item Pueden despertar con una emisora. Si en 12~segundos no suena, entra el tono.
+\item Tienen su propio volumen, que no baja del 20~\%: un despertador mudo no sirve.
+\item En el cambio de hora, una alarma a las 2:30 suena una vez, tanto si esa hora no existe como si se repite.
+\end{itemize}
+
+\section{Radio}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[dia,node distance=7mm]
+\node[ajena,text width=2cm] (e) {Emisora};
+\node[ajena,text width=2.5cm,right=of e] (f) {\textbf{ffmpeg}\\descodifica};
+\node[pieza,text width=3cm,right=of f] (s) {\textbf{SoundAhead}\\guarda hasta 20 s};
+\node[pieza,text width=2.2cm,right=of s] (v) {\textbf{RadioPlayer}\\volumen};
+\node[pieza,text width=1.8cm,right=of v] (a) {\textbf{ALSA}\\altavoz};
+\draw[flecha] (e)--(f); \draw[flecha] (f)--(s); \draw[flecha] (s)--(v); \draw[flecha] (v)--(a);
+\end{tikzpicture}
+\caption{El camino del sonido}
+\end{figure}
+
+Hay dos clases de emisoras. Unas llegan seguidas; otras, en trozos de 10~segundos. Con las segundas y un wifi flojo, el sonido se cortaba cada 10~segundos. \cod{SoundAhead} lo resuelve guardando por adelantado lo que ya ha llegado.
+
+\textbf{Guardar no retrasa.} Lo que retrasa es la ráfaga de sonido ya viejo que muchas emisoras mandan al conectar. En las que llegan seguidas se tira lo que pase de 5~segundos:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{l r r}
+\filacab\cab{Emisora} & \cab{Antes} & \cab{Ahora}\\
+SER & 31 s & 5,1 s\\
+Marca y LOS40 & unos 10 s & unos 5 s\\
+Onda Cero (en trozos) & 28 s & 10,1 s\\
+Europa FM (en trozos) & 28 s & 11,7 s\\
+\bottomrule
+\end{tabular}
+\caption{Sonido ya recibido que queda por oír, 42 s por emisora y sin cortes \enpc. No incluye el retraso de la propia emisora}
+\end{table}
+
+Si se corta, se vuelve a conectar sola hasta cinco veces.
+
+\section{Luz y noche}
+
+\cod{RoomLight} convierte el sensor en brillo y \cod{ScreenLight} decide si es de noche.
+
+\begin{itemize}
+\item \textbf{Un cambio de luz cuenta si dura 4~segundos.} Una mano o los faros de un coche no mueven el brillo.
+\item \textbf{La noche va por horas}, de 23:00 a 7:00 si no se cambian. Desde la segunda termina en cuanto hay luz; a oscuras sigue hasta cinco horas más.
+\item Antes de esa hora, encender una lámpara no la termina.
+\item De noche el brillo nunca pasa de un máximo que se elige, el 20~\% de fábrica.
+\end{itemize}
+
+\section{Tiempo}
+
+Se pide a Open-Meteo cada 20~minutos, con las coordenadas del centro de la ciudad elegida entre 52. Si falla, lo intenta a los 2~minutos. Un dato de más de 2~horas se quita: es mejor no enseñar nada que enseñar algo falso.
+
+\section{Interfaz}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{4.6cm} L{3.4cm} Y}
+\filacab\cab{Dónde} & \cab{Gesto} & \cab{Qué hace}\\
+La hora & Hacia abajo & Baja el panel\\
+La hora & Hacia la izquierda & Radio\\
+La hora & Hacia la derecha & Alarmas\\
+Los grados & Tocar & El tiempo por horas y días\\
+Otra página & Hacia la derecha & Vuelve (en Alarmas, hacia la izquierda)\\
+Cualquier página & Un minuto sin tocar & Vuelve a la hora\\
+\bottomrule
+\end{tabularx}
+\caption{Gestos}
+\end{table}
+
+Los colores salen del cielo del momento, así que el reloj entero cambia de tono a la vez. Los botones están pensados para el dedo: cuenta también el toque que cae justo al lado, y mover un poco el dedo al pulsar no lo cancela.
+
+% =====================================================================
+\chapter{Actualizaciones}\label{cap:actualizaciones}
+
+\section{El recorrido}
+
+Después de la primera instalación, las versiones nuevas de Perihelio llegan por wifi. La 0.5.0 se instaló así \real. El sistema de debajo solo cambia por cable.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[dia,node distance=5.5mm]
+\node[pieza,text width=6.8cm] (b) {\textbf{Buscar}\\al minuto de arrancar, cada 6 h o a mano};
+\node[pieza,text width=6.8cm,below=of b] (f) {\textbf{Comprobar la firma}\\con las claves que lleva dentro el programa};
+\node[pieza,text width=6.8cm,below=of f] (d) {\textbf{Bajar el paquete y comprobar su huella}};
+\node[pieza,text width=6.8cm,below=of d] (g) {\textbf{Guardarlo aparte}\\la versión que funciona no se toca};
+\node[pieza,text width=6.8cm,below=of g] (r) {\textbf{Reiniciar}\\nunca con una alarma sonando o a menos de 15 min};
+\node[ojo,text width=6.8cm,below=of r] (p) {\textbf{A prueba}: tiene que aguantar un minuto};
+\node[buena,text width=3cm,below left=7mm and -2.9cm of p] (ok) {\textbf{Se queda}};
+\node[mala,text width=3cm,below right=7mm and -2.9cm of p] (no) {\textbf{Vuelve la anterior}};
+\node[mala,text width=3cm,right=1.2cm of f] (x) {\textbf{No hace nada}};
+\draw[flecha] (b)--(f); \draw[flecha] (f)--(d); \draw[flecha] (d)--(g); \draw[flecha] (g)--(r); \draw[flecha] (r)--(p);
+\draw[flecha] (p)--node[etq,left]{aguanta}(ok); \draw[flecha] (p)--node[etq,right]{falla 3 veces}(no);
+\draw[flecha,rojo] (f)--node[etq]{no vale}(x); \draw[flecha,rojo] (d.east)-|(x.south);
+\end{tikzpicture}
+\caption{Vida de una actualización}
+\end{figure}
+
+De madrugada, entre las 3:00 y las 5:00, se instala sola si no suena la radio y queda más de una hora hasta la próxima alarma. En Ajustes se puede dejar solo en aviso.
+
+\section{El archivo firmado}
+
+\cod{actualizacion/version.txt}, en la rama \cod{main}, lleva la firma en la primera línea y la versión debajo:
+
+\begin{lstlisting}
+<firma ECDSA en Base64>
+{
+  "version": "0.5.0",
+  "platform": "linux-musl-arm",
+  "news": ["..."],
+  "size": 24778766,
+  "sha256": "772cacd4a6b5..."
+}
+\end{lstlisting}
+
+Van juntas para que nunca llegue una firma nueva con un archivo viejo. La firma cubre la huella del paquete, así que basta con ella para fiarse también de la descarga. El reloj rechaza una versión igual o más antigua, la de otro aparato y cualquier paquete con archivos que se salgan de su carpeta.
+
+\section{Quién decide si funciona}
+
+Lo decide alguien de fuera: el guion \cod{dispositivo/arranque.sh}, corto a propósito y que no se actualiza por wifi. Cuenta los intentos en \cod{estado}:
+
+\begin{lstlisting}
+actual=0.5.0        la que funciona
+prueba=0.6.0        la que se estrena
+intentos=1          de tres
+descartada=         la última que falló, para no repetirla
+\end{lstlisting}
+
+Si el programa nuevo funciona durante un minuto, borra él mismo \cod{prueba}. Si se cierra o se cuelga tres veces, el guion vuelve a la anterior.
+
+% =====================================================================
+\chapter{Seguridad y privacidad}
+
+\section{De qué protege}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{5cm} Y}
+\filacab\cab{Amenaza} & \cab{Qué lo impide}\\
+Alguien de la red de casa intenta entrar & El sistema no abre ningún servicio en la red: solo sale\\
+Alguien publica una versión falsa & Sin la clave privada no hay firma buena, ni aun entrando en la cuenta de GitHub\\
+Una descarga cambiada por el camino & HTTPS y huella SHA-256 firmada\\
+Vuelta forzada a una versión vieja & Solo se aceptan versiones mayores\\
+Una emisora maliciosa & \cod{ffmpeg} solo puede usar la red, no abrir archivos del reloj, y va en otro proceso\\
+Robo de la contraseña del wifi & No se guarda tal cual, sino la clave que sale de ella. Esa clave también sirve para entrar\\
+\bottomrule
+\end{tabularx}
+\caption{Amenazas y defensas}
+\end{table}
+
+\section{De qué no protege}
+
+\begin{itemize}
+\item \textbf{De quien tenga el reloj en la mano.} Está desbloqueado: por cable se puede leer y escribir todo, incluida la clave del wifi.
+\item \textbf{De un fallo del núcleo o del firmware del wifi.} Son de Xiaomi y MediaTek, y no reciben parches.
+\item \textbf{De un fallo grave en el propio Perihelio.} Se ejecuta como administrador. Quitarle ese permiso está en la hoja de ruta.
+\end{itemize}
+
+\section{Qué sale a internet}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{3.6cm} Y L{3.9cm}}
+\filacab\cab{A quién} & \cab{Qué se le manda} & \cab{Cuándo}\\
+Open-Meteo & Las coordenadas del centro de la ciudad & Cada 20 minutos\\
+La emisora & La conexión, sin intermediarios & Mientras suena\\
+Servidores de hora & La pregunta de la hora & Al conectar y después\\
+GitHub & La petición de un archivo & Cada 6 horas\\
+\bottomrule
+\end{tabularx}
+\caption{Conexiones de salida. Todos ven la dirección de internet de casa, como al abrir una web}
+\end{table}
+
+No hay cuentas, ni estadísticas de uso, ni nada que escuche por los micrófonos. Los registros del reloj llevan el número de serie: se quedan en \cod{copias/}, que Git ignora.
+
+\section{La clave de firma}
+
+La privada se guarda cifrada en el PC de quien publica, fuera del repositorio, y la contraseña la escribe siempre una persona. Si se pierde, los relojes instalados solo se pueden actualizar por cable. Cómo avisar de un fallo de seguridad está en \cod{SECURITY.md}.
+
+% =====================================================================
+\chapter{Montarlo e instalarlo}
+
+\section{Del código a las imágenes}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[dia]
+\node[pieza,text width=3.3cm] (src) at (0,0) {\textbf{Código}\\\texttt{src/}};
+\node[pieza,text width=3.3cm] (dis) at (0,-1.6) {\textbf{Arranque propio}\\\texttt{dispositivo/}};
+\node[ajena,text width=3.3cm] (alp) at (0,-3.2) {\textbf{Piezas de Alpine}\\con huella fijada};
+\node[ajena,text width=3.3cm] (cop) at (0,-4.8) {\textbf{Copia del reloj}\\núcleo y firmas};
+\node[oscura,text width=3.2cm,minimum height=2.4cm] (sis) at (5.4,-2.4) {\textbf{\texttt{sistema.py}}\\compila, empaqueta y monta las tres zonas};
+\node[buena,text width=3.3cm] (ca) at (10.8,-0.8) {\textbf{cache}\\sistema y Perihelio};
+\node[buena,text width=3.3cm] (re) at (10.8,-2.4) {\textbf{recovery}};
+\node[buena,text width=3.3cm] (bo) at (10.8,-4) {\textbf{boot}};
+\foreach \n in {src,dis,alp,cop}{\draw[flecha] (\n.east)--(sis.west);}
+\foreach \n in {ca,re,bo}{\draw[flecha] (sis.east)--(\n.west);}
+\end{tikzpicture}
+\caption{Cómo se montan las imágenes}
+\end{figure}
+
+Las imágenes se hacen con la copia de cada reloj, porque llevan el núcleo de Xiaomi. Por eso \textbf{no se publican}: quien quiera una tiene que montarla con la suya. Las 121 piezas de Alpine que lleva el reloj están en \cod{tools/sistema/piezas.txt} con versión y huella.
+
+\section{La primera instalación}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{r L{6.4cm} Y}
+\filacab\cab{N.º} & \cab{Orden} & \cab{Qué escribe en el reloj}\\
+1 & \cod{python tools/copia/copia.py} & Nada: lo lee entero dos veces\\
+2 & \cod{python tools/prueba/grabar.py ensayo} & Una marca en un hueco vacío, y la quita\\
+3 & \cod{python tools/prueba/grabar.py desbloquear} & \cod{seccfg}. Android borra sus datos\\
+4 & \cod{python tools/sistema/bajar.py} & Nada: es en el PC\\
+5 & \cod{python tools/sistema/sistema.py} & Nada: es en el PC\\
+6 & \cod{python tools/prueba/grabar.py sistema} & \cod{cache}, \cod{recovery} y \cod{boot}, en ese orden\\
+\bottomrule
+\end{tabularx}
+\caption{Pasos, en resumen. Antes de empezar hay que leer \texttt{docs/copia.md} y \texttt{docs/sistema.md}}
+\end{table}
+
+\aviso{Riesgo.}{Grabar un aparato puede dejarlo sin arrancar. La copia comprobada y guardada en dos discos no es opcional: Xiaomi no ofrece ninguna descarga de este sistema.}
+
+\section{Lo que impide el grabador}
+
+\cod{grabar.py} está hecho para que un error no llegue al reloj:
+
+\begin{itemize}
+\item Solo sabe escribir en cuatro zonas. No hay forma de pedirle otra.
+\item Antes de escribir mira qué hay, y se para si no lo reconoce.
+\item Comprueba que las imágenes se hicieron con la copia de \emph{ese} reloj.
+\item Lo escrito se vuelve a leer en otra conexión y se compara, porque la herramienta de debajo termina sin error aunque falle.
+\item Escribe \cod{boot} lo último: si algo se corta antes, el reloj sigue arrancando lo que tenía.
+\item Cada cambio pide escribir \texttt{SI}.
+\end{itemize}
+
+% =====================================================================
+\chapter{Pruebas}
+
+\section{Los niveles}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{4.3cm} Y L{2.6cm}}
+\filacab\cab{Nivel} & \cab{Qué comprueba} & \cab{Dónde se lanza}\\
+Reglas y pantallas (199) & Alarmas, luz, radio, tiempo, firmas y cada página, con capturas & PC y GitHub\\
+Grabador y copia (33) & Un reloj de mentira que falla al escribir, a medias y al releer & PC y GitHub\\
+Programa en Linux & El ejecutable en un ARM de 64 bits, con dedo, botones y sonido & GitHub\\
+Primera prueba & El programa ARM sacado de la imagen, en un reloj imitado & PC con la copia\\
+Sistema completo & Las tres imágenes en QEMU, cinco situaciones & PC con la copia\\
+Actualización & Por red, con una versión mala, una buena y un corte & PC con la copia\\
+En el reloj & Uso real y lectura del registro & A mano\\
+\bottomrule
+\end{tabularx}
+\caption{Niveles de prueba}
+\end{table}
+
+Las cinco situaciones del sistema completo son: uso normal con corte de corriente, sistema mal grabado, sin chip de wifi, con red, y demasiado calor.
+
+\section{Qué garantiza cada requisito}
+
+\begin{xltabular}{\linewidth}{l Y L{3.3cm}}
+\filacab\cab{Código} & \cab{Requisito} & \cab{Evidencia}\\\endhead
+RF-01 & Enseñar hora, fecha, tiempo y próxima alarma & \real\\
+RF-02 & Alarmas de una vez o por días, posponer y parar & \real\\
+RF-03 & Despertar con una emisora, y con un tono si falla & \enpc\\
+RF-04 & Escuchar radio, con favoritas, buscador y apagado & \real\\
+RF-05 & Ajustar el brillo solo, sin bailar con cambios cortos & \enpc\ \pendiente\\
+RF-06 & Noche por horas que termina con la luz & \enpc\ \pendiente\\
+RF-07 & Elegir la red wifi desde la pantalla & \real\\
+RF-08 & Actualizarse por wifi & \real\\
+RF-09 & Volver a la versión anterior si la nueva falla & \imitado\\
+RF-10 & Arrancar solo al volver la corriente & \imitado\ \pendiente\\
+RF-11 & Sonar si la alarma se perdió hace menos de 10 min & \enpc\ \pendiente\\
+\midrule
+RNF-01 & Un corte no deja el sistema a medias & \imitado\\
+RNF-02 & Apagarse si se calienta demasiado & \imitado\\
+RNF-03 & No abrir servicios en la red & Revisión del código\\
+RNF-04 & Aceptar solo versiones firmadas & \enpc\ \imitado\\
+RNF-05 & Seguir en marcha si falla el wifi & \imitado\\
+RNF-06 & Poder volver al sistema de Xiaomi & \enpc\\
+\bottomrule
+\caption{Requisitos y hasta dónde está comprobado cada uno}
+\end{xltabular}
+
+% =====================================================================
+\chapter{Operación}
+
+\section{Si algo va mal}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{5.2cm} Y}
+\filacab\cab{Qué se ve} & \cab{Qué hacer}\\
+No arranca, o se queda en el logo & Enchufarlo con volumen + y volumen $-$ pulsados: arranca desde la reserva\\
+«El sistema está mal grabado» & Volver a lanzar \cod{grabar.py sistema}\\
+«No consigue abrirse» & Esperar un minuto. Si sigue, \cod{grabar.py registro} y leer el motivo\\
+«Hora sin comprobar» & Mirar el wifi en Ajustes. Solo ve redes de 2,4 GHz\\
+La radio no conecta & Probar otra emisora: las direcciones cambian sin avisar\\
+No arranca de ninguna forma & Conectarlo al PC con volumen + y lanzar \cod{grabar.py reponer}\\
+\bottomrule
+\end{tabularx}
+\caption{Problemas y soluciones}
+\end{table}
+
+\section{Volver al sistema de Xiaomi}
+
+Sigue entero en su zona. Esta orden devuelve \cod{boot}, \cod{recovery} y lo que había en \cod{cache}:
+
+\begin{lstlisting}
+python tools/prueba/grabar.py reponer
+\end{lstlisting}
+
+\section{Publicar una versión}
+
+\begin{enumerate}
+\item Subir el número en \cod{Directory.Build.props} y contar qué trae en \cod{NOVEDADES.md}, que es lo que se lee en el reloj.
+\item Pasar las pruebas y montar las imágenes.
+\item Firmar. La contraseña la escribe una persona.
+\item Crear la release en GitHub con el paquete.
+\item Después, subir \cod{actualizacion/version.txt}. En cuanto está en \cod{main}, los relojes lo ven.
+\item Comprobar lo publicado igual que lo haría un reloj.
+\end{enumerate}
+
+Las órdenes están en \cod{docs/actualizaciones.md}. Una versión mala se retira publicando otra con un número mayor.
+
+% =====================================================================
+\chapter{Decisiones}
+
+\begin{xltabular}{\linewidth}{L{3.6cm} Y Y}
+\filacab\cab{Decisión} & \cab{Por qué} & \cab{Qué se descartó}\\\endhead
+Núcleo original de Xiaomi & Ya maneja todas las piezas de este reloj & Un núcleo moderno: sin wifi terminado y con cuelgues en otras unidades\\
+Alpine en vez de Android & Ocupa 81 MB y se sabe qué lleva & Recortar Android 10: sigue siendo pesado y cerrado\\
+Sistema en la memoria & Un corte de luz no lo estropea & Instalarlo en el disco\\
+Usar \cod{cache} & Cabe todo y no se toca el sistema de Xiaomi & Borrar \cod{super}, sin vuelta atrás fácil\\
+C\# y Avalonia & Una sola interfaz para el PC y el reloj, que se prueba sin aparato & Una página web: llevaría un navegador entero en 1 GB\\
+Sin escritorio gráfico & Menos memoria y menos piezas & Un servidor de ventanas\\
+\cod{ffmpeg} en otro proceso & Entiende todas las emisoras, y si falla no arrastra al reloj & Una biblioteca dentro del programa\\
+Firma propia & Protege aunque entren en la cuenta de GitHub & Fiarse solo de HTTPS\\
+Noche por horas & La luz sola daba cambios que molestaban & Decidirlo solo con el sensor\\
+Interfaz en un idioma & Menos peso y menos que mantener & Traducciones en el reloj\\
+\bottomrule
+\caption{Decisiones principales y su alternativa}
+\end{xltabular}
+
+% =====================================================================
+\chapter{Límites y hoja de ruta}
+
+\section{Lo que no hace, o no se sabe}
+
+\begin{itemize}
+\item \textbf{No debe ser el único despertador}: sin corriente no suena.
+\item No se sabe por qué el sistema original se apagaba solo. Los registros de Xiaomi están cifrados.
+\item No se ha medido la fluidez en el reloj con números, solo usándolo.
+\item La radio solo lleva emisoras españolas, y algunas dejarán de ir cuando cambien de dirección.
+\item El wifi no admite redes que solo ofrezcan WPA3, ni de 5~GHz.
+\end{itemize}
+
+\section{Lo siguiente}
+
+\begin{enumerate}
+\item Confirmar en el reloj el arranque automático y lo nuevo de la 0.6.0.
+\item Un calendario del mes y, después, las citas de Google Calendar.
+\item Canciones propias como alarma.
+\item Leer los registros por wifi, sin cable.
+\item Que Perihelio no se ejecute como administrador.
+\item Las alarmas del móvil en el reloj. En Android haría falta una aplicación.
+\end{enumerate}
+
+% =====================================================================
+\apendices
+\chapter{Glosario}
+
+\begin{description}[style=nextline,leftmargin=1.2em,itemsep=3pt]
+\item[Núcleo (kernel)] La parte del sistema que habla con las piezas. Lo demás le pide las cosas a él.
+\item[Cargador (bootloader)] Lo primero que se ejecuta. Busca un núcleo y lo lanza.
+\item[Zona o partición] Un trozo del almacenamiento con nombre y uso propios.
+\item[Imagen] Un archivo con el contenido exacto de una zona, listo para grabar.
+\item[Recuperación (recovery)] Un segundo arranque, pensado para arreglar el primero.
+\item[Huella (SHA-256)] Un número que sale de un archivo. Si cambia una letra, cambia el número.
+\item[Firma digital] Demuestra quién ha hecho un archivo. Se crea con una clave privada y se comprueba con otra pública.
+\item[QEMU] Un programa que imita otro ordenador, aquí uno con procesador ARM.
+\item[Fotograma] Cada dibujo entero de la pantalla.
+\end{description}
+
+\chapter{El repositorio}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{L{4.2cm} Y}
+\filacab\cab{Carpeta} & \cab{Qué hay}\\
+\cod{src/Perihelio.Core} & Las reglas, sin pantalla\\
+\cod{src/Perihelio.UI} & La interfaz\\
+\cod{src/Perihelio.Device} & El programa del reloj\\
+\cod{src/Perihelio.Desktop} & El simulador\\
+\cod{dispositivo} & El arranque propio, en C y sh\\
+\cod{tools/copia} & La copia de seguridad del reloj\\
+\cod{tools/prueba} & La primera prueba y el grabador\\
+\cod{tools/sistema} & Monta las imágenes\\
+\cod{tools/Perihelio.Publish} & Firma las versiones\\
+\cod{tests} & Pruebas de todos los niveles\\
+\cod{actualizacion} & El archivo firmado que miran los relojes\\
+\cod{docs} & Las guías y este manual\\
+\bottomrule
+\end{tabularx}
+\caption{Carpetas}
+\end{table}
+
+\chapter{Referencias y licencias}
+
+El código de Perihelio es MIT. Lo que usa conserva su licencia; la lista completa está en \cod{docs/licencias.md}.
+
+\begin{itemize}
+\item \href{https://github.com/Informatic/xiaomi-x04g-research}{Informatic/xiaomi-x04g-research}: copia y desbloqueo del X04G.
+\item \href{https://github.com/adamk324/X04G_LINUX}{adamk324/X04G\_LINUX}: primeras pruebas de Linux en este reloj.
+\item \href{https://github.com/lscorcia/linux}{lscorcia/linux}: núcleo moderno en desarrollo, ramas \cod{x04g-*}.
+\item \href{https://github.com/chchaoo/lx04-flashing-guide}{chchaoo/lx04-flashing-guide}: el mismo aparato en su versión china.
+\item \href{https://github.com/bkerler/mtkclient}{bkerler/mtkclient}: lectura y escritura por cable.
+\item \href{https://alpinelinux.org}{Alpine Linux}, \href{https://avaloniaui.net}{Avalonia}, \href{https://ffmpeg.org}{FFmpeg} y \href{https://open-meteo.com}{Open-Meteo}.
+\item \href{https://www.radio-browser.info}{radio-browser.info}: la lista de partida de las emisoras.
+\end{itemize}
+
+\end{document}

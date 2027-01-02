@@ -6,7 +6,7 @@ Es `src/Perihelio.Device`: la misma interfaz que el simulador, pero dibujada dir
 escritorio. Sirve con el núcleo original de Xiaomi, que es el que lleva [el sistema del reloj](sistema.md), y con el núcleo moderno
 del que habla [Cómo se instalará](instalacion.md).
 
-> Todavía no se ha encendido en el reloj. Lo del núcleo original se midió con [la primera prueba](aparato.md#visto-funcionar); lo
+> Ya funciona en un reloj de verdad con el núcleo original, que se midió con [la primera prueba](aparato.md#visto-funcionar); lo
 > del moderno sale de la descripción que trae.
 
 ## De dónde saca cada cosa

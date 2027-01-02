@@ -1,0 +1,14 @@
+name: Una idea · An idea
+description: Algo que le vendría bien al reloj · Something the clock could use
+labels: [enhancement]
+body:
+  - type: textarea
+    id: para
+    attributes:
+      label: Para qué serviría · What it would be for
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: Cómo te lo imaginas · How you picture it
