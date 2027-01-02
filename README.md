@@ -50,7 +50,7 @@ Al minuto sin tocar nada vuelve a la hora.
 - Fondo según el tiempo, de día y de noche: sol, nubes, niebla, llovizna, lluvia, nieve y tormenta.
   De noche, rojo sobre negro y quieto.
 - Brillo según la luz de la habitación, o a mano. Con el automático puesto, mover la barra lo deja un poco más alto o más bajo
-  y sigue ajustándose solo. Un cambio de luz cuenta si dura 8 segundos: una mano o unos faros no lo mueven.
+  y sigue ajustándose solo. Un cambio de luz cuenta si dura 4 segundos: una mano o unos faros no lo mueven.
   A mano se recuerdan dos niveles, el de día y el de noche. De noche nunca pasa del 20 %, o de lo que se elija
   en Ajustes, y la barra llena es ese máximo. La noche va
   por horas, de 23:00 a 7:00 si no se cambian, haya la luz que haya.

@@ -17,7 +17,7 @@ public sealed class LightTests
         var still = _room.Brightness;
         foreach (var moment in new[] { 1, 26, 1 })
         {
-            For(6, moment);
+            For(3, moment);
             Assert.Equal(still, _room.Brightness);
             For(1, 6);
             Assert.Equal(still, _room.Brightness);
@@ -36,7 +36,7 @@ public sealed class LightTests
         var still = _room.Brightness;
         for (var i = 0; i < 100; i++)
         {
-            For(1 + (i % 5), low);
+            For(1 + (i % 4), low);
             For(1 + (i % 3), high);
             Assert.Equal(still, _room.Brightness, 0.001);
         }
@@ -48,7 +48,7 @@ public sealed class LightTests
         For(1, 6);
         var dim = _room.Brightness;
         Assert.InRange(dim, 0.4, 0.55);
-        For(8, 26);
+        For(4, 26);
         Assert.Equal(dim, _room.Brightness);
         For(1, 26);
         Assert.InRange(_room.Brightness, dim + 0.05, 0.85);

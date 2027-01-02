@@ -9,7 +9,7 @@ namespace Perihelio.Core.Hardware;
 public sealed class RoomLight
 {
     /// <summary>Lo que tiene que durar una luz para hacerle caso. Una mano, un coche que pasa o un relámpago no llegan.</summary>
-    public static readonly TimeSpan Steady = TimeSpan.FromSeconds(8);
+    public static readonly TimeSpan Steady = TimeSpan.FromSeconds(4);
 
     /// <summary>Hasta aquí, el brillo mínimo. Una habitación normal no baja de 5.</summary>
     private const double Dark = 2.5;

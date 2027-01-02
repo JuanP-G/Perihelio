@@ -54,7 +54,7 @@ After a minute without touching anything it goes back to the time.
 - A background that follows the weather, by day and by night: sun, clouds, fog, drizzle, rain, snow and storm. At
   night, red on black and still.
 - Brightness that follows the light in the room, or set by hand. With automatic on, moving the bar makes it a bit brighter
-  or dimmer and it keeps adjusting itself. A change of light counts once it lasts 8 seconds: a hand or a car's headlights do
+  or dimmer and it keeps adjusting itself. A change of light counts once it lasts 4 seconds: a hand or a car's headlights do
   not move it. By hand it
   remembers two levels, one for day and one for night. At night it never goes above 20 %, or whatever is chosen in
   Settings, and a full bar means that maximum. Night goes by the hours, from 23:00 to 7:00 unless they are
