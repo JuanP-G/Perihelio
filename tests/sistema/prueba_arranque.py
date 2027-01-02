@@ -14,7 +14,7 @@ from PIL import Image, ImageChops
 from reloj_qemu import PROJECT, Emulated, sistema
 
 ext4 = sistema.ext4
-IMAGES = {name: sistema.OUTPUT / f"{name}-perihelio.bin" for name in ("recovery", "cache")}
+IMAGES = {name: sistema.OUTPUT / f"{name}-perihelio.bin" for name in ("boot", "recovery", "cache")}
 SUPER = PROJECT / "copias" / "original" / "particiones" / "super.bin"
 SCREEN = (800, 480)
 WANTED = []  # Solo esas pruebas, si se escriben sus nombres detrás de la orden.

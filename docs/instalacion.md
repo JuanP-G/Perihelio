@@ -73,8 +73,7 @@ En los tres casos siguen siendo cerrados el arranque de MediaTek y el firmware d
 |---|---|---|
 | Desbloquear | `seccfg`, 256 KB | Escribir el de la copia y volver a leerlo para compararlo |
 | Poner la prueba | La recuperación, 16 MB | Lo mismo. Xiaomi también la repone al arrancar |
-| Poner Perihelio de ensayo | La recuperación y el principio de `cache` | Lo mismo, con lo que había en `cache` justo antes |
-| Instalar | Lo que se decida entonces | Escribir esas mismas particiones de la copia |
+| Poner Perihelio | El arranque, la recuperación y el principio de `cache` | Lo mismo, con lo que había en `cache` justo antes |
 
 Se hace por cable con volumen +, aunque el sistema no arranque. mtkclient termina sin error incluso cuando falla, así que una
 escritura solo vale después de leerla otra vez. **Devolver la copia todavía no se ha probado.**

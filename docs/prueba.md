@@ -68,7 +68,7 @@ Si se queda en el logo más de diez minutos sin preguntar nada, desenchúfalo, c
 
 ## Lo que impide el asistente
 
-- Para esto solo escribe en `recovery` y `seccfg`; para [Perihelio](sistema.md), también en `cache`. No hay forma de pedirle otra zona.
+- Para esto solo escribe en `recovery` y `seccfg`; para [Perihelio](sistema.md), también en `boot` y `cache`. No hay forma de pedirle otra zona.
 - Antes mira cómo está el reloj, y para si no coincide con la copia o si Android tiene algo pendiente.
 - Después vuelve a leer lo escrito en otra conexión, porque mtkclient termina sin error aunque falle.
 - Si el USB se corta al conectar o mientras escribe, lo dice y repite ese paso entero. Pasa de vez en cuando.

@@ -31,6 +31,7 @@ CRASH_START = KERNEL_START + KERNEL_SIZE
 CRASH_SIZE = 0x80000
 LOG_END = CRASH_START + CRASH_SIZE
 FOOTER = 64
+SIGNATURE_ALIGNMENT = 4096
 
 LETTERS = "".join(map(chr, range(32, 127))) + "áéíóúüñÁÉÍÓÚÜÑ¡¿°·×−"
 
@@ -74,6 +75,38 @@ class BootImage:
             raise Problem(f"el programa no cabe: ocupa {len(ramdisk)} bytes y hay sitio para {size}")
         self.data[start:start + size] = ramdisk.ljust(size, b"\0")
         self.data[576:596] = self.id()
+
+
+def build_boot(original, ramdisk):
+    """El arranque de siempre con esa memoria. No cabe en el hueco de la suya, así que lo que va detrás se corre y se apunta dónde queda."""
+    image = BootImage(original)
+    if image.parts["second"][1] or image.parts["dtbo"][1]:
+        raise Problem("el arranque original no es como se esperaba")
+    footer = len(original) - FOOTER
+    magic, major, minor, size, signature, signature_size = struct.unpack_from(">4sIIQQQ", original, footer)
+    if magic != b"AVBf" or any(original[signature + signature_size:footer]):
+        raise Problem("el final del arranque original no es como se esperaba")
+    header = bytearray(original[:image.page])
+    struct.pack_into("<I", header, 16, len(ramdisk))
+    body = b"".join(part + bytes(-len(part) % image.page) for part in (image.part("kernel"), ramdisk, image.part("dtb")))
+    data = header + body
+    new_size = len(data)
+    data += bytes(-len(data) % SIGNATURE_ALIGNMENT)
+    new_signature = len(data)
+    data += original[signature:signature + signature_size]
+    if len(data) > MARK_START:
+        raise Problem("el programa no cabe en el arranque")
+    data = data.ljust(len(original), b"\0")
+    data[MARK_START:MARK_START + len(MARK)] = MARK
+    data[footer:] = original[footer:]
+    struct.pack_into(">QQQ", data, footer + 12, new_size, new_signature, signature_size)
+    total = hashlib.sha1()
+    for name in image.parts:
+        part = ramdisk if name == "ramdisk" else image.part(name)
+        total.update(part + struct.pack("<I", len(part)))
+    data[576:596] = total.digest()
+    BootImage(data)
+    return bytes(data)
 
 
 def make_ramdisk(program, others={}):

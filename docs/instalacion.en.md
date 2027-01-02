@@ -72,8 +72,7 @@ In all three cases MediaTek's boot chain and the wifi firmware stay closed.
 |---|---|---|
 | Unlocking | `seccfg`, 256 KB | Write the backup's one and read it again to compare |
 | Putting the test in | The recovery, 16 MB | The same. Xiaomi also puts it back when it starts |
-| Putting Perihelio on as a rehearsal | The recovery and the start of `cache` | The same, with what was in `cache` just before |
-| Installing | Whatever is decided then | Write those same partitions from the backup |
+| Putting Perihelio on | The boot area, the recovery and the start of `cache` | The same, with what was in `cache` just before |
 
 It is done over the cable with volume +, even if the system does not start. mtkclient ends without an error even when it fails,
 so a write only counts once it has been read again. **Putting the backup back has not been tried yet.**

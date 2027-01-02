@@ -11,12 +11,14 @@ left running.
 
 | Area | What it holds |
 |---|---|
-| `recovery`, 16 MB | The original kernel, [`inicio.c`](../dispositivo/inicio.c), BusyBox and [`arranque.sh`](../dispositivo/sistema/arranque.sh) |
+| `boot` and `recovery`, 16 MB each | The same in both: the original kernel, [`inicio.c`](../dispositivo/inicio.c), BusyBox and [`arranque.sh`](../dispositivo/sistema/arranque.sh) |
 | `cache`, 128 MB | The compressed system with its checksum, Perihelio in its package, the alarms, the settings, the wifi and the last known time. Android used it for temporary downloads |
 
-Xiaomi's system stays whole in its own areas. **This is a rehearsal**: Perihelio only starts with volume + and volume − held down while
-plugging in the charger. Plugged in without pressing anything, or after a power cut, Xiaomi starts and puts its recovery back. Making it
-permanent will be another step.
+`boot` is what the clock starts when it is just plugged in, also when the power comes back: that is why it is always Perihelio.
+`recovery` is what starts with volume + and volume − held down, and stays as a spare. Xiaomi's system is still whole in `super`, unused,
+and `reponer` goes back to it.
+
+> **`boot` has been tried on an imitated clock, not on a real one.** It holds the same kernel and program as `recovery`, which has.
 
 ## How it starts
 
@@ -27,9 +29,8 @@ permanent will be another step.
 
 ## What is missing
 
-- **Power cuts.** The alarm already rings on time on the clock, but it is missed if the power is out. Until that changes, **do not use
-  it as your only alarm clock.**
-- **Updates over wifi.** They are included now, but have yet to be used on the clock.
+- **Power cuts.** When the power comes back it starts by itself and keeps the alarms, but it misses any that was due while it was off.
+  Until it finds the wifi, it is late by as long as the cut lasted. Until that changes, **do not use it as your only alarm clock.**
 
 It does protect itself from **heat**: above 85 °C in three readings in a row, it switches off. Xiaomi's kernel can do it too, but a program of Android sets the
 limits, and it is not here.
@@ -59,10 +60,10 @@ A few seconds after Perihelio opens, [`wifi.sh`](../dispositivo/sistema/raiz/wif
 |---|---|---|---|
 | Download the Alpine packages | `python tools\sistema\bajar.py` | Nothing: on the PC | 0 |
 | Build the images | `python tools\sistema\sistema.py` | Nothing: on the PC | 0 |
-| Flash it | `python tools\prueba\grabar.py sistema` | `cache`, then `recovery` | 3 |
-| Switch it on | Hold volume + and volume − while plugging in the charger | Its data, in `cache` | 0 |
+| Flash it | `python tools\prueba\grabar.py sistema` | `cache`, then `recovery` and last `boot` | 3 |
+| Switch it on | Plug in the charger, without pressing anything | Its data, in `cache` | 0 |
 | Get the notes out | `python tools\prueba\grabar.py registro` | Nothing | 1 |
-| Remove it | `python tools\prueba\grabar.py reponer` | The original recovery and what was in `cache` | 3 |
+| Remove it | `python tools\prueba\grabar.py reponer` | The original `boot` and `recovery`, and what was in `cache` | 3 |
 
 - Each read of `cache` takes about four minutes, so flashing takes around a quarter of an hour.
 - Whatever is in `cache` is saved before writing, so it can be put back as it was.
@@ -71,7 +72,7 @@ A few seconds after Perihelio opens, [`wifi.sh`](../dispositivo/sistema/raiz/wif
 
 ## How it is tested
 
-`tests/sistema/prueba_arranque.py` boots both images with [QEMU](https://www.qemu.org), with no window or sound. It checks that the time
+`tests/sistema/prueba_arranque.py` boots the three images with [QEMU](https://www.qemu.org), with no window or sound. It checks that the time
 shows, that it changes with nobody touching it, that a finger pulls the panel down, that it survives losing power suddenly, that it says so when the system is badly flashed, and
 that it joins a wired network, gets an address, sets the time, opens a station and keeps the settings, and that the clock carries on without the wifi chip. It also checks that `cache` is formatted properly.
 

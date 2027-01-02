@@ -17,9 +17,9 @@ from grabar import SIZES, Flasher, Problem, Unsure, ext4
 SIZES["cache"] = 0x100000  # La de verdad mide 128 MB.
 
 
-def make_recovery():
-    """Una recuperación con la misma forma que la del reloj: núcleo, contenido, firma y pie."""
-    parts = [b"nucleo" * 300, os.urandom(6000), b"", b"dtbo" * 50, b"dtb" * 90]
+def make_image(dtbo=b"dtbo" * 50):
+    """Una recuperación con la misma forma que la del reloj: núcleo, contenido, firma y pie. Sin dtbo, es el arranque."""
+    parts = [b"nucleo" * 300, os.urandom(6000), b"", dtbo, b"dtb" * 90]
     data = bytearray(2048)
     data[:8] = b"ANDROID!"
     for at, value in ((8, len(parts[0])), (16, len(parts[1])), (36, 2048), (40, 2), (1632, len(parts[3])), (1648, len(parts[4]))):
@@ -29,6 +29,7 @@ def make_recovery():
         data += part + bytes(-len(part) % 2048)
         total.update(part + struct.pack("<I", len(part)))
     data[576:596] = total.digest()
+    data += bytes(-len(data) % 4096)
     end = len(data)
     data += b"AVB0" + b"firma" * 100
     size = len(data) - end
@@ -56,7 +57,7 @@ def make_cache(notes, kept=bytes(4096)):
 
 
 LOCKED = struct.pack("<7I", 0x4D4D4D4D, 4, 0x3C, 1, 1, 0, 0x45454545) + b"h" * 32
-RECOVERY = make_recovery()
+RECOVERY, BOOT = make_image(), make_image(dtbo=b"")
 
 
 class FlasherTests(unittest.TestCase):
@@ -69,7 +70,7 @@ class FlasherTests(unittest.TestCase):
         (self.originals / "particiones").mkdir(parents=True)
         seccfg = bytearray(LOCKED.ljust(SIZES["seccfg"], b"\0"))
         seccfg[131072:131080] = b"propios!"
-        self.start = {"recovery": RECOVERY, "seccfg": bytes(seccfg), "para": bytes(2560) + b"\1".ljust(SIZES["para"] - 2560, b"\0"),
+        self.start = {"boot": BOOT, "recovery": RECOVERY, "seccfg": bytes(seccfg), "para": bytes(2560) + b"\1".ljust(SIZES["para"] - 2560, b"\0"),
                       "cache": os.urandom(SIZES["cache"])}
         sums = []
         for name, data in self.start.items():
@@ -82,6 +83,8 @@ class FlasherTests(unittest.TestCase):
         self.system = root / "sistema"
         self.system.mkdir()
         (self.system / "recovery-perihelio.bin").write_bytes(montar.build_image(RECOVERY, b"sistema", {"otro": b"programa"}))
+        self.boot = montar.build_boot(BOOT, montar.make_ramdisk(os.urandom(20000)))
+        (self.system / "boot-perihelio.bin").write_bytes(self.boot)
         (self.system / "cache-perihelio.bin").write_bytes(make_cache(b"== Wifi\n".ljust(4096, b"\0")))
         os.environ["RELOJ"] = str(self.clock)
 
@@ -128,7 +131,7 @@ class FlasherTests(unittest.TestCase):
         self.assertIn("nada que deshacer", self.act("undo"))
 
     def assert_system_is_in(self):
-        for name in ("recovery", "cache"):
+        for name in ("boot", "recovery", "cache"):
             image, now = (self.system / f"{name}-perihelio.bin").read_bytes(), self.get(name)
             if name == "cache":
                 self.assertLess(abs(time.time() - int(ext4.read_file(now, "hora"))), 60)
@@ -141,8 +144,10 @@ class FlasherTests(unittest.TestCase):
         self.put("cache", latest := os.urandom(SIZES["cache"]))
         self.assertIn("PERIHELIO GRABADO", self.act("install_system"))
         self.assert_system_is_in()
-        self.assertEqual("w cache,recovery", self.writes()[-1])
+        self.assertEqual("w cache,recovery,boot", self.writes()[-1])
         self.assertIn("se perderán", self.act("install_system"))
+
+        self.assertIn("Arranque: Perihelio", self.act("status"))
 
         # Ha arrancado Xiaomi, que repone la recuperación: lo que pasó con el wifi sigue en cache.
         self.put("recovery", RECOVERY)
@@ -153,8 +158,41 @@ class FlasherTests(unittest.TestCase):
         self.put("cache", self.get("cache")[:-4096] + b"version nueva".ljust(4096, b"\0"))
         self.assertIn("REPUESTA", self.act("restore"))
         self.assertEqual(latest, self.get("cache"))
-        self.assertEqual(RECOVERY, self.get("recovery"))
+        self.assertEqual((BOOT, RECOVERY), (self.get("boot"), self.get("recovery")))
         self.assertIn("nada que reponer", self.act("restore"))
+
+    def test_only_the_memory_changes_in_the_start(self):
+        before, after = montar.BootImage(BOOT), montar.BootImage(self.boot)
+        for name in ("kernel", "second", "dtbo", "dtb"):
+            self.assertEqual(before.part(name), after.part(name))
+        self.assertEqual((BOOT[:16], BOOT[20:576], BOOT[596:2048]), (self.boot[:16], self.boot[20:576], self.boot[596:2048]))
+        places = [struct.unpack_from(">QQQ", image, len(image) - 52) for image in (BOOT, self.boot)]
+        signatures = [image[at:at + size] for image, (_, at, size) in zip((BOOT, self.boot), places)]
+        self.assertEqual(signatures[0], signatures[1])
+        self.assertGreaterEqual(places[1][1], places[1][0])
+        self.assertEqual((BOOT[-64:-52], BOOT[-28:]), (self.boot[-64:-52], self.boot[-28:]))
+
+    def test_it_refuses_a_start_it_could_not_put_back(self):
+        self.act("unlock")
+        self.put("boot", other := BOOT[:9000] + bytes(len(BOOT) - 9000))
+        with self.assertRaisesRegex(Problem, "no se podría volver atrás"):
+            self.act("install_system")
+        self.assertEqual(other, self.get("boot"))
+        self.put("boot", BOOT)
+        foreign = bytearray(self.boot)
+        foreign[2100] ^= 1
+        (self.system / "boot-perihelio.bin").write_bytes(foreign)
+        with self.assertRaises((Problem, montar.Problem)):
+            self.act("install_system")
+        self.assertEqual(BOOT, self.get("boot"))
+
+    def test_a_half_written_start_can_be_finished_or_put_back(self):
+        self.act("unlock")
+        for action in ("install_system", "restore"):
+            self.put("boot", self.boot[:len(BOOT) // 2] + BOOT[len(BOOT) // 2:])
+            self.assertIn("Arranque: a medias", self.act("status"))
+            self.act(action)
+            self.assertEqual(self.boot if action == "install_system" else BOOT, self.get("boot"))
 
     def test_a_new_version_keeps_what_the_user_had(self):
         self.act("unlock")

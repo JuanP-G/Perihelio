@@ -91,7 +91,7 @@ def write_disk(path, partitions):
 
 
 class Emulated:
-    def __init__(self, folder, recovery, cache, others=None, network=False, options="", pages=1):
+    def __init__(self, folder, recovery, cache, others=None, boot=None, network=False, options="", pages=1):
         folder.mkdir(parents=True, exist_ok=True)
         self.folder, self.disk = folder, folder / "disco.bin"
         kernel, modules = read_test_kernel()
@@ -102,7 +102,7 @@ class Emulated:
                   "busybox sleep 1; busybox mount -t sysfs s /sys; numero=$(busybox cat /sys/class/block/vda2/dev); busybox umount /sys\n"
                   "busybox mknod /dev/disco b ${numero%:*} ${numero#*:}; /e2fsck -fn /dev/disco; echo \"REVISION DE CACHE: $?\"\nexec /init\n")
         # Lo de la prueba va detrás de la memoria de arranque de verdad, que no se toca: el núcleo junta las dos.
-        ramdisk = base.BootImage(recovery).part("ramdisk")
+        ramdisk = base.BootImage(boot or recovery).part("ramdisk")
         reader = zlib.decompressobj(31)
         reader.decompress(ramdisk)
         ramdisk = ramdisk[:len(ramdisk) - len(reader.unused_data)]

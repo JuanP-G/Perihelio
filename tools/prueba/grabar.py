@@ -4,12 +4,12 @@
     python grabar.py ensayo        1. escribe una marca junto a la recuperación original y la quita
     python grabar.py desbloquear   2. deja que arranque sistemas que no son de Xiaomi
     python grabar.py prueba        3. pone la prueba en la recuperación
-    python grabar.py sistema       4. pone Perihelio en la recuperación y en cache
+    python grabar.py sistema       4. pone Perihelio para siempre: en el arranque, en la recuperación y en cache
     python grabar.py registro      saca lo que apuntaron la prueba o Perihelio
-    python grabar.py reponer       pone la recuperación original y lo que había en cache
+    python grabar.py reponer       pone el arranque y la recuperación originales, y lo que había en cache
     python grabar.py deshacer      lo mismo, y también el bloqueo original
 
-Solo escribe en tres zonas, recovery, cache y seccfg, y nunca sin mirar antes cómo están ni sin volver a leerlas después.
+Solo escribe en cuatro zonas, boot, recovery, cache y seccfg, y nunca sin mirar antes cómo están ni sin volver a leerlas después.
 Las guías están en docs/prueba.md y docs/sistema.md.
 """
 import hashlib
@@ -26,10 +26,10 @@ from copia import Backup, Problem, clock_is_connected, keep_awake, require_drive
 ORIGINALS = montar.PROJECT / "copias" / "original"
 WORK = montar.PROJECT / "copias" / "prueba" / "reloj"
 SYSTEM = montar.PROJECT / "copias" / "sistema"
-SIZES = {"recovery": 0x1000000, "seccfg": 0x40000, "para": 0x80000, "cache": 0x8000000}
-WRITABLE = ("recovery", "cache", "seccfg")
+SIZES = {"boot": 0x1000000, "recovery": 0x1000000, "seccfg": 0x40000, "para": 0x80000, "cache": 0x8000000}
+WRITABLE = ("boot", "recovery", "cache", "seccfg")
 # cache es mucho más grande que las demás: solo se lee cuando hace falta.
-QUICK = ("recovery", "seccfg", "para")
+QUICK = ("boot", "recovery", "seccfg", "para")
 CACHE_LABEL = "perihelio"
 # Donde el reloj deja las alarmas, los ajustes y el wifi.
 KEPT = "guardado.tar"
@@ -66,11 +66,11 @@ def lock_state(seccfg):
 class Flasher:
     def __init__(self, originals, test_image, work, command, is_connected=clock_is_connected, rest=5, ask=input, system=SYSTEM):
         self.test_image, self.ask = Path(test_image), ask
-        self.system_images = {name: Path(system) / f"{name}-perihelio.bin" for name in ("cache", "recovery")}
+        self.system_images = {name: Path(system) / f"{name}-perihelio.bin" for name in ("cache", "recovery", "boot")}
         self.work = Path(work)
         self.cable = Backup(self.work, command, is_connected, rest)
         self.originals = Path(originals)
-        self.original = {name: self.read_original(self.originals, name) for name in ("recovery", "seccfg")}
+        self.original = {name: self.read_original(self.originals, name) for name in ("boot", "recovery", "seccfg")}
         self.cache_before = self.work / "cache-antes.bin"
         # Está mientras se repone: si se corta, cache ya no parece nuestra, pero sigue a medias.
         self.cache_unfinished = self.work / "cache-a-medias"
@@ -172,29 +172,31 @@ class Flasher:
 
     def describe(self, now):
         """Qué recuperación hay (original, ensayo, prueba, a medias u otra), si está desbloqueado (None si no se entiende) y si hay orden pendiente."""
-        recovery = "otra"
-        if now["recovery"] == self.original["recovery"]:
-            recovery = "original"
-        elif now["recovery"] == self.rehearsal:
-            recovery = "ensayo"
-        elif now["recovery"][montar.MARK_START:].startswith(montar.MARK):
-            recovery = "prueba"
-        elif self.is_half_written(now["recovery"]):
-            recovery = "a medias"
+        recovery, boot = self.kind("recovery", now["recovery"]), self.kind("boot", now["boot"])
         try:
             unlocked = lock_state(now["seccfg"]) == 3
         except Problem:
             unlocked = None
         pending = any(now["para"][:ORDER_SIZE])
         shown = "nuestra (la prueba o Perihelio)" if recovery == "prueba" else recovery
-        print(f"\nRecuperación: {shown}\nBloqueo: { {True: 'desbloqueado', False: 'bloqueado', None: 'NO SE ENTIENDE'}[unlocked] }\n"
+        print(f"\nArranque: {'Perihelio' if boot == 'prueba' else boot}\nRecuperación: {shown}\nBloqueo: { {True: 'desbloqueado', False: 'bloqueado', None: 'NO SE ENTIENDE'}[unlocked] }\n"
               f"Orden pendiente de Android: {'sí' if pending else 'no'}", flush=True)
         return recovery, unlocked, pending
 
-    def is_half_written(self, data):
+    def kind(self, name, data):
+        """Qué hay en el arranque o en la recuperación."""
+        if data == self.original[name]:
+            return "original"
+        if name == "recovery" and data == self.rehearsal:
+            return "ensayo"
+        if data[montar.MARK_START:].startswith(montar.MARK):
+            return "prueba"
+        return "a medias" if self.is_half_written(name, data) else "otra"
+
+    def is_half_written(self, name, data):
         """Si se cortó al poner o quitar algo nuestro: cada bloque es de la original o de una de nuestras imágenes."""
-        known = [self.original["recovery"]]
-        known += [path.read_bytes() for path in (self.test_image, self.system_images["recovery"]) if path.exists()]
+        known = [self.original[name]]
+        known += [path.read_bytes() for path in (self.test_image, self.system_images[name]) if path.exists()]
         return len(known) > 1 and all(data[at:at + BLOCK] in {image[at:at + BLOCK] for image in known}
                                       for at in range(0, len(data), BLOCK))
 
@@ -263,6 +265,7 @@ class Flasher:
                 raise Problem("falta el sistema. Se hace con tools/sistema/sistema.py")
         images = {name: path.read_bytes() for name, path in self.system_images.items()}
         self.require_test_image(images["recovery"])
+        self.require_boot_image(images["boot"])
         if ext4.label(images["cache"]) != CACHE_LABEL or len(images["cache"]) > SIZES["cache"]:
             raise Problem("la imagen de cache no es la del sistema")
         before = self.read("Mirar cómo está", tuple(SIZES))
@@ -273,6 +276,8 @@ class Flasher:
             raise Problem("Android tiene una orden pendiente. Enchufa el reloj a su cargador y espera a que salga la hora")
         if recovery not in ("original", "prueba", "a medias"):
             raise Problem("en la recuperación hay algo que no es ni la original ni nuestro. Lanza antes: grabar.py reponer")
+        if self.kind("boot", before["boot"]) not in ("original", "prueba", "a medias"):
+            raise Problem("el arranque del reloj no es ni el de la copia ni el nuestro, y no se podría volver atrás")
         if ext4.label(before["cache"]) == CACHE_LABEL:
             kept = ext4.read_file(before["cache"], KEPT)
             if kept and any(kept) and len(kept) == len(ext4.read_file(images["cache"], KEPT)):
@@ -283,13 +288,14 @@ class Flasher:
         elif not self.cache_unfinished.exists():
             # Es de Android y cambia solo, así que no vale la de la copia: se guarda la de ahora.
             self.cache_before.write_bytes(before["cache"])
-        self.confirm("Se va a poner Perihelio en la zona de recuperación y en la partición cache. El sistema de Xiaomi no se toca.")
+        self.confirm("Se va a poner Perihelio en el arranque, en la recuperación y en cache. Desde ahora el reloj arranca siempre Perihelio,\n"
+                     "también después de un corte de luz. El sistema de Xiaomi se queda guardado, y se vuelve a él con: grabar.py reponer")
         # Sin corriente el reloj pierde la hora, y sin wifi no la puede preguntar: se le deja la de ahora.
         images["cache"] = ext4.replace_file(images["cache"], "hora", b"%d\n" % time.time())
-        # La recuperación, lo último: si se corta antes, el reloj sigue sin intentar arrancar lo nuestro.
+        # El arranque, lo último: si se corta antes, el reloj sigue arrancando lo de antes.
         self.write_all("Escribir Perihelio (unos dos minutos)", images)
-        print("\nPERIHELIO GRABADO. Desenchufa el reloj del PC, mantén pulsados volumen + y volumen − y enchúfalo a su cargador.\n"
-              "Si se enchufa sin pulsar nada arranca Xiaomi, que pone otra vez su recuperación, y hay que repetir este paso.")
+        print("\nPERIHELIO GRABADO. Desenchufa el reloj del PC y enchúfalo a su cargador SIN PULSAR NADA.\n"
+              "Desde ahora arranca siempre Perihelio. Si no saliera, prueba con volumen + y volumen − pulsados al enchufarlo.")
 
     def cache_to_restore(self, now):
         """Lo que hay que escribir para que cache quede como antes, o nada si ya no es nuestra."""
@@ -316,6 +322,11 @@ class Flasher:
                 or any(image[first:last] != original[first:last] for first, last in pieces):
             raise Problem("la imagen de la prueba no está hecha con la recuperación de este reloj")
         montar.BootImage(image)
+
+    def require_boot_image(self, image):
+        """Que sea el arranque original con otra memoria: rehecha desde la copia de este reloj tiene que salir idéntica."""
+        if montar.build_boot(self.original["boot"], montar.BootImage(image).part("ramdisk")) != image:
+            raise Problem("la imagen del arranque no está hecha con el de este reloj")
 
     def collect(self):
         """Las dos zonas en la misma conexión, para no tener que volver a enchufar el reloj."""
@@ -351,12 +362,13 @@ class Flasher:
             return
         self.confirm(f"Se va a dejar como antes: {' y '.join(zones)}. El bloqueo se queda como está.")
         self.write_back(zones)
-        print("\nREPUESTA: la recuperación es la original.")
+        print("\nREPUESTA: el arranque y la recuperación son los originales.")
 
     def zones_to_restore(self, now):
-        """La recuperación, lo primero: sin ella, lo nuestro ya no arranca."""
-        recovery, _, _ = self.describe(now)
-        return {**({} if recovery == "original" else {"recovery": self.original["recovery"]}), **self.cache_to_restore(now["cache"])}
+        """El arranque, lo primero: con él ya arranca Xiaomi, aunque se corte después."""
+        self.describe(now)
+        return {**{name: self.original[name] for name in ("boot", "recovery") if now[name] != self.original[name]},
+                **self.cache_to_restore(now["cache"])}
 
     def undo(self):
         before = self.read("Mirar cómo está", tuple(SIZES))
@@ -364,13 +376,13 @@ class Flasher:
         if not zones and before["seccfg"] == self.original["seccfg"]:
             print("\nYa está como de fábrica: no hay nada que deshacer.")
             return
-        self.confirm("Se van a poner la recuperación y el bloqueo originales. Si Android se borró al desbloquear, puede pedirlo otra vez.")
+        self.confirm("Se van a poner el arranque, la recuperación y el bloqueo originales. Si Android se borró al desbloquear, puede pedirlo otra vez.")
         # El bloqueo, lo último: bloqueado y con la prueba puesta, la recuperación no arrancaría.
         if zones:
             self.write_back(zones)
         if before["seccfg"] != self.original["seccfg"]:
             self.write("Escribir el bloqueo original", "seccfg", self.original["seccfg"])
-        print("\nDESHECHO: la recuperación y el bloqueo son los originales.")
+        print("\nDESHECHO: el arranque, la recuperación y el bloqueo son los originales.")
 
     def confirm(self, what):
         if self.ask(f"\n{what}\nEscribe SI para seguir: ").strip().upper() not in ("SI", "SÍ"):
@@ -398,7 +410,7 @@ if __name__ == "__main__":
         main(sys.argv[1:])
     except Unsure as problem:
         sys.exit(f"\nATENCIÓN: {problem}.\nNo lo enchufes a su cargador todavía. Lanza esto para ver cómo ha quedado: grabar.py estado\n"
-                 "Para arreglarlo: grabar.py reponer (solo la recuperación) o grabar.py deshacer (también el bloqueo)")
+                 "Para arreglarlo: grabar.py reponer (lo original) o grabar.py deshacer (también el bloqueo)")
     except (Problem, montar.Problem) as problem:
         sys.exit(f"\nPARADO: {problem}.")
     except KeyboardInterrupt:

@@ -70,7 +70,7 @@ If it stays on the logo for over ten minutes without asking anything, unplug it,
 
 ## What the assistant prevents
 
-- For this it only writes to `recovery` and `seccfg`; for [Perihelio](sistema.en.md), also to `cache`. There is no way to ask it for another area.
+- For this it only writes to `recovery` and `seccfg`; for [Perihelio](sistema.en.md), also to `boot` and `cache`. There is no way to ask it for another area.
 - It looks at the clock first, and stops if it does not match the backup or if Android has something pending.
 - It reads what it wrote again in another connection, because mtkclient ends without an error even when it fails.
 - If the USB cuts out while connecting or writing, it says so and repeats that whole step. It happens now and then.

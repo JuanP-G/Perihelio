@@ -11,12 +11,14 @@ Android en marcha.
 
 | Zona | Qué lleva |
 |---|---|
-| `recovery`, 16 MB | El núcleo original, [`inicio.c`](../dispositivo/inicio.c), BusyBox y [`arranque.sh`](../dispositivo/sistema/arranque.sh) |
+| `boot` y `recovery`, 16 MB cada una | Lo mismo en las dos: el núcleo original, [`inicio.c`](../dispositivo/inicio.c), BusyBox y [`arranque.sh`](../dispositivo/sistema/arranque.sh) |
 | `cache`, 128 MB | El sistema comprimido con su huella, Perihelio en su paquete, las alarmas, los ajustes, el wifi y la última hora. Android la usaba para descargas temporales |
 
-El sistema de Xiaomi sigue entero en sus zonas. **Esto es un ensayo**: Perihelio solo arranca con volumen + y volumen − pulsados al
-enchufar el cargador. Si se enchufa sin pulsar nada, o si se va la luz, arranca Xiaomi, que pone otra vez su recuperación. Ponerlo
-para siempre será otro paso.
+`boot` es lo que arranca el reloj al enchufarlo sin más, también cuando vuelve la luz: por eso sale siempre Perihelio. `recovery` es lo
+que arranca con volumen + y volumen − pulsados, y queda de reserva. El sistema de Xiaomi sigue entero en `super`, sin usarse, y
+`reponer` vuelve a él.
+
+> **`boot` está probado en un reloj imitado, no en uno de verdad.** Lleva el mismo núcleo y el mismo programa que `recovery`, que sí.
 
 ## Cómo arranca
 
@@ -27,9 +29,8 @@ para siempre será otro paso.
 
 ## Qué falta
 
-- **Cortes de luz.** La alarma ya suena a su hora en el reloj, pero si se va la corriente se la salta. Mientras siga así,
-  **no lo uses como único despertador.**
-- **Actualizaciones por wifi.** Ya van dentro, pero falta estrenarlas en el reloj.
+- **Cortes de luz.** Al volver la corriente arranca solo y conserva las alarmas, pero la que tocaba mientras estaba apagado se la
+  salta. Hasta que encuentra el wifi va retrasado lo que haya durado el corte. Mientras siga así, **no lo uses como único despertador.**
 
 Lo que sí lleva es una protección contra el **calor**: si pasa de 85 °C en tres lecturas seguidas, se apaga. El núcleo de Xiaomi también sabe hacerlo, pero los límites se
 los da un programa de Android que aquí no está.
@@ -59,10 +60,10 @@ Unos segundos después de abrirse Perihelio, [`wifi.sh`](../dispositivo/sistema/
 |---|---|---|---|
 | Bajar las piezas de Alpine | `python tools\sistema\bajar.py` | Nada: es en el PC | 0 |
 | Montar las imágenes | `python tools\sistema\sistema.py` | Nada: es en el PC | 0 |
-| Grabarlo | `python tools\prueba\grabar.py sistema` | `cache` y después `recovery` | 3 |
-| Encenderlo | Volumen + y volumen − pulsados al enchufar el cargador | Sus datos, en `cache` | 0 |
+| Grabarlo | `python tools\prueba\grabar.py sistema` | `cache`, después `recovery` y lo último `boot` | 3 |
+| Encenderlo | Enchufar el cargador, sin pulsar nada | Sus datos, en `cache` | 0 |
 | Sacar lo apuntado | `python tools\prueba\grabar.py registro` | Nada | 1 |
-| Quitarlo | `python tools\prueba\grabar.py reponer` | La recuperación original y lo que había en `cache` | 3 |
+| Quitarlo | `python tools\prueba\grabar.py reponer` | `boot` y `recovery` originales y lo que había en `cache` | 3 |
 
 - Cada lectura de `cache` tarda unos cuatro minutos, así que grabarlo lleva alrededor de un cuarto de hora.
 - Antes de escribir se guarda lo que haya en `cache`, para poder devolverlo igual.
@@ -71,7 +72,7 @@ Unos segundos después de abrirse Perihelio, [`wifi.sh`](../dispositivo/sistema/
 
 ## Cómo está probado
 
-`tests/sistema/prueba_arranque.py` arranca las dos imágenes con [QEMU](https://www.qemu.org), sin ventana ni sonido. Comprueba que
+`tests/sistema/prueba_arranque.py` arranca las tres imágenes con [QEMU](https://www.qemu.org), sin ventana ni sonido. Comprueba que
 sale la hora, que cambia sin que nadie lo toque, que el dedo baja el panel, que aguanta que le quiten la corriente de golpe, que avisa si el sistema está mal grabado y
 que se conecta a una red de cable, pide dirección, se pone en hora, abre una emisora y conserva los ajustes, y que sin el chip del wifi el reloj sigue. También revisa que `cache` esté bien formateada.
 

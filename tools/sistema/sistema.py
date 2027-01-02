@@ -2,9 +2,10 @@
 
     python sistema.py
 
-Hace dos imágenes en copias/sistema:
+Hace tres imágenes en copias/sistema:
 
     recovery-perihelio.bin   La recuperación original con dispositivo/inicio.c y arranque.sh en lugar de Android.
+    boot-perihelio.bin       Lo mismo para el arranque normal, que es el que usa el reloj al enchufarlo sin pulsar nada.
     cache-perihelio.bin      El sistema comprimido y Perihelio, para la partición cache.
 
 Necesita la copia del reloj, las piezas de Alpine (bajar.py), el NDK y mke2fs, que vienen con el SDK de Android, y .NET.
@@ -215,12 +216,14 @@ def main():
     cache = build_cache(cache_files(system, version, program := pack_program(publish())), program)
     start = base.compile_program(OUTPUT / "obra", source=DEVICE / "inicio.c", version=version)
     busybox = next(bajar.open_apk(data).extractfile("bin/busybox.static").read() for _, data in bajar.packages("arranque"))
-    image = base.build_image(base.ORIGINAL.read_bytes(), start,
-                             {"busybox": busybox, "arranque.sh": read_script(DEVICE / "sistema" / "arranque.sh")})
+    others = {"busybox": busybox, "arranque.sh": read_script(DEVICE / "sistema" / "arranque.sh")}
+    image, ramdisk = base.build_image(base.ORIGINAL.read_bytes(), start, others), base.make_ramdisk(start, others)
     recovery = OUTPUT / "recovery-perihelio.bin"
     recovery.write_bytes(image)
+    boot = OUTPUT / "boot-perihelio.bin"
+    boot.write_bytes(base.build_boot(base.ORIGINAL.with_name("boot.bin").read_bytes(), ramdisk))
     print(f"Sistema: {len(archive) / 2**20:.0f} MB abierto, {len(system) / 2**20:.0f} MB comprimido. Perihelio: {len(program) / 2**20:.0f} MB")
-    for path in (recovery, cache):
+    for path in (recovery, boot, cache):
         print(f"{path.name}: {path.stat().st_size / 2**20:.0f} MB  {hashlib.sha256(path.read_bytes()).hexdigest()}")
 
 
