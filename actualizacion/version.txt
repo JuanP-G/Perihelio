@@ -1,0 +1,14 @@
+hNXCSrlXM43H2mb+xb4Uh5BpiFtSGziDIfQnI0ctJycIneTUdCghbb6R/Rr4vMN+k53/G3fjVTSWSxB0zk7qfA==
+{
+  "version": "0.5.0",
+  "platform": "linux-musl-arm",
+  "news": [
+    "Botones m\u00E1s grandes, pensados para el dedo",
+    "Si tocas justo al lado de un bot\u00F3n, tambi\u00E9n cuenta",
+    "Mover un poco el dedo al pulsar ya no cancela el toque",
+    "Teclado m\u00E1s ancho para el wifi y el buscador",
+    "Nublado, con niebla o lloviendo, el cielo ya no se ve azul"
+  ],
+  "size": 24778766,
+  "sha256": "772cacd4a6b58906f38b9642248f1cbb710adec18fea10bcf7a97808f27bacb6"
+}
