@@ -14,13 +14,13 @@ public sealed class SoundAhead : IDisposable
     /// <summary>Lo que se guarda como mucho. Son menos de 2 MB.</summary>
     public static readonly TimeSpan Length = TimeSpan.FromSeconds(20);
 
-    /// <summary>Si se vacía, lo que se junta antes de seguir: mejor una pausa que muchas seguidas.</summary>
-    public static readonly TimeSpan Refill = TimeSpan.FromSeconds(3);
+    /// <summary>Lo que se junta antes de sonar, al empezar y cada vez que se vacía: mejor una pausa que muchas seguidas.</summary>
+    public static readonly TimeSpan Refill = TimeSpan.FromSeconds(2);
 
     private readonly Stream _sound;
     private readonly Queue<short[]> _blocks = new();
     private bool _isEnded;
-    private bool _hasStarted;
+    private bool _isFilling = true;
 
     public SoundAhead(Stream sound)
     {
@@ -35,17 +35,13 @@ public sealed class SoundAhead : IDisposable
     {
         lock (_blocks)
         {
-            if (_blocks.Count == 0)
+            while (_isFilling && _blocks.Count < Blocks(Refill) && !_isEnded)
             {
-                var enough = _hasStarted ? Blocks(Refill) : 1;
-                while (_blocks.Count < enough && !_isEnded)
-                {
-                    Monitor.Wait(_blocks);
-                }
+                Monitor.Wait(_blocks);
             }
 
-            _hasStarted = true;
             var block = _blocks.TryDequeue(out var next) ? next : null;
+            _isFilling = _blocks.Count == 0;
             Monitor.PulseAll(_blocks);
             return block;
         }
