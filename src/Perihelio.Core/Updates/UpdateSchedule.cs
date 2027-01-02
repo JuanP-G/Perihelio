@@ -5,9 +5,21 @@ using Perihelio.Core.Settings;
 
 namespace Perihelio.Core.Updates;
 
+/// <summary>Por qué todavía no se ha reiniciado con la versión instalada.</summary>
+public enum RestartWait
+{
+    None,
+
+    /// <summary>Está puesta la radio. Si se pide a mano, se apaga.</summary>
+    Radio,
+
+    /// <summary>Suena una alarma o falta poco para la siguiente. Ni a mano se reinicia.</summary>
+    Alarm,
+}
+
 /// <summary>
-/// Cuándo se busca, se instala y se reinicia. Sola, de madrugada; a mano, cuando se pida. Nunca reinicia con la
-/// radio puesta ni con una alarma sonando o a punto de sonar.
+/// Cuándo se busca, se instala y se reinicia. Buscar, varias veces al día. Instalar, sola de madrugada o a mano cuando se
+/// pida. Nunca reinicia por su cuenta con la radio puesta, ni de ninguna forma con una alarma sonando o a punto de sonar.
 /// </summary>
 public sealed class UpdateSchedule(
     TimeProvider time, IUpdater updater, Preferences preferences, AlarmEngine alarms, IRadio radio, IClockHardware hardware)
@@ -24,9 +36,29 @@ public sealed class UpdateSchedule(
     /// <summary>Si una versión nueva aguanta este tiempo, se queda.</summary>
     public static readonly TimeSpan TrialLength = TimeSpan.FromMinutes(1);
 
+    /// <summary>Cada cuánto se mira si hay otra. Es un archivo de medio kilobyte.</summary>
+    public static readonly TimeSpan CheckEvery = TimeSpan.FromHours(6);
+
     private readonly long _startedAt = time.GetTimestamp();
     private DateOnly? _checkedOn;
+    private long? _checkedAt;
     private bool _isConfirmed;
+
+    public RestartWait Wait =>
+        IsAlarmNear(time.GetLocalNow(), RestartMargin) ? RestartWait.Alarm
+        : radio.State is RadioState.Stopped or RadioState.Failed ? RestartWait.None
+        : RestartWait.Radio;
+
+    /// <summary>Reinicia ya, a mano. Con la radio puesta la apaga; con una alarma cerca no hace nada.</summary>
+    public void RestartNow()
+    {
+        if (updater.State == UpdateState.Installed && Wait != RestartWait.Alarm)
+        {
+            radio.Stop();
+            preferences.SaveNow();
+            updater.Restart();
+        }
+    }
 
     public void Tick()
     {
@@ -39,10 +71,9 @@ public sealed class UpdateSchedule(
         var now = time.GetLocalNow();
         if (updater.State == UpdateState.Installed)
         {
-            if (IsQuiet(now, RestartMargin))
+            if (Wait == RestartWait.None)
             {
-                preferences.SaveNow();
-                updater.Restart();
+                RestartNow();
             }
         }
         else if (preferences.Current.AutoUpdate && hardware.IsTimeSynced
@@ -50,16 +81,29 @@ public sealed class UpdateSchedule(
         {
             CheckOrInstall(now);
         }
+        else if (_isConfirmed && hardware.IsTimeSynced && CanCheck
+            && (_checkedAt is not { } checkedAt || time.GetElapsedTime(checkedAt) >= CheckEvery))
+        {
+            Check();
+        }
+    }
+
+    private bool CanCheck => updater.State is UpdateState.NotChecked or UpdateState.UpToDate
+        or UpdateState.Failed or UpdateState.InstallFailed or UpdateState.Discarded;
+
+    private void Check()
+    {
+        _checkedAt = time.GetTimestamp();
+        updater.Check();
     }
 
     private void CheckOrInstall(DateTimeOffset now)
     {
         var today = DateOnly.FromDateTime(now.DateTime);
-        if (_checkedOn != today && updater.State is UpdateState.NotChecked or UpdateState.UpToDate
-            or UpdateState.Failed or UpdateState.InstallFailed or UpdateState.Discarded)
+        if (_checkedOn != today && CanCheck)
         {
             _checkedOn = today;
-            updater.Check();
+            Check();
         }
         else if (updater.State == UpdateState.Available && IsQuiet(now, InstallMargin))
         {
@@ -69,6 +113,7 @@ public sealed class UpdateSchedule(
 
     private bool IsQuiet(DateTimeOffset now, TimeSpan margin) =>
         radio.State is RadioState.Stopped or RadioState.Failed
-        && !alarms.IsRinging
-        && !(alarms.NextRing - now < margin);
+        && !IsAlarmNear(now, margin);
+
+    private bool IsAlarmNear(DateTimeOffset now, TimeSpan margin) => alarms.IsRinging || alarms.NextRing - now < margin;
 }

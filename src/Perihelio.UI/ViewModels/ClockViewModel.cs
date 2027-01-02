@@ -69,7 +69,7 @@ public sealed partial class ClockViewModel : ObservableObject
         _updates = new UpdateSchedule(
             parts.Time, parts.Updater, parts.Preferences, parts.Alarms, parts.Radio, parts.Hardware);
         _home = new HomeViewModel(ShowAlarms, ShowWeather, ShowRadio);
-        Panel = new PanelViewModel(_light, parts.Preferences, _radio, Refresh, LeavePanel);
+        Panel = new PanelViewModel(_light, parts.Preferences, _radio, parts.Updater, Refresh, LeavePanel);
         _page = _home;
         _lastTouch = parts.Time.GetTimestamp();
 
@@ -82,6 +82,7 @@ public sealed partial class ClockViewModel : ObservableObject
         parts.Radio.Changed += (_, _) =>
         {
             _ringer.Tick();
+            (Page as UpdatesViewModel)?.Tick();
             UpdateScreen();
         };
         parts.Wifi.Changed += (_, _) =>
@@ -93,6 +94,7 @@ public sealed partial class ClockViewModel : ObservableObject
         {
             (Page as UpdatesViewModel)?.Update();
             (Page as SettingsViewModel)?.UpdatesChanged();
+            UpdateScreen();
         };
         parts.Preferences.Changed += (_, _) => ApplyVolume();
         parts.Hardware.SensorsChanged += (_, _) => Refresh();
@@ -113,6 +115,7 @@ public sealed partial class ClockViewModel : ObservableObject
         _radio.Tick();
         _ringer.Tick();
         _updates.Tick();
+        (Page as UpdatesViewModel)?.Tick();
         _light.Tick();
 
         // Una alarma se tiene que ver bien aunque la habitación esté a oscuras.
@@ -318,7 +321,7 @@ public sealed partial class ClockViewModel : ObservableObject
         }
 
         IsPanelOpen = false;
-        Show(new UpdatesViewModel(_parts.Updater, _parts.Preferences, ShowSettings));
+        Show(new UpdatesViewModel(_parts.Updater, _updates, _parts.Preferences, ShowSettings));
     }
 
     private void ShowSettings() => Show(new SettingsViewModel(

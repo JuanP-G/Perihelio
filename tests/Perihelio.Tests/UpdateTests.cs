@@ -320,6 +320,26 @@ public sealed class UpdateTests : IDisposable
     }
 
     [Fact]
+    public void It_looks_for_versions_during_the_day_but_does_not_install_them()
+    {
+        var test = new Schedule(ManualTime.At(2026, 12, 31, 12, 0), alarmHour: 9);
+        test.Tick(1);
+        Assert.Equal(0, test.Updater.Checks);
+        test.Time.Now += UpdateSchedule.TrialLength;
+        test.Tick(3);
+        Assert.Equal((1, 0, UpdateState.Available), (test.Updater.Checks, test.Updater.Installs, test.Updater.State));
+
+        // Si no hay nada nuevo, vuelve a mirar a las seis horas.
+        test.Updater.State = UpdateState.UpToDate;
+        test.Time.Now += UpdateSchedule.CheckEvery - TimeSpan.FromMinutes(1);
+        test.Tick(1);
+        Assert.Equal(1, test.Updater.Checks);
+        test.Time.Now += TimeSpan.FromMinutes(1);
+        test.Tick(3);
+        Assert.Equal(2, test.Updater.Checks);
+    }
+
+    [Fact]
     public void Version_is_confirmed_once_after_a_minute()
     {
         var test = new Schedule(ManualTime.At(2026, 12, 31, 12, 0), alarmHour: 9);

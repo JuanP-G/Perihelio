@@ -110,8 +110,11 @@ public sealed partial class SettingsViewModel(
 public sealed record SettingsActions(
     Action Back, Action Refresh, Action TestAlarm, Action ShowWifi, Action ShowCities, Action ShowUpdates, Action ShowAbout);
 
-public sealed partial class UpdatesViewModel(IUpdater updater, Preferences preferences, Action back) : ObservableObject, IPage
+public sealed partial class UpdatesViewModel(IUpdater updater, UpdateSchedule schedule, Preferences preferences, Action back)
+    : ObservableObject, IPage
 {
+    private RestartWait _wait = schedule.Wait;
+
     public string Version => $"Tienes la {updater.Version}";
 
     public string State => Describe(updater);
@@ -119,7 +122,7 @@ public sealed partial class UpdatesViewModel(IUpdater updater, Preferences prefe
     /// <summary>En qué paso va, sin contar cuánto lleva bajado.</summary>
     public UpdateState Step => updater.State;
 
-    public bool IsWorking => updater.State is UpdateState.Downloading or UpdateState.Installing or UpdateState.Installed;
+    public bool IsWorking => updater.State is UpdateState.Downloading or UpdateState.Installing;
 
     public double Progress => updater.State == UpdateState.Downloading ? updater.Progress : 1;
 
@@ -132,7 +135,12 @@ public sealed partial class UpdatesViewModel(IUpdater updater, Preferences prefe
         UpdateState.Available => "Se reinicia al terminar. Tus alarmas y ajustes no se tocan.",
         UpdateState.Downloading => "Puedes seguir usando el reloj.",
         UpdateState.Installing => "No lo desenchufes.",
-        UpdateState.Installed => "Se reinicia solo, sin cortar la radio ni pisar una alarma.",
+        UpdateState.Installed => schedule.Wait switch
+        {
+            RestartWait.Radio => "Espera a que apagues la radio. «Reiniciar» la apaga.",
+            RestartWait.Alarm => "Hay una alarma cerca. Se reinicia cuando pase.",
+            _ => "Se reinicia en un momento.",
+        },
         UpdateState.Discarded => $"Ya se probó la {updater.NewVersion} y se volvió a esta. Se instalará la siguiente.",
         UpdateState.Failed or UpdateState.InstallFailed => updater.Problem switch
         {
@@ -145,10 +153,15 @@ public sealed partial class UpdatesViewModel(IUpdater updater, Preferences prefe
         _ => "",
     };
 
-    public string ButtonText => updater.State == UpdateState.Available ? "Instalar" : "Buscar";
+    public string ButtonText => updater.State switch
+    {
+        UpdateState.Available => "Instalar",
+        UpdateState.Installed => "Reiniciar",
+        _ => "Buscar",
+    };
 
     public bool CanPress => updater.State is not (UpdateState.NoSource or UpdateState.Checking or UpdateState.Downloading
-        or UpdateState.Installing or UpdateState.Installed);
+        or UpdateState.Installing) && !(updater.State == UpdateState.Installed && schedule.Wait == RestartWait.Alarm);
 
     public string AutoHint =>
         $"Entre las {UpdateSchedule.From.Hour}:00 y las {UpdateSchedule.Until.Hour}:00, nunca cerca de una alarma";
@@ -183,6 +196,10 @@ public sealed partial class UpdatesViewModel(IUpdater updater, Preferences prefe
         {
             updater.Install();
         }
+        else if (updater.State == UpdateState.Installed)
+        {
+            schedule.RestartNow();
+        }
         else
         {
             updater.Check();
@@ -190,6 +207,16 @@ public sealed partial class UpdatesViewModel(IUpdater updater, Preferences prefe
     }
 
     public void Update() => OnPropertyChanged(string.Empty);
+
+    /// <summary>La radio se apaga y las alarmas pasan sin que cambie nada en la actualización.</summary>
+    public void Tick()
+    {
+        if (_wait != schedule.Wait)
+        {
+            _wait = schedule.Wait;
+            Update();
+        }
+    }
 
     [RelayCommand]
     private void Back() => back();

@@ -2,6 +2,12 @@
 
 Lo que se lee en el reloj antes de instalar cada versión. La primera es la más nueva. Una frase corta por línea.
 
+## 0.6.0
+
+- Botón para reiniciar en cuanto se instala una versión
+- Si espera por la radio o por una alarma, te lo dice
+- Busca versiones nuevas cada 6 horas y avisa en el panel
+
 ## 0.5.0
 
 - Botones más grandes, pensados para el dedo

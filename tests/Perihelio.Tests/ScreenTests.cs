@@ -1160,7 +1160,8 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         Assert.NotEmpty(screen.Updater.News);
         Assert.All(screen.Updater.News, line => Assert.Contains(line, screen.Texts()));
         screen.Drag(300, 290, 300, 200);
-        Assert.True(screen.Find<ScrollViewer>().Offset.Y > 0);
+        var list = screen.Find<ScrollViewer>();
+        Assert.Equal(list.Extent.Height > list.Viewport.Height, list.Offset.Y > 0);
         await screen.Capture("actualizaciones-lista-abajo");
 
         screen.TapText("Instalar");
@@ -1174,6 +1175,39 @@ public sealed class ScreenTests(ScreenFixture fixture) : IClassFixture<ScreenFix
         Assert.Equal(1, restarts);
         screen.Clock.ShowUpdates();
         Assert.Contains($"Tienes la {AppVersion.Current}", screen.Texts());
+    });
+
+    [Fact]
+    public Task Restart_can_be_asked_for_with_the_radio_on_but_not_near_an_alarm() => Run(async () =>
+    {
+        var screen = new Screen(ManualTime.At(2027, 1, 4, 7, 10), 300, [Make.Alarm(7, 30, WeekDays.All)]);
+        var restarts = 0;
+        screen.Updater.RestartNeeded += (_, _) => restarts++;
+        screen.Radio.Play(Station.All[0]);
+        screen.Radio.Become(RadioState.Playing);
+        screen.Clock.ShowUpdates();
+        screen.TapText("Buscar");
+        screen.Settle(() => screen.Updater.State == UpdateState.Available);
+        screen.TapText("Instalar");
+        screen.Settle(() => screen.Updater.State == UpdateState.Installed);
+        screen.Clock.Refresh();
+        await screen.Capture("actualizaciones-espera-radio");
+        Assert.Equal(0, restarts);
+        Assert.Contains("Reiniciar", screen.Texts());
+
+        // A las 7:20 falta poco para la de las 7:30.
+        screen.Time.Now += TimeSpan.FromMinutes(10);
+        screen.Clock.Refresh();
+        screen.Clock.ShowUpdates();
+        await screen.Capture("actualizaciones-espera-alarma");
+        Assert.Contains("Hay una alarma cerca. Se reinicia cuando pase.", screen.Texts());
+        screen.TapText("Reiniciar");
+        Assert.Equal(0, restarts);
+
+        screen.Time.Now -= TimeSpan.FromMinutes(10);
+        screen.Clock.Refresh();
+        screen.TapText("Reiniciar");
+        Assert.Equal((1, RadioState.Stopped), (restarts, screen.Radio.State));
     });
 
     [Theory]

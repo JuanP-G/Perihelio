@@ -10,14 +10,16 @@ the previous one.
 
 ## What the clock does
 
-1. **It checks** once a night, between 3:00 and 5:00, or when you tap "Buscar" (Search). It reads
+1. **It checks** a minute after starting, every 6 hours and when you tap "Buscar" (Search). If there is a new one the panel says
+   so, and at night, between 3:00 and 5:00, it installs itself. With "Instalar de madrugada" off, it only tells you. It reads
    `actualizacion/version.txt`, which holds the version, what is new, the package's size and hash, and the signature.
 2. **It verifies the signature** with the keys in `src/Perihelio.Core/Updates/claves.txt`. Without a good signature it goes
    no further. It also refuses a version that is the same or older, or that is for another device.
 3. **It downloads the package** from that version's release and checks its hash.
 4. **It stores it separately.** The working version is not touched, so a power cut cannot break it. It is unpacked into memory
    when the clock starts.
-5. **It restarts**, but never with the radio on, while an alarm is ringing or within 15 minutes of one: it waits. At
+5. **It restarts**, but never with the radio on, while an alarm is ringing or within 15 minutes of one: it waits. The
+   "Reiniciar" (Restart) button does it at once and turns the radio off, but not near an alarm either. At
    night it does not even begin if the next alarm is less than an hour away.
 6. **It tries it out.** If the new version runs for a minute, it stays. If it closes or hangs three times, the start
    script goes back to the previous one and never installs that version again: it waits for the next.

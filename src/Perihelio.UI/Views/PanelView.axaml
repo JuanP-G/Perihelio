@@ -58,6 +58,6 @@
       <Border Width="44" Height="5" CornerRadius="2.5" Background="{DynamicResource Muted}" />
     </Button>
 
-    <TextBlock Classes="note" Text="{Binding Station}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+    <TextBlock Classes="note" Text="{Binding Notice}" HorizontalAlignment="Right" VerticalAlignment="Center" />
   </Grid>
 </UserControl>

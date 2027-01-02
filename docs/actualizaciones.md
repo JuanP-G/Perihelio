@@ -9,13 +9,15 @@ es buena, la baja, la instala y se reinicia. Si la nueva no funciona, vuelve a l
 
 ## Qué hace el reloj
 
-1. **Busca** una vez cada madrugada, entre las 3:00 y las 5:00, o al tocar «Buscar». Lee
+1. **Busca** al minuto de arrancar, cada 6 horas y al tocar «Buscar». Si hay una nueva, lo dice en el panel, y de madrugada,
+   entre las 3:00 y las 5:00, la instala sola. Si «Instalar de madrugada» está apagado, solo avisa. Lee
    `actualizacion/version.txt`, que lleva la versión, sus novedades, el tamaño y la huella del paquete, y la firma.
 2. **Comprueba la firma** con las claves de `src/Perihelio.Core/Updates/claves.txt`. Sin una firma buena no hace nada más.
    Tampoco acepta una versión igual o más antigua, ni la de otro aparato.
 3. **Baja el paquete** de la release de esa versión y comprueba su huella.
 4. **Lo guarda aparte.** La versión que funciona no se toca, así que un apagón no la estropea. Al arrancar se abre en la memoria.
-5. **Se reinicia**, pero nunca con la radio puesta, con una alarma sonando o a menos de 15 minutos de una: espera. De
+5. **Se reinicia**, pero nunca con la radio puesta, con una alarma sonando o a menos de 15 minutos de una: espera. Con
+   el botón «Reiniciar» lo hace al momento y apaga la radio, pero tampoco con una alarma cerca. De
    madrugada ni siquiera empieza si queda menos de una hora hasta la próxima alarma.
 6. **La prueba.** Si aguanta un minuto en marcha, se queda. Si se cierra o se cuelga tres veces, el arranque vuelve a la
    anterior y esa versión no se instala más: se espera a la siguiente.
